@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "betterdogs",
+  "version": "${version}",
+  "name": "Better Dogs",
+  "description": "A full dog overhaul: realistic dogs for all 9 wolf variants, a command wheel (follow, stay, roam, guard, sniff out villages, rivers and more), fetch, wild packs that bite and hold on, food that can make your dog sick, and golden-apple buffs that turn your dog into a hunter.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/betterdogs/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.betterdogs.BetterDogs"],
+    "client": ["dev.betterdogs.client.BetterDogsClient"]
+  },
+  "mixins": ["betterdogs.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
