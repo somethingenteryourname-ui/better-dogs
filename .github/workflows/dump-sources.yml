@@ -42,7 +42,11 @@ jobs:
           ls | head
           # Fabric API: public signatures of every API class
           cd /tmp/out/fabric
-          for j in $(find "$GITHUB_WORKSPACE/.gradle" ~/.gradle -path '*fabric-api*' -name '*.jar' ! -name '*sources*' 2>/dev/null | sort -u); do
+          find "$GITHUB_WORKSPACE/.gradle" ~/.gradle -path '*fabric*' -name 'fabric-*.jar' ! -name '*sources*' 2>/dev/null | sort -u > /tmp/alljars.txt
+          echo "== jars =="; cat /tmp/alljars.txt
+          cp /tmp/alljars.txt /tmp/out/fabric/_jar_list.txt
+          (grep -v -i remapped /tmp/alljars.txt; grep -i remapped /tmp/alljars.txt) > /tmp/ordered.txt
+          for j in $(cat /tmp/ordered.txt); do
             n=$(basename "$j" .jar)
             unzip -Z1 "$j" 2>/dev/null | grep '/api/.*\.class$' | grep -v '\$' | sed 's/\.class$//' | tr '/' '.' > /tmp/cls.txt || true
             if [ -s /tmp/cls.txt ]; then
