@@ -1,0 +1,52 @@
+name: Build Better Dogs
+
+on:
+  push:
+    branches-ignore: [build-log, mc-sources, dump]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle 9.2.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.0"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          gradle build --stacktrace 2>&1 | tee build.log
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Better-Dogs-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+
+      - name: Publish build log to the build-log branch
+        if: always()
+        run: |
+          mkdir -p /tmp/logrepo && cd /tmp/logrepo
+          git init -q && git checkout -q -b build-log
+          git config user.name "build-bot" && git config user.email "build-bot@users.noreply.github.com"
+          cp "$GITHUB_WORKSPACE/build.log" . 2>/dev/null || echo "no log" > build.log
+          echo "${{ github.sha }} ${{ job.status }}" > status.txt
+          mkdir -p jar && cp "$GITHUB_WORKSPACE"/build/libs/*.jar jar/ 2>/dev/null || true
+          git add -A && git commit -qm "build log for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" build-log

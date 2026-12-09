@@ -1,0 +1,66 @@
+name: Dump Minecraft sources (dev helper)
+
+on:
+  push:
+    branches: [dump]
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.0"
+      - name: Generate sources
+        run: gradle genSources --stacktrace 2>&1 | tail -40
+      - name: Collect
+        run: |
+          mkdir -p /tmp/out/mc /tmp/out/fabric
+          SRC=$(find "$GITHUB_WORKSPACE/.gradle" ~/.gradle -name '*minecraft*sources.jar' 2>/dev/null | head -1)
+          echo "sources jar: $SRC"
+          cd /tmp/out/mc
+          unzip -q -o "$SRC" 'net/minecraft/entity/*' 'net/minecraft/client/render/*' 'net/minecraft/client/model/*' \
+            'net/minecraft/client/gui/*' 'net/minecraft/client/network/ClientPlayerEntity.java' 'net/minecraft/client/MinecraftClient.java' \
+            'net/minecraft/client/option/KeyBinding.java' 'net/minecraft/client/option/GameOptions.java' 'net/minecraft/client/util/*' \
+            'net/minecraft/server/world/ServerWorld.java' 'net/minecraft/server/network/ServerPlayerEntity.java' \
+            'net/minecraft/registry/tag/*' 'net/minecraft/sound/*' 'net/minecraft/storage/*' 'net/minecraft/item/*' \
+            'net/minecraft/component/*' 'net/minecraft/world/World.java' 'net/minecraft/world/Heightmap.java' 'net/minecraft/network/codec/*' \
+            'net/minecraft/particle/*' 'net/minecraft/util/math/*' 'net/minecraft/text/Text.java' 'net/minecraft/world/GameRules.java' \
+            'net/minecraft/world/rule/*' 'net/minecraft/registry/RegistryKeys.java' 'net/minecraft/registry/Registry.java' 'net/minecraft/registry/Registries.java' \
+            'net/minecraft/world/biome/*' 'net/minecraft/structure/*' 'net/minecraft/world/gen/structure/*' 'net/minecraft/util/Identifier.java' \
+            'net/minecraft/util/Hand.java' 'net/minecraft/util/ActionResult.java' 'net/minecraft/util/hit/*' 'net/minecraft/server/MinecraftServer.java' \
+            'net/minecraft/world/WorldProperties.java' 'net/minecraft/world/ServerWorldAccess.java' 'net/minecraft/world/LocalDifficulty.java' \
+            'net/minecraft/world/RaycastContext.java' 'net/minecraft/predicate/entity/*' || true
+          ls | head
+          # Fabric API: public signatures of every API class
+          cd /tmp/out/fabric
+          for j in $(find "$GITHUB_WORKSPACE/.gradle" ~/.gradle -path '*fabric-api*' -name '*.jar' ! -name '*sources*' 2>/dev/null | sort -u); do
+            n=$(basename "$j" .jar)
+            unzip -Z1 "$j" 2>/dev/null | grep '/api/.*\.class$' | grep -v '\$' | sed 's/\.class$//' | tr '/' '.' > /tmp/cls.txt || true
+            if [ -s /tmp/cls.txt ]; then
+              javap -public -cp "$j" $(cat /tmp/cls.txt) > "$n.txt" 2>/dev/null || true
+            fi
+            # nested jars (fabric-api fat jar contains modules under META-INF/jars)
+            mkdir -p /tmp/nested && unzip -q -o "$j" 'META-INF/jars/*' -d /tmp/nested 2>/dev/null || true
+          done
+          for j in $(find /tmp/nested -name '*.jar'); do
+            n=$(basename "$j" .jar)
+            unzip -Z1 "$j" | grep '/api/.*\.class$' | sed 's/\.class$//' | tr '/' '.' > /tmp/cls.txt || true
+            [ -s /tmp/cls.txt ] && javap -public -cp "$j" $(cat /tmp/cls.txt) > "$n.txt" 2>/dev/null || true
+          done
+          ls | head -100
+      - name: Push to mc-sources branch
+        run: |
+          cd /tmp/out
+          git init -q && git checkout -q -b mc-sources
+          git config user.name "build-bot" && git config user.email "build-bot@users.noreply.github.com"
+          git add -A && git commit -qm "sources"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" mc-sources
