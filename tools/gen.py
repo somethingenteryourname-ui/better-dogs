@@ -13,7 +13,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 TEX_DIR = os.path.join(ROOT, "src/main/resources/assets/betterdogs/textures/entity/dog")
 JAVA_OUT = os.path.join(ROOT, "src/main/java/dev/betterdogs/client/model/DogModelData.java")
 
-ATLAS = {"main": (256, 128), "collar": (64, 64), "armor": (256, 128)}
+ATLAS = {"main": (256, 256), "collar": (64, 64), "armor": (256, 128)}
 
 # ----------------------------------------------------------------- math
 
@@ -149,7 +149,7 @@ SPOT_CENTERS = [(-6, -24, -6, 5.5), (5, -22, 4, 6.5), (0, -28, 12, 5), (-5, -20,
                 (-3, -36, -18, 3.5), (5, -12, -9, 3), (-4, -10, 12, 3.5), (0, -24, 20, 3)]
 
 
-def fur_color(var, P, N, partname, cubename, angry):
+def fur_color(var, P, N, partname, cubename, angry, mat=""):
     """P,N in dog space; returns rgb."""
     x, y, z = P
     up = -N[1]
@@ -158,7 +158,7 @@ def fur_color(var, P, N, partname, cubename, angry):
 
     col = var["base"]
     is_leg = partname.startswith("leg_")
-    is_head = partname in ("head", "ear_l", "ear_r", "jaw")
+    is_head = partname in ("head", "ear_l", "ear_r", "jaw", "muzzle")
     is_tail = partname.startswith("tail")
 
     # saddle / dorsal darkening
@@ -191,13 +191,13 @@ def fur_color(var, P, N, partname, cubename, angry):
     # head: muzzle mask, cheeks, brows
     if is_head:
         muzzle = 0.0
-        if cubename in ("snout", "jaw") :
-            muzzle = 0.85 if cubename == "jaw" else smooth(-0.2, 0.6, 1 - up) * 0.85 + 0.1
-        if cubename == "skull":
+        if mat in ("snout", "jaw") or cubename == "chin_fur":
+            muzzle = 0.85 if mat != "snout" else smooth(-0.2, 0.6, 1 - up) * 0.8 + 0.15
+        if cubename.startswith("skull") or cubename == "brow":
             # lower front of skull and cheeks
             muzzle = smooth(-31.5, -28.5, y) * 0.7
         if cubename.startswith("cheek"):
-            muzzle = 0.6
+            muzzle = 0.65
         col = mix(col, var["muzzle"], muzzle)
         if partname.startswith("ear"):
             col = mix(col, var["ear"], 0.7)
@@ -207,9 +207,11 @@ def fur_color(var, P, N, partname, cubename, angry):
         col = mix(col, var["back"], 0.35 * var["saddle"])
         if down > 0.5 or N[2] < -0.5:
             col = mix(col, var["belly"], 0.35)
-        if partname == "tail3":
-            col = mix(col, var["tip"], 0.85)
-        elif partname == "tail2":
+        if partname == "tail4":
+            col = mix(col, var["tip"], 0.9)
+        elif partname == "tail3":
+            col = mix(col, var["tip"], 0.4)
+        elif partname in ("tail2",):
             col = mix(col, var["tip"], 0.15)
 
     # markings
@@ -290,107 +292,121 @@ def paint_main(variant, angry):
     return Image.fromarray(img, "RGBA")
 
 
+def bevel(fdir, s, t):
+    """Baked lighting so each box reads as a rounded surface."""
+    if fdir == "down":      # visual top
+        return 1.07 - 0.07 * (abs(s - 0.5) + abs(t - 0.5))
+    if fdir == "up":        # visual bottom
+        return 0.74 + 0.06 * math.sin(math.pi * s)
+    # sides: lighter toward the top, soft roll-off toward the vertical edges
+    return (1.06 - 0.2 * t) * (0.9 + 0.1 * math.sin(math.pi * s) ** 0.6)
+
+
+FUR_MATS = ("fur", "fur_leg", "fur_tail", "snout", "jaw", "ear")
+
+
 def texel(var, c, fdir, L, P, N, s, t, i, j, seed, angry):
     mat = c["mat"]; name = c["name"]; pn = c["part"]
     st = float(strand(i, j, seed))
     grain = 0.9 + 0.18 * st
-    hair = hash2(i, j, seed + 41)
+    hair = float(hash2(i, j, seed + 41))
+    ox, oy, oz = c["origin"]; sx, sy, sz = c["size"]
 
-    if mat in ("fur", "fur_leg", "fur_tail", "snout", "jaw", "ear"):
-        col = fur_color(var, P, N, pn, name, angry)
-        # inner mouth surfaces
+    if mat in FUR_MATS:
+        col = fur_color(var, P, N, pn, name, angry, mat)
         if mat == "jaw" and fdir == "down":
-            col = GUM; grain = 0.9 + 0.15 * st
+            return (*shade(GUM, 0.9 + 0.15 * st), 255)
         if mat == "snout" and fdir == "up":
             ridge = 0.85 if int(L[2] * 1.3) % 2 == 0 else 1.0
             return (*shade(PALATE, ridge), 255)
-        if mat == "snout" and fdir == "north":
-            # front of muzzle: fur fading to the nose leather
-            col = mix(col, NOSE, smooth(0.2, -0.6, -L[1] - 0.2) * 0.25)
-        if mat in ("snout",) and fdir in ("west", "east", "north") and L[1] > 3.0:
-            col = mix(col, NOSE, 0.85)  # black lip line
-        if mat == "jaw" and fdir in ("west", "east", "north") and L[1] < 0.35:
+        if mat == "snout" and fdir in ("west", "east", "north") and L[1] > oy + sy - 0.5:
+            col = mix(col, NOSE, 0.85)  # black upper lip
+        if mat == "jaw" and fdir in ("west", "east", "north") and L[1] < oy + 0.4:
             col = mix(col, NOSE, 0.85)  # lower lip
-        if mat == "ear" and fdir == "north" and name.endswith("base"):
-            # inner ear: pink skin with pale fur tufts
+        if mat == "snout" and fdir == "north":
+            col = mix(col, NOSE, 0.15)
+        if mat == "ear" and fdir == "north":
             edge = min(s, 1 - s)
-            if edge > 0.2 and t > 0.15:
-                inner = mix(PINK_INNER, var["belly"], 0.35 if hair > 0.6 else 0.0)
-                return (*shade(inner, 0.9 + 0.15 * st), 255)
+            if edge > 0.18 and t > 0.1:
+                return (*shade(PINK_INNER, 0.85 + 0.2 * st), 255)
         if name == "skull" and fdir == "north":
-            eye = eye_texel(L, angry)
-            if eye is not None:
-                return (*eye, 255)
-            # brow shadow above eyes
-            if -4.0 < L[1] < -3.0 and 1.2 < abs(L[0]) < 4.8:
-                col = shade(col, 0.82)
-        if name == "skull" and fdir in ("west", "east"):
-            eye = side_eye_texel(L, angry)
-            if eye is not None:
-                return (*eye, 255)
-        if mat == "fur_leg" and name.endswith("_lower") or name.endswith("_meta"):
-            grain = 0.9 + 0.18 * st
-        # ambient occlusion-ish darkening on faces pointing down
-        k = grain
-        if N[1] > 0.6:
-            k *= 0.85
+            # eye sockets / tear marks around the eye cubes
+            dx = abs(L[0]) - 3.15
+            dy = L[1] + 2.4
+            if abs(dx) < 1.35 and abs(dy) < 1.0:
+                col = shade(col, 0.72)
+            elif 0.0 < dy < 2.2 and abs(dx + 0.9) < 0.45:
+                col = shade(col, 0.85)
+        k = grain * bevel(fdir, s, t)
         if hair > 0.975:
             k *= 0.85
         elif hair < 0.02:
             k *= 1.1
         return (*shade(col, k), 255)
 
+    if mat == "eye":
+        iris = C("d2442c") if angry else C("b9822f")
+        if fdir != "north":
+            return (*C("1c1816"), 255)
+        if t < 0.18 or t > 0.85 or s < 0.08 or s > 0.92:
+            return (*C("1c1816"), 255)          # dark lid rim
+        if abs(s - 0.5) < 0.18:
+            return (*C("080707"), 255)          # pupil
+        if s < 0.32 and t < 0.45:
+            return (*C("fbf6ea"), 255)          # catchlight
+        k = 1.1 - 0.35 * t
+        return (*shade(iris, k), 255)
+
     if mat == "shell":
-        # sparse fur strands floating just above the surface
         base_name = name.replace("_shell", "")
-        if name == "skull_shell" and fdir in ("north",):
-            return None
-        if name == "skull_shell" and fdir == "down":
+        if base_name.startswith("skull") and fdir in ("north", "down"):
             return None
         if fdir == "up" and not name.startswith("tail"):
-            # underside fuzz only near edges
             if min(s, 1 - s, t, 1 - t) > 0.18:
                 return None
         cov = float(vnoise(i * 1.3, j * 0.12, seed + 21)) * 0.8 + hair * 0.2
-        thresh = 0.55 if not name.startswith("tail") else 0.42
+        thresh = 0.55 if not name.startswith("tail") else 0.4
         if cov < thresh:
             return None
         col = fur_color(var, P, N, pn, base_name, angry)
-        k = 1.0 + 0.12 * (float(vnoise(i * 1.3, j * 0.12, seed + 22)) - 0.4)
+        k = (1.0 + 0.12 * (float(vnoise(i * 1.3, j * 0.12, seed + 22)) - 0.4)) * (0.5 + 0.5 * bevel(fdir, s, t))
         return (*shade(col, k), 255)
 
     if mat.startswith("fringe"):
-        # long hair: opaque near the root edge, ragged strands at the free edge
         if mat == "fringe_down":
-            root, free = t, 1 - t      # root at top (t=0)
+            free = 1 - t if False else t
         elif mat == "fringe_up":
-            root, free = 1 - t, t      # root at bottom
+            free = 1 - t
         elif mat == "fringe_cheek":
-            root, free = 1 - abs(s - 0.5) * 2, abs(s - 0.5) * 2
-        else:  # ruff: root at centre, free all round
+            free = max(abs(s - 0.5) * 2, 1 - t) if False else abs(s - 0.5) * 2
+        elif mat == "fringe_side":
+            free = max(t, s) if fdir == "west" else max(t, 1 - s)
+            free = max(free * 0.9, abs(t - 0.5) * 2 * 0.6)
+        elif mat == "fringe_ear":
+            free = max(abs(s - 0.5) * 2, 1 - t) * 0.8
+        else:  # ruff
             free = max(abs(s - 0.5) * 2, t)
-            root = 1 - free
         length = 0.35 + 0.65 * float(vnoise(i * 0.9, 3.0, seed + 13))
         if free > length:
             return None
-        if mat == "fringe_ruff" and free > 0.25 and st < 0.35:
+        if mat in ("fringe_ruff", "fringe_side") and free > 0.25 and st < 0.35:
             return None
         col = fur_color(var, P, N, pn, name, angry)
-        if mat == "fringe_up":
-            col = mix(col, var["back"], 0.6 * var["saddle"])
         if mat == "fringe_down":
-            col = mix(col, var["belly"], 0.6)
-        k = 0.9 + 0.22 * st
+            col = mix(col, var["belly"], 0.5)
+        if mat == "fringe_ear":
+            col = mix(var["ear"], var["belly"], 0.55)
+        k = (0.9 + 0.22 * st) * (1.04 - 0.12 * free)
         return (*shade(col, k), 255)
 
     if mat == "nose":
         k = 1.0
-        if fdir == "north" and 0.25 < s < 0.4 and 0.3 < t < 0.6:
-            return (*shade(NOSE, 0.6), 255)   # nostril
-        if fdir == "north" and 0.6 < s < 0.75 and 0.3 < t < 0.6:
-            return (*shade(NOSE, 0.6), 255)
-        if fdir == "down" and 0.3 < s < 0.6:
-            k = 2.2  # wet shine on top
+        if fdir == "north" and t > 0.35 and (0.18 < s < 0.38 or 0.62 < s < 0.82):
+            return (*shade(NOSE, 0.55), 255)   # nostrils
+        if fdir == "down" and 0.25 < s < 0.7:
+            k = 2.3  # wet shine on top
+        if fdir == "north" and t < 0.25:
+            k = 1.7
         return (*shade(NOSE, k * (0.92 + 0.12 * st)), 255)
 
     if mat == "tooth":
@@ -402,29 +418,27 @@ def texel(var, c, fdir, L, P, N, s, t, i, j, seed, angry):
     if mat == "tongue":
         k = 0.9 + 0.15 * st
         if fdir == "down" and abs(s - 0.5) < 0.08:
-            k *= 0.8  # centre groove
-        return (*shade(TONGUE, k), 255)
+            k *= 0.8
+        return (*shade(TONGUE, k * bevel(fdir, s, t)), 255)
 
-    if mat == "paw":
+    if mat in ("paw", "toe"):
         col = fur_color(var, P, N, pn, name, angry)
         col = mix(col, var["legs"], 0.6)
         if fdir == "up":
-            # pads underneath
             return (*shade(PAD, 0.9 + 0.2 * st), 255)
-        if fdir == "north":
-            if t > 0.55:
-                if abs(s - 0.33) < 0.06 or abs(s - 0.66) < 0.06:
-                    return (*shade(col, 0.6), 255)
-            if t > 0.85 and (abs(s - 0.17) < 0.07 or abs(s - 0.5) < 0.07 or abs(s - 0.83) < 0.07):
-                return (*shade(PAD, 0.8), 255)  # claws
-        return (*shade(col, 0.9 + 0.2 * st), 255)
+        if mat == "toe" and fdir == "north" and t > 0.72:
+            return (*shade(C("3a3330"), 0.9 + 0.2 * st), 255)   # claw
+        k = (0.9 + 0.2 * st) * bevel(fdir, s, t)
+        if mat == "toe" and fdir in ("west", "east"):
+            k *= 0.8   # gaps between toes
+        return (*shade(col, k), 255)
 
     if mat == "stick":
         if fdir in ("west", "east"):
             ring = math.hypot(s - 0.5, t - 0.5)
             return (*shade(WOOD_END, 0.85 if ring > 0.3 else 1.0), 255)
         k = 0.8 + 0.3 * float(vnoise(i * 0.3, j * 1.7, 5))
-        return (*shade(WOOD, k), 255)
+        return (*shade(WOOD, k * bevel(fdir, s, t)), 255)
 
     return (255, 0, 255, 255)
 

@@ -12,10 +12,10 @@ import net.minecraft.util.math.MathHelper;
 public class DogModel extends EntityModel<DogRenderState> {
     private static final float PI = (float) Math.PI;
 
-    private final ModelPart dog, torso, neck, head, jaw, tongueTip, stick, earL, earR;
+    private final ModelPart dog, torso, neck, head, muzzle, jaw, tongueTip, stick, earL, earR;
     private final ModelPart legFL, legFLLower, legFR, legFRLower;
     private final ModelPart legHL, legHLHock, legHLMeta, legHR, legHRHock, legHRMeta;
-    private final ModelPart tail, tail2, tail3;
+    private final ModelPart tail, tail2, tail3, tail4;
 
     public DogModel(ModelPart root) {
         super(root);
@@ -23,7 +23,8 @@ public class DogModel extends EntityModel<DogRenderState> {
         this.torso = dog.getChild("torso");
         this.neck = torso.getChild("neck");
         this.head = torso.getChild("head");
-        this.jaw = head.getChild("jaw");
+        this.muzzle = head.getChild("muzzle");
+        this.jaw = muzzle.getChild("jaw");
         this.tongueTip = jaw.getChild("tongue_tip");
         this.stick = jaw.getChild("stick");
         this.earL = head.getChild("ear_l");
@@ -41,6 +42,7 @@ public class DogModel extends EntityModel<DogRenderState> {
         this.tail = torso.getChild("tail");
         this.tail2 = tail.getChild("tail2");
         this.tail3 = tail2.getChild("tail3");
+        this.tail4 = tail3.getChild("tail4");
     }
 
     @Override
@@ -49,6 +51,9 @@ public class DogModel extends EntityModel<DogRenderState> {
         dog.xScale = 0.5F;
         dog.yScale = 0.5F;
         dog.zScale = 0.5F;
+        head.xScale = 1.1F;
+        head.yScale = 1.1F;
+        head.zScale = 1.1F;
 
         float age = s.age;
         float limb = s.limbSwingAnimationProgress;
@@ -84,6 +89,7 @@ public class DogModel extends EntityModel<DogRenderState> {
             tail.yaw = w * 0.7F;
             tail2.yaw = MathHelper.sin(age * 1.25F - 0.7F) * 0.35F;
             tail3.yaw = MathHelper.sin(age * 1.25F - 1.4F) * 0.25F;
+            tail4.yaw = MathHelper.sin(age * 1.25F - 2.1F) * 0.2F;
             torso.yaw = w * 0.04F;
         } else if (s.softWag) {
             tail.yaw = MathHelper.sin(age * 0.45F) * 0.25F;
@@ -93,6 +99,7 @@ public class DogModel extends EntityModel<DogRenderState> {
         }
         tail2.pitch += amp * -0.2F;
         tail3.pitch += amp * -0.15F;
+        tail4.pitch += amp * -0.1F;
 
         // ---- jaw, tongue, ears ----
         float jawOpen = 0F;
