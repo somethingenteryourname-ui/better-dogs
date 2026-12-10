@@ -1,0 +1,80 @@
+Compiled from "AttackEntityCallback.java"
+public interface net.fabricmc.fabric.api.event.player.AttackEntityCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.AttackEntityCallback> EVENT;
+  public abstract net.minecraft.util.ActionResult interact(net.minecraft.entity.player.PlayerEntity, net.minecraft.world.World, net.minecraft.util.Hand, net.minecraft.entity.Entity, net.minecraft.util.hit.EntityHitResult);
+}
+Compiled from "BlockAttackInteractionAware.java"
+public interface net.fabricmc.fabric.api.block.BlockAttackInteractionAware {
+  public abstract boolean onAttackInteraction(net.minecraft.block.BlockState, net.minecraft.world.World, net.minecraft.util.math.BlockPos, net.minecraft.entity.player.PlayerEntity, net.minecraft.util.Hand, net.minecraft.util.math.Direction);
+}
+Compiled from "UseItemCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseItemCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseItemCallback> EVENT;
+  public abstract net.minecraft.util.ActionResult interact(net.minecraft.entity.player.PlayerEntity, net.minecraft.world.World, net.minecraft.util.Hand);
+}
+Compiled from "UseBlockCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseBlockCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseBlockCallback> EVENT;
+  public abstract net.minecraft.util.ActionResult interact(net.minecraft.entity.player.PlayerEntity, net.minecraft.world.World, net.minecraft.util.Hand, net.minecraft.util.hit.BlockHitResult);
+}
+Compiled from "PlayerBlockBreakEvents.java"
+public final class net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before> BEFORE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$After> AFTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Canceled> CANCELED;
+}
+Compiled from "PlayerPickItemEvents.java"
+public final class net.fabricmc.fabric.api.event.player.PlayerPickItemEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromBlock> BLOCK;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromEntity> ENTITY;
+}
+Compiled from "ClientPlayerBlockBreakEvents.java"
+public final class net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After> AFTER;
+}
+Compiled from "UseEntityCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseEntityCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseEntityCallback> EVENT;
+  public abstract net.minecraft.util.ActionResult interact(net.minecraft.entity.player.PlayerEntity, net.minecraft.world.World, net.minecraft.util.Hand, net.minecraft.entity.Entity, net.minecraft.util.hit.EntityHitResult);
+}
+Compiled from "FakePlayer.java"
+public class net.fabricmc.fabric.api.entity.FakePlayer extends net.minecraft.server.network.ServerPlayerEntity {
+  public static final java.util.UUID DEFAULT_UUID;
+  public static net.fabricmc.fabric.api.entity.FakePlayer get(net.minecraft.server.world.ServerWorld);
+  public static net.fabricmc.fabric.api.entity.FakePlayer get(net.minecraft.server.world.ServerWorld, com.mojang.authlib.GameProfile);
+  public void tick();
+  public void setClientOptions(net.minecraft.network.packet.c2s.common.SyncedClientOptions);
+  public void increaseStat(net.minecraft.stat.Stat<?>, int);
+  public void resetStat(net.minecraft.stat.Stat<?>);
+  public boolean isInvulnerableTo(net.minecraft.server.world.ServerWorld, net.minecraft.entity.damage.DamageSource);
+  public net.minecraft.scoreboard.Team getScoreboardTeam();
+  public void sleep(net.minecraft.util.math.BlockPos);
+  public boolean startRiding(net.minecraft.entity.Entity, boolean, boolean);
+  public void openEditSignScreen(net.minecraft.block.entity.SignBlockEntity, boolean);
+  public java.util.OptionalInt openHandledScreen(net.minecraft.screen.NamedScreenHandlerFactory);
+  public void openHorseInventory(net.minecraft.entity.passive.AbstractHorseEntity, net.minecraft.inventory.Inventory);
+  public net.minecraft.world.World getEntityWorld();
+  public net.minecraft.entity.Entity teleportTo(net.minecraft.world.TeleportTarget);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.client.player.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.block.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.player.package-info {
+}
+Compiled from "ClientPreAttackCallback.java"
+public interface net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback> EVENT;
+  public abstract boolean onClientPlayerPreAttack(net.minecraft.client.MinecraftClient, net.minecraft.client.network.ClientPlayerEntity, int);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.entity.package-info {
+}
+Compiled from "AttackBlockCallback.java"
+public interface net.fabricmc.fabric.api.event.player.AttackBlockCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.AttackBlockCallback> EVENT;
+  public abstract net.minecraft.util.ActionResult interact(net.minecraft.entity.player.PlayerEntity, net.minecraft.world.World, net.minecraft.util.Hand, net.minecraft.util.math.BlockPos, net.minecraft.util.math.Direction);
+}

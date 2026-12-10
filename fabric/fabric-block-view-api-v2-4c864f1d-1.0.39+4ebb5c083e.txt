@@ -1,0 +1,13 @@
+Compiled from "RenderDataBlockEntity.java"
+public interface net.fabricmc.fabric.api.blockview.v2.RenderDataBlockEntity {
+  public default java.lang.Object getRenderData();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.blockview.v2.package-info {
+}
+Compiled from "FabricBlockView.java"
+public interface net.fabricmc.fabric.api.blockview.v2.FabricBlockView {
+  public default java.lang.Object getBlockEntityRenderData(net.minecraft.util.math.BlockPos);
+  public default boolean hasBiomes();
+  public default net.minecraft.registry.entry.RegistryEntry<net.minecraft.world.biome.Biome> getBiomeFabric(net.minecraft.util.math.BlockPos);
+}

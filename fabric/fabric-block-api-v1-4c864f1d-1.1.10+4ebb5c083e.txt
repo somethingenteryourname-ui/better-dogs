@@ -1,0 +1,15 @@
+Compiled from "FabricBlock.java"
+public interface net.fabricmc.fabric.api.block.v1.FabricBlock {
+  public default net.minecraft.block.BlockState getAppearance(net.minecraft.block.BlockState, net.minecraft.world.BlockRenderView, net.minecraft.util.math.BlockPos, net.minecraft.util.math.Direction, net.minecraft.block.BlockState, net.minecraft.util.math.BlockPos);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.block.v1.package-info {
+}
+Compiled from "FabricBlockState.java"
+public interface net.fabricmc.fabric.api.block.v1.FabricBlockState {
+  public default net.minecraft.block.BlockState getAppearance(net.minecraft.world.BlockRenderView, net.minecraft.util.math.BlockPos, net.minecraft.util.math.Direction, net.minecraft.block.BlockState, net.minecraft.util.math.BlockPos);
+}
+Compiled from "BlockFunctionalityTags.java"
+public final class net.fabricmc.fabric.api.block.v1.BlockFunctionalityTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> CAN_CLIMB_TRAPDOOR_ABOVE;
+}

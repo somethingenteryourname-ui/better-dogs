@@ -1,0 +1,46 @@
+Compiled from "ServerEntityCombatEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents$AfterKilledOtherEntity> AFTER_KILLED_OTHER_ENTITY;
+}
+Compiled from "ServerEntityWorldChangeEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterEntityChange> AFTER_ENTITY_CHANGE_WORLD;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterPlayerChange> AFTER_PLAYER_CHANGE_WORLD;
+}
+Compiled from "EntitySleepEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowSleeping> ALLOW_SLEEPING;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StartSleeping> START_SLEEPING;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StopSleeping> STOP_SLEEPING;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowBed> ALLOW_BED;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowNearbyMonsters> ALLOW_NEARBY_MONSTERS;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowResettingTime> ALLOW_RESETTING_TIME;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$ModifySleepingDirection> MODIFY_SLEEPING_DIRECTION;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowSettingSpawn> ALLOW_SETTING_SPAWN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$SetBedOccupationState> SET_BED_OCCUPATION_STATE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$ModifyWakeUpPosition> MODIFY_WAKE_UP_POSITION;
+}
+Compiled from "ServerLivingEntityEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDamage> ALLOW_DAMAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AfterDamage> AFTER_DAMAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AllowDeath> ALLOW_DEATH;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AfterDeath> AFTER_DEATH;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$MobConversion> MOB_CONVERSION;
+}
+Compiled from "EntityElytraEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Allow> ALLOW;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Custom> CUSTOM;
+}
+Compiled from "ServerPlayerEvents.java"
+public final class net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents$CopyFrom> COPY_FROM;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents$AfterRespawn> AFTER_RESPAWN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents$Join> JOIN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents$Leave> LEAVE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents$AllowDeath> ALLOW_DEATH;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.entity.event.v1.package-info {
+}

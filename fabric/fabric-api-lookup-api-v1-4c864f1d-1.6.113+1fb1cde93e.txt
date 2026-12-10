@@ -1,0 +1,77 @@
+Compiled from "ApiProviderMap.java"
+public interface net.fabricmc.fabric.api.lookup.v1.custom.ApiProviderMap<K, V> {
+  public static <K, V> net.fabricmc.fabric.api.lookup.v1.custom.ApiProviderMap<K, V> create();
+  public abstract V get(K);
+  public abstract V putIfAbsent(K, V);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.lookup.v1.package-info {
+}
+Compiled from "BlockApiCache.java"
+public interface net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache<A, C> {
+  public default A find(C);
+  public abstract A find(net.minecraft.block.BlockState, C);
+  public abstract net.minecraft.block.entity.BlockEntity getBlockEntity();
+  public abstract net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup<A, C> getLookup();
+  public abstract net.minecraft.server.world.ServerWorld getWorld();
+  public abstract net.minecraft.util.math.BlockPos getPos();
+  public static <A, C> net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache<A, C> create(net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup<A, C>, net.minecraft.server.world.ServerWorld, net.minecraft.util.math.BlockPos);
+}
+Compiled from "ItemApiLookup.java"
+public interface net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup<A, C> {
+  public static <A, C> net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup<A, C> get(net.minecraft.util.Identifier, java.lang.Class<A>, java.lang.Class<C>);
+  public abstract A find(net.minecraft.item.ItemStack, C);
+  public abstract void registerSelf(net.minecraft.item.ItemConvertible...);
+  public abstract void registerForItems(net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup$ItemApiProvider<A, C>, net.minecraft.item.ItemConvertible...);
+  public abstract void registerFallback(net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup$ItemApiProvider<A, C>);
+  public abstract net.minecraft.util.Identifier getId();
+  public abstract java.lang.Class<A> apiClass();
+  public abstract java.lang.Class<C> contextClass();
+  public abstract net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup$ItemApiProvider<A, C> getProvider(net.minecraft.item.Item);
+}
+Compiled from "ApiLookupMap.java"
+public interface net.fabricmc.fabric.api.lookup.v1.custom.ApiLookupMap<L> extends java.lang.Iterable<L> {
+  public static <L> net.fabricmc.fabric.api.lookup.v1.custom.ApiLookupMap<L> create(net.fabricmc.fabric.api.lookup.v1.custom.ApiLookupMap$LookupConstructor<L>);
+  public abstract L getLookup(net.minecraft.util.Identifier, java.lang.Class<?>, java.lang.Class<?>);
+  public static <L> net.fabricmc.fabric.api.lookup.v1.custom.ApiLookupMap<L> create(net.fabricmc.fabric.api.lookup.v1.custom.ApiLookupMap$LookupFactory<L>);
+}
+Compiled from "EntityApiLookup.java"
+public interface net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup<A, C> {
+  public static <A, C> net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup<A, C> get(net.minecraft.util.Identifier, java.lang.Class<A>, java.lang.Class<C>);
+  public abstract A find(net.minecraft.entity.Entity, C);
+  public abstract void registerSelf(net.minecraft.entity.EntityType<?>...);
+  public default <T extends net.minecraft.entity.Entity> void registerForType(java.util.function.BiFunction<T, C, A>, net.minecraft.entity.EntityType<T>);
+  public abstract void registerForTypes(net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup$EntityApiProvider<A, C>, net.minecraft.entity.EntityType<?>...);
+  public abstract void registerFallback(net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup$EntityApiProvider<A, C>);
+  public abstract net.minecraft.util.Identifier getId();
+  public abstract java.lang.Class<A> apiClass();
+  public abstract java.lang.Class<C> contextClass();
+  public abstract net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup$EntityApiProvider<A, C> getProvider(net.minecraft.entity.EntityType<?>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.lookup.v1.item.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.lookup.v1.custom.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.lookup.v1.entity.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.lookup.v1.block.package-info {
+}
+Compiled from "BlockApiLookup.java"
+public interface net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup<A, C> {
+  public static <A, C> net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup<A, C> get(net.minecraft.util.Identifier, java.lang.Class<A>, java.lang.Class<C>);
+  public default A find(net.minecraft.world.World, net.minecraft.util.math.BlockPos, C);
+  public abstract A find(net.minecraft.world.World, net.minecraft.util.math.BlockPos, net.minecraft.block.BlockState, net.minecraft.block.entity.BlockEntity, C);
+  public abstract void registerSelf(net.minecraft.block.entity.BlockEntityType<?>...);
+  public abstract void registerForBlocks(net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockApiProvider<A, C>, net.minecraft.block.Block...);
+  public default <T extends net.minecraft.block.entity.BlockEntity> void registerForBlockEntity(java.util.function.BiFunction<? super T, C, A>, net.minecraft.block.entity.BlockEntityType<T>);
+  public abstract void registerForBlockEntities(net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockEntityApiProvider<A, C>, net.minecraft.block.entity.BlockEntityType<?>...);
+  public abstract void registerFallback(net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockApiProvider<A, C>);
+  public abstract net.minecraft.util.Identifier getId();
+  public abstract java.lang.Class<A> apiClass();
+  public abstract java.lang.Class<C> contextClass();
+  public abstract net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockApiProvider<A, C> getProvider(net.minecraft.block.Block);
+}

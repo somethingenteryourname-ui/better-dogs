@@ -1,0 +1,54 @@
+Compiled from "ResourceManagerHelper.java"
+public interface net.fabricmc.fabric.api.resource.ResourceManagerHelper {
+  public default void addReloadListener(net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener);
+  public abstract void registerReloadListener(net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener);
+  public abstract void registerReloadListener(net.minecraft.util.Identifier, java.util.function.Function<net.minecraft.registry.RegistryWrapper$WrapperLookup, net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener>);
+  public static net.fabricmc.fabric.api.resource.ResourceManagerHelper get(net.minecraft.resource.ResourceType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.util.Identifier, net.fabricmc.loader.api.ModContainer, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.util.Identifier, net.fabricmc.loader.api.ModContainer, net.minecraft.text.Text, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.util.Identifier, net.fabricmc.loader.api.ModContainer, java.lang.String, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.util.Identifier, java.lang.String, net.fabricmc.loader.api.ModContainer, boolean);
+}
+Compiled from "ResourcePackActivationType.java"
+public final class net.fabricmc.fabric.api.resource.ResourcePackActivationType extends java.lang.Enum<net.fabricmc.fabric.api.resource.ResourcePackActivationType> {
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType NORMAL;
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType DEFAULT_ENABLED;
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType ALWAYS_ENABLED;
+  public static net.fabricmc.fabric.api.resource.ResourcePackActivationType[] values();
+  public static net.fabricmc.fabric.api.resource.ResourcePackActivationType valueOf(java.lang.String);
+  public boolean isEnabledByDefault();
+}
+Compiled from "SimpleSynchronousResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener extends net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener,net.minecraft.resource.SynchronousResourceReloader {
+}
+Compiled from "SimpleResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.SimpleResourceReloadListener<T> extends net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {
+  public default java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.resource.ResourceReloader$Store, java.util.concurrent.Executor, net.minecraft.resource.ResourceReloader$Synchronizer, java.util.concurrent.Executor);
+  public abstract java.util.concurrent.CompletableFuture<T> load(net.minecraft.resource.ResourceManager, java.util.concurrent.Executor);
+  public abstract java.util.concurrent.CompletableFuture<java.lang.Void> apply(T, net.minecraft.resource.ResourceManager, java.util.concurrent.Executor);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.package-info {
+}
+Compiled from "ResourceReloadListenerKeys.java"
+public final class net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys {
+  public static final net.minecraft.util.Identifier SOUNDS;
+  public static final net.minecraft.util.Identifier FONTS;
+  public static final net.minecraft.util.Identifier MODELS;
+  public static final net.minecraft.util.Identifier LANGUAGES;
+  public static final net.minecraft.util.Identifier TEXTURES;
+  public static final net.minecraft.util.Identifier RECIPES;
+  public static final net.minecraft.util.Identifier ADVANCEMENTS;
+  public static final net.minecraft.util.Identifier FUNCTIONS;
+}
+Compiled from "ModResourcePack.java"
+public interface net.fabricmc.fabric.api.resource.ModResourcePack extends net.fabricmc.fabric.api.resource.v1.pack.ModPackResources {
+  public abstract net.fabricmc.loader.api.metadata.ModMetadata getFabricModMetadata();
+  public abstract net.fabricmc.fabric.api.resource.ModResourcePack createOverlay(java.lang.String);
+  public default net.fabricmc.fabric.api.resource.v1.pack.ModPackResources createOverlay(java.lang.String);
+}
+Compiled from "IdentifiableResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener extends net.minecraft.resource.ResourceReloader {
+  public abstract net.minecraft.util.Identifier getFabricId();
+  public default java.util.Collection<net.minecraft.util.Identifier> getFabricDependencies();
+}

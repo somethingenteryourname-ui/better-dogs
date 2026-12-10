@@ -1,0 +1,134 @@
+Compiled from "CompostingChanceRegistry.java"
+public interface net.fabricmc.fabric.api.registry.CompostingChanceRegistry extends net.fabricmc.fabric.api.util.Item2ObjectMap<java.lang.Float> {
+  public static final net.fabricmc.fabric.api.registry.CompostingChanceRegistry INSTANCE;
+}
+Compiled from "FabricBrewingRecipeRegistryBuilder.java"
+public interface net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder$BuildCallback {
+  public abstract void build(net.minecraft.class_1845$class_9665);
+}
+Compiled from "FabricBrewingRecipeRegistryBuilder.java"
+public interface net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder$BuildCallback> BUILD;
+  public default void registerItemRecipe(net.minecraft.class_1792, net.minecraft.class_1856, net.minecraft.class_1792);
+  public default void registerPotionRecipe(net.minecraft.class_6880<net.minecraft.class_1842>, net.minecraft.class_1856, net.minecraft.class_6880<net.minecraft.class_1842>);
+  public default void registerRecipes(net.minecraft.class_1856, net.minecraft.class_6880<net.minecraft.class_1842>);
+  public default net.minecraft.class_7699 getEnabledFeatures();
+}
+Compiled from "FlammableBlockRegistry.java"
+public final class net.fabricmc.fabric.api.registry.FlammableBlockRegistry$Entry {
+  public net.fabricmc.fabric.api.registry.FlammableBlockRegistry$Entry(int, int);
+  public int getBurnChance();
+  public int getSpreadChance();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+Compiled from "FlammableBlockRegistry.java"
+public interface net.fabricmc.fabric.api.registry.FlammableBlockRegistry extends net.fabricmc.fabric.api.util.Block2ObjectMap<net.fabricmc.fabric.api.registry.FlammableBlockRegistry$Entry> {
+  public static net.fabricmc.fabric.api.registry.FlammableBlockRegistry getDefaultInstance();
+  public static net.fabricmc.fabric.api.registry.FlammableBlockRegistry getInstance(net.minecraft.class_2248);
+  public default void add(net.minecraft.class_2248, int, int);
+  public default void add(net.minecraft.class_6862<net.minecraft.class_2248>, int, int);
+}
+Compiled from "FlattenableBlockRegistry.java"
+public final class net.fabricmc.fabric.api.registry.FlattenableBlockRegistry {
+  public static void register(net.minecraft.class_2248, net.minecraft.class_2680);
+}
+Compiled from "FuelRegistryEvents.java"
+public interface net.fabricmc.fabric.api.registry.FuelRegistryEvents$BuildCallback {
+  public abstract void build(net.minecraft.class_9895$class_9896, net.fabricmc.fabric.api.registry.FuelRegistryEvents$Context);
+}
+Compiled from "FuelRegistryEvents.java"
+public interface net.fabricmc.fabric.api.registry.FuelRegistryEvents$Context {
+  public abstract int baseSmeltTime();
+  public abstract net.minecraft.class_7225$class_7874 registries();
+  public abstract net.minecraft.class_7699 enabledFeatures();
+}
+Compiled from "FuelRegistryEvents.java"
+public interface net.fabricmc.fabric.api.registry.FuelRegistryEvents$ExclusionsCallback {
+  public abstract void buildExclusions(net.minecraft.class_9895$class_9896, net.fabricmc.fabric.api.registry.FuelRegistryEvents$Context);
+}
+Compiled from "FuelRegistryEvents.java"
+public interface net.fabricmc.fabric.api.registry.FuelRegistryEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.registry.FuelRegistryEvents$BuildCallback> BUILD;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.registry.FuelRegistryEvents$ExclusionsCallback> EXCLUSIONS;
+}
+Compiled from "LandPathNodeTypesRegistry.java"
+public interface net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$DynamicPathNodeTypeProvider extends net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider {
+  public abstract net.minecraft.class_7 getPathNodeType(net.minecraft.class_2680, net.minecraft.class_1922, net.minecraft.class_2338, boolean);
+}
+Compiled from "LandPathNodeTypesRegistry.java"
+public interface net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider {
+}
+Compiled from "LandPathNodeTypesRegistry.java"
+public interface net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$StaticPathNodeTypeProvider extends net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider {
+  public abstract net.minecraft.class_7 getPathNodeType(net.minecraft.class_2680, boolean);
+}
+Compiled from "LandPathNodeTypesRegistry.java"
+public final class net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry {
+  public static void register(net.minecraft.class_2248, net.minecraft.class_7, net.minecraft.class_7);
+  public static void register(net.minecraft.class_2248, net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$StaticPathNodeTypeProvider);
+  public static void registerDynamic(net.minecraft.class_2248, net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$DynamicPathNodeTypeProvider);
+  public static net.minecraft.class_7 getPathNodeType(net.minecraft.class_2680, net.minecraft.class_1922, net.minecraft.class_2338, boolean);
+  public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider getPathNodeTypeProvider(net.minecraft.class_2248);
+}
+Compiled from "OxidizableBlocksRegistry.java"
+public final class net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry {
+  public static void registerOxidizableBlockPair(net.minecraft.class_2248, net.minecraft.class_2248);
+  public static void registerWaxableBlockPair(net.minecraft.class_2248, net.minecraft.class_2248);
+  public static void registerCopperBlockSet(net.minecraft.class_11710);
+}
+Compiled from "SculkSensorFrequencyRegistry.java"
+public final class net.fabricmc.fabric.api.registry.SculkSensorFrequencyRegistry {
+  public static void register(net.minecraft.class_5321<net.minecraft.class_5712>, int);
+}
+Compiled from "StrippableBlockRegistry.java"
+public interface net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer {
+  public static final net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer DEFAULT_STATE;
+  public static final net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer VANILLA;
+  public static final net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer COPY;
+  public abstract net.minecraft.class_2680 getStrippedBlockState(net.minecraft.class_2248, net.minecraft.class_2680);
+  public static net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer copyOf(net.minecraft.class_2769<?>...);
+}
+Compiled from "StrippableBlockRegistry.java"
+public final class net.fabricmc.fabric.api.registry.StrippableBlockRegistry {
+  public static void register(net.minecraft.class_2248, net.minecraft.class_2248);
+  public static void registerCopyState(net.minecraft.class_2248, net.minecraft.class_2248);
+  public static void register(net.minecraft.class_2248, net.minecraft.class_2248, net.fabricmc.fabric.api.registry.StrippableBlockRegistry$StrippingTransformer);
+  public static net.minecraft.class_2680 getStrippedBlockState(net.minecraft.class_2680);
+}
+Compiled from "TillableBlockRegistry.java"
+public final class net.fabricmc.fabric.api.registry.TillableBlockRegistry {
+  public static void register(net.minecraft.class_2248, java.util.function.Predicate<net.minecraft.class_1838>, java.util.function.Consumer<net.minecraft.class_1838>);
+  public static void register(net.minecraft.class_2248, java.util.function.Predicate<net.minecraft.class_1838>, net.minecraft.class_2680);
+  public static void register(net.minecraft.class_2248, java.util.function.Predicate<net.minecraft.class_1838>, net.minecraft.class_2680, net.minecraft.class_1935);
+}
+Compiled from "VillagerInteractionRegistries.java"
+public final class net.fabricmc.fabric.api.registry.VillagerInteractionRegistries {
+  public static void registerCollectable(net.minecraft.class_1935);
+  public static void registerCompostable(net.minecraft.class_1935);
+  public static void registerFood(net.minecraft.class_1935, int);
+  public static void registerGiftLootTable(net.minecraft.class_5321<net.minecraft.class_3852>, net.minecraft.class_5321<net.minecraft.class_52>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.registry.package-info {
+}
+Compiled from "Block2ObjectMap.java"
+public interface net.fabricmc.fabric.api.util.Block2ObjectMap<V> {
+  public abstract V get(net.minecraft.class_2248);
+  public abstract void add(net.minecraft.class_2248, V);
+  public abstract void add(net.minecraft.class_6862<net.minecraft.class_2248>, V);
+  public abstract void remove(net.minecraft.class_2248);
+  public abstract void remove(net.minecraft.class_6862<net.minecraft.class_2248>);
+  public abstract void clear(net.minecraft.class_2248);
+  public abstract void clear(net.minecraft.class_6862<net.minecraft.class_2248>);
+}
+Compiled from "Item2ObjectMap.java"
+public interface net.fabricmc.fabric.api.util.Item2ObjectMap<V> {
+  public abstract V get(net.minecraft.class_1935);
+  public abstract void add(net.minecraft.class_1935, V);
+  public abstract void add(net.minecraft.class_6862<net.minecraft.class_1792>, V);
+  public abstract void remove(net.minecraft.class_1935);
+  public abstract void remove(net.minecraft.class_6862<net.minecraft.class_1792>);
+  public abstract void clear(net.minecraft.class_1935);
+  public abstract void clear(net.minecraft.class_6862<net.minecraft.class_1792>);
+}

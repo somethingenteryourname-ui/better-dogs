@@ -1,0 +1,42 @@
+Compiled from "ResourceCondition.java"
+public interface net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition {
+  public static final com.mojang.serialization.Codec<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> CODEC;
+  public static final com.mojang.serialization.Codec<java.util.List<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition>> LIST_CODEC;
+  public static final com.mojang.serialization.Codec<net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> CONDITION_CODEC;
+  public abstract net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<?> getType();
+  public abstract boolean test(net.minecraft.class_6903$class_7863);
+}
+Compiled from "ResourceConditionType.java"
+class net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType$1 implements net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<T> {
+  public net.minecraft.class_2960 id();
+  public com.mojang.serialization.MapCodec<T> codec();
+}
+Compiled from "ResourceConditionType.java"
+public interface net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<T extends net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> {
+  public static final com.mojang.serialization.Codec<net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<?>> TYPE_CODEC;
+  public abstract net.minecraft.class_2960 id();
+  public abstract com.mojang.serialization.MapCodec<T> codec();
+  public static <T extends net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition> net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<T> create(net.minecraft.class_2960, com.mojang.serialization.MapCodec<T>);
+}
+Compiled from "ResourceConditions.java"
+public final class net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions {
+  public static final java.lang.String CONDITIONS_KEY;
+  public static final java.lang.String OVERLAYS_KEY;
+  public static void register(net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<?>);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType<?> getConditionType(net.minecraft.class_2960);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition alwaysTrue();
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition not(net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition and(net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition...);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition or(net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition...);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition allModsLoaded(java.lang.String...);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition anyModsLoaded(java.lang.String...);
+  public static <T> net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition tagsPopulated(net.minecraft.class_6862<T>...);
+  public static <T> net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition tagsPopulated(net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, net.minecraft.class_6862<T>...);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition featuresEnabled(net.minecraft.class_2960...);
+  public static net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition featuresEnabled(net.minecraft.class_7696...);
+  public static <T> net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition registryContains(net.minecraft.class_5321<T>...);
+  public static <T> net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition registryContains(net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, net.minecraft.class_2960...);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.conditions.v1.package-info {
+}

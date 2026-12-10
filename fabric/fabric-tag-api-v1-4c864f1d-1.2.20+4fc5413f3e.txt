@@ -1,0 +1,13 @@
+Compiled from "ClientTags.java"
+public final class net.fabricmc.fabric.api.tag.client.v1.ClientTags {
+  public static java.util.Set<net.minecraft.util.Identifier> getOrCreateLocalTag(net.minecraft.registry.tag.TagKey<?>);
+  public static <T> boolean isInWithLocalFallback(net.minecraft.registry.tag.TagKey<T>, T);
+  public static <T> boolean isInWithLocalFallback(net.minecraft.registry.tag.TagKey<T>, net.minecraft.registry.entry.RegistryEntry<T>);
+  public static <T> boolean isInLocal(net.minecraft.registry.tag.TagKey<T>, net.minecraft.registry.RegistryKey<T>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.tag.client.v1.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.tag.v1.package-info {
+}

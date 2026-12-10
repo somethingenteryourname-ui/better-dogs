@@ -1,0 +1,287 @@
+Compiled from "ArmorRenderer.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer$Factory {
+  public abstract net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer createArmorRenderer(net.minecraft.class_5617$class_5618);
+}
+Compiled from "ArmorRenderer.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer {
+  public static void register(net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer$Factory, net.minecraft.class_1935...);
+  public static void register(net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer, net.minecraft.class_1935...);
+  public static <S, D> void submitTransformCopyingModel(net.minecraft.class_3879<? super S>, S, net.minecraft.class_3879<? super D>, D, boolean, net.minecraft.class_11785, net.minecraft.class_4587, net.minecraft.class_1921, int, int, int, net.minecraft.class_1058, int, net.minecraft.class_11683$class_11792);
+  public static <S, D> void submitTransformCopyingModel(net.minecraft.class_3879<? super S>, S, net.minecraft.class_3879<? super D>, D, boolean, net.minecraft.class_11785, net.minecraft.class_4587, net.minecraft.class_1921, int, int, int, net.minecraft.class_11683$class_11792);
+  public abstract void render(net.minecraft.class_4587, net.minecraft.class_11659, net.minecraft.class_1799, net.minecraft.class_10034, net.minecraft.class_1304, int, net.minecraft.class_572<net.minecraft.class_10034>);
+  public default boolean shouldRenderDefaultHeadItem(net.minecraft.class_1309, net.minecraft.class_1799);
+}
+Compiled from "AtlasSourceRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.AtlasSourceRegistry {
+  public static void register(net.minecraft.class_2960, com.mojang.serialization.MapCodec<? extends net.minecraft.class_7948>);
+}
+Compiled from "BlockEntityRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry {
+  public static <E extends net.minecraft.class_2586, S extends net.minecraft.class_11954> void register(net.minecraft.class_2591<E>, net.minecraft.class_5614<? super E, ? super S>);
+}
+Compiled from "BlockRenderLayerMap.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap {
+  public static void putBlock(net.minecraft.class_2248, net.minecraft.class_11515);
+  public static void putBlocks(net.minecraft.class_11515, net.minecraft.class_2248...);
+  public static void putFluid(net.minecraft.class_3611, net.minecraft.class_11515);
+  public static void putFluids(net.minecraft.class_11515, net.minecraft.class_3611...);
+}
+Compiled from "ColorProviderRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry<T, Provider> {
+  public static final net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry<net.minecraft.class_2248, net.minecraft.class_322> BLOCK;
+  public abstract void register(Provider, T...);
+  public abstract Provider get(T);
+}
+Compiled from "ColorResolverRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry {
+  public static void register(net.minecraft.class_6539);
+  public static java.util.Set<net.minecraft.class_6539> getAllResolvers();
+  public static java.util.Set<net.minecraft.class_6539> getCustomResolvers();
+  public static boolean isRegistered(net.minecraft.class_6539);
+}
+Compiled from "DrawItemStackOverlayCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.DrawItemStackOverlayCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.DrawItemStackOverlayCallback> EVENT;
+  public abstract void onDrawItemStackOverlay(net.minecraft.class_332, net.minecraft.class_327, net.minecraft.class_1799, int, int);
+}
+Compiled from "EntityModelLayerRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedEquipmentModelDataProvider {
+  public abstract net.minecraft.class_11677<net.minecraft.class_5607> createEquipmentModelData();
+}
+Compiled from "EntityModelLayerRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedModelDataProvider {
+  public abstract net.minecraft.class_5607 createModelData();
+}
+Compiled from "EntityModelLayerRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry {
+  public static void registerModelLayer(net.minecraft.class_5601, net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedModelDataProvider);
+  public static void registerEquipmentModelLayers(net.minecraft.class_11677<net.minecraft.class_5601>, net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedEquipmentModelDataProvider);
+}
+Compiled from "EntityRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry {
+  public static <E extends net.minecraft.class_1297> void register(net.minecraft.class_1299<? extends E>, net.minecraft.class_5617<E>);
+}
+Compiled from "FabricModel.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.FabricModel<S> {
+  public default net.minecraft.class_630 getChildPart(java.lang.String);
+  public default void copyTransforms(net.minecraft.class_3879<?>);
+}
+Compiled from "FabricRenderPipeline.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.FabricRenderPipeline$Builder {
+  public default com.mojang.blaze3d.pipeline.RenderPipeline$Builder withUsePipelineDrawModeForGui(boolean);
+  public default com.mojang.blaze3d.pipeline.RenderPipeline$Builder withoutUsePipelineDrawModeForGui();
+}
+Compiled from "FabricRenderPipeline.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.FabricRenderPipeline$Snippet {
+  public default java.util.Optional<java.lang.Boolean> usePipelineDrawModeForGui();
+  public static com.mojang.blaze3d.pipeline.RenderPipeline$Snippet withPipelineDrawModeForGui(com.mojang.blaze3d.pipeline.RenderPipeline$Snippet, boolean);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline$Snippet withoutPipelineDrawModeForGui(com.mojang.blaze3d.pipeline.RenderPipeline$Snippet);
+}
+Compiled from "FabricRenderPipeline.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.FabricRenderPipeline {
+  public default boolean usePipelineDrawModeForGui();
+}
+Compiled from "FabricRenderState.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public default <T> T getData(net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T>);
+  public default <T> T getDataOrDefault(net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T>, T);
+  public default <T> void setData(net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T>, T);
+  public default void clearExtraData();
+}
+Compiled from "HudRenderCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback> EVENT;
+  public abstract void onHudRender(net.minecraft.class_332, net.minecraft.class_9779);
+}
+Compiled from "InvalidateRenderStateCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback> EVENT;
+  public abstract void onInvalidate();
+}
+Compiled from "LivingEntityFeatureRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents$AllowCapeRender {
+  public abstract boolean allowCapeRender(net.minecraft.class_10055);
+}
+Compiled from "LivingEntityFeatureRenderEvents.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents$AllowCapeRender> ALLOW_CAPE_RENDER;
+}
+Compiled from "LivingEntityFeatureRendererRegistrationCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback$RegistrationHelper {
+  public abstract <T extends net.minecraft.class_10017> void register(net.minecraft.class_3887<T, ? extends net.minecraft.class_583<T>>);
+}
+Compiled from "LivingEntityFeatureRendererRegistrationCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback> EVENT;
+  public abstract void registerRenderers(net.minecraft.class_1299<? extends net.minecraft.class_1309>, net.minecraft.class_922<?, ?, ?>, net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback$RegistrationHelper, net.minecraft.class_5617$class_5618);
+}
+Compiled from "RenderStateDataKey.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T> {
+  public static <T> net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T> create(java.util.function.Supplier<java.lang.String>);
+  public static <T> net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey<T> create();
+  public java.lang.String toString();
+}
+Compiled from "SpecialBlockRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.SpecialBlockRendererRegistry {
+  public static void register(net.minecraft.class_2248, net.minecraft.class_10515$class_10516);
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context {
+  public abstract net.minecraft.class_4597$class_4598 vertexConsumers();
+  public abstract net.minecraft.class_310 client();
+  public abstract net.minecraft.class_11659 orderedRenderCommandQueue();
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory {
+  public abstract net.minecraft.class_11239<?> createSpecialRenderer(net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context);
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry {
+  public net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry();
+  public static void register(net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory);
+}
+Compiled from "TooltipComponentCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback> EVENT;
+  public abstract net.minecraft.class_5684 getComponent(net.minecraft.class_5632);
+}
+Compiled from "TransformCopyingModel.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.TransformCopyingModel<S, D> extends net.minecraft.class_3879<com.mojang.datafixers.util.Pair<S, D>> {
+  public static <S, D> net.fabricmc.fabric.api.client.rendering.v1.TransformCopyingModel<S, D> create(net.minecraft.class_3879<? super S>, net.minecraft.class_3879<? super D>, boolean);
+  public void setupAnim(com.mojang.datafixers.util.Pair<S, D>);
+  public void method_2819(java.lang.Object);
+}
+Compiled from "HudElement.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement {
+  public abstract void render(net.minecraft.class_332, net.minecraft.class_9779);
+}
+Compiled from "HudElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry {
+  public static void addFirst(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void addLast(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementBefore(net.minecraft.class_2960, net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementAfter(net.minecraft.class_2960, net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void removeElement(net.minecraft.class_2960);
+  public static void replaceElement(net.minecraft.class_2960, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement>);
+}
+Compiled from "HudStatusBarHeightRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry {
+  public static void addLeft(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void addRight(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static int getHeight(net.minecraft.class_2960);
+}
+Compiled from "StatusBarHeightProvider.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider extends java.util.function.ToIntFunction<net.minecraft.class_1657> {
+  public abstract int getStatusBarHeight(net.minecraft.class_1657);
+  public default int applyAsInt(net.minecraft.class_1657);
+  public default int applyAsInt(java.lang.Object);
+}
+Compiled from "VanillaHudElements.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements {
+  public static final net.minecraft.class_2960 MISC_OVERLAYS;
+  public static final net.minecraft.class_2960 CROSSHAIR;
+  public static final net.minecraft.class_2960 SPECTATOR_MENU;
+  public static final net.minecraft.class_2960 HOTBAR;
+  public static final net.minecraft.class_2960 ARMOR_BAR;
+  public static final net.minecraft.class_2960 HEALTH_BAR;
+  public static final net.minecraft.class_2960 FOOD_BAR;
+  public static final net.minecraft.class_2960 AIR_BAR;
+  public static final net.minecraft.class_2960 MOUNT_HEALTH;
+  public static final net.minecraft.class_2960 INFO_BAR;
+  public static final net.minecraft.class_2960 EXPERIENCE_LEVEL;
+  public static final net.minecraft.class_2960 HELD_ITEM_TOOLTIP;
+  public static final net.minecraft.class_2960 SPECTATOR_TOOLTIP;
+  public static final net.minecraft.class_2960 STATUS_EFFECTS;
+  public static final net.minecraft.class_2960 BOSS_BAR;
+  public static final net.minecraft.class_2960 SLEEP;
+  public static final net.minecraft.class_2960 DEMO_TIMER;
+  public static final net.minecraft.class_2960 SCOREBOARD;
+  public static final net.minecraft.class_2960 OVERLAY_MESSAGE;
+  public static final net.minecraft.class_2960 TITLE_AND_SUBTITLE;
+  public static final net.minecraft.class_2960 CHAT;
+  public static final net.minecraft.class_2960 PLAYER_LIST;
+  public static final net.minecraft.class_2960 SUBTITLES;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.rendering.v1.hud.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.rendering.v1.package-info {
+}
+Compiled from "AbstractWorldRenderContext.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.AbstractWorldRenderContext {
+  public abstract net.minecraft.class_757 gameRenderer();
+  public abstract net.minecraft.class_761 worldRenderer();
+  public abstract net.minecraft.class_11658 worldState();
+}
+Compiled from "WorldExtractionContext.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext extends net.fabricmc.fabric.api.client.rendering.v1.world.AbstractWorldRenderContext {
+  public abstract net.minecraft.class_638 world();
+  public abstract net.minecraft.class_4184 camera();
+  public abstract net.minecraft.class_4604 frustum();
+  public abstract net.minecraft.class_9779 tickCounter();
+  public abstract org.joml.Matrix4fc viewMatrix();
+  public abstract org.joml.Matrix4fc cullProjectionMatrix();
+  public abstract boolean blockOutlines();
+}
+Compiled from "WorldRenderContext.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext extends net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext {
+  public abstract net.minecraft.class_11659 commandQueue();
+  public abstract net.minecraft.class_4587 matrices();
+  public abstract net.minecraft.class_4597 consumers();
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterBlockOutlineExtraction {
+  public abstract void afterBlockOutlineExtraction(net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext, net.minecraft.class_239);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterEntities {
+  public abstract void afterEntities(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeBlockOutline {
+  public abstract boolean beforeBlockOutline(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext, net.minecraft.class_12074);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeEntities {
+  public abstract void beforeEntities(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeTranslucent {
+  public abstract void beforeTranslucent(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$DebugRender {
+  public abstract void beforeDebugRender(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndExtraction {
+  public abstract void endExtraction(net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndMain {
+  public abstract void endMain(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$StartMain {
+  public abstract void startMain(net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext);
+}
+Compiled from "WorldRenderEvents.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterBlockOutlineExtraction> AFTER_BLOCK_OUTLINE_EXTRACTION;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndExtraction> END_EXTRACTION;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$StartMain> START_MAIN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeEntities> BEFORE_ENTITIES;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterEntities> AFTER_ENTITIES;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$DebugRender> BEFORE_DEBUG_RENDER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeTranslucent> BEFORE_TRANSLUCENT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeBlockOutline> BEFORE_BLOCK_OUTLINE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndMain> END_MAIN;
+}
+Compiled from "WorldTerrainRenderContext.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext extends net.fabricmc.fabric.api.client.rendering.v1.world.AbstractWorldRenderContext {
+  public abstract net.minecraft.class_11532 sectionState();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.rendering.v1.world.package-info {
+}

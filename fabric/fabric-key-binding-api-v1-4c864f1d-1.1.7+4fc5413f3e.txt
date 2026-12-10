@@ -1,0 +1,8 @@
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.keybinding.v1.package-info {
+}
+Compiled from "KeyBindingHelper.java"
+public final class net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper {
+  public static net.minecraft.client.option.KeyBinding registerKeyBinding(net.minecraft.client.option.KeyBinding);
+  public static net.minecraft.client.util.InputUtil$Key getBoundKeyOf(net.minecraft.client.option.KeyBinding);
+}

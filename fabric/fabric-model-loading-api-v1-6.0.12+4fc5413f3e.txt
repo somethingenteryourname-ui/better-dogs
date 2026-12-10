@@ -1,0 +1,186 @@
+Compiled from "BlockStateResolver.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver$Context {
+  public abstract net.minecraft.class_2248 block();
+  public abstract void setModel(net.minecraft.class_2680, net.minecraft.class_1087$class_9979);
+}
+Compiled from "BlockStateResolver.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver {
+  public abstract void resolveBlockStates(net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver$Context);
+}
+Compiled from "CompositeBlockStateModel.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.CompositeBlockStateModel$Unbaked extends net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel {
+  public static net.fabricmc.fabric.api.client.model.loading.v1.CompositeBlockStateModel$Unbaked of(java.util.List<net.minecraft.class_1087$class_10892>);
+  public abstract java.util.List<net.minecraft.class_1087$class_10892> models();
+}
+Compiled from "CompositeBlockStateModel.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.CompositeBlockStateModel extends net.minecraft.class_1087 {
+  public static net.fabricmc.fabric.api.client.model.loading.v1.CompositeBlockStateModel of(java.util.List<net.minecraft.class_1087>);
+  public abstract java.util.List<net.minecraft.class_1087> models();
+}
+Compiled from "CustomUnbakedBlockStateModel.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel extends net.minecraft.class_1087$class_10892 {
+  public static void register(net.minecraft.class_2960, com.mojang.serialization.MapCodec<? extends net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel>);
+  public abstract com.mojang.serialization.MapCodec<? extends net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel> codec();
+}
+Compiled from "ExtraModelKey.java"
+public final class net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<T> {
+  public static <T> net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<T> create();
+  public static <T> net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<T> create(java.util.function.Supplier<java.lang.String>);
+  public java.lang.String toString();
+}
+Compiled from "FabricBakedModelManager.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager {
+  public default <T> T getModel(net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<T>);
+}
+Compiled from "ModelLoadingPlugin.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context {
+  public abstract void registerBlockStateResolver(net.minecraft.class_2248, net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver);
+  public abstract <T> void addModel(net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey<T>, net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel<T>);
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoad> modifyModelOnLoad();
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock> modifyBlockModelOnLoad();
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock> modifyBlockModelBeforeBake();
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock> modifyBlockModelAfterBake();
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeItem> modifyItemModelBeforeBake();
+  public abstract net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeItem> modifyItemModelAfterBake();
+}
+Compiled from "ModelLoadingPlugin.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin {
+  public static void register(net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin);
+  public static java.util.List<net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin> getAll();
+  public abstract void initialize(net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context {
+  public abstract net.minecraft.class_2680 state();
+  public abstract net.minecraft.class_1087$class_9979 sourceModel();
+  public abstract net.minecraft.class_7775 baker();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock {
+  public abstract net.minecraft.class_1087 modifyModelAfterBake(net.minecraft.class_1087, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeItem$Context {
+  public abstract net.minecraft.class_2960 itemId();
+  public abstract net.minecraft.class_10439$class_10441 sourceModel();
+  public abstract net.minecraft.class_10439$class_10440 bakeContext();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeItem {
+  public abstract net.minecraft.class_10439 modifyModelAfterBake(net.minecraft.class_10439, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeItem$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock$Context {
+  public abstract net.minecraft.class_2680 state();
+  public abstract net.minecraft.class_7775 baker();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock {
+  public abstract net.minecraft.class_1087$class_9979 modifyModelBeforeBake(net.minecraft.class_1087$class_9979, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeItem$Context {
+  public abstract net.minecraft.class_2960 itemId();
+  public abstract net.minecraft.class_10439$class_10440 bakeContext();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeItem {
+  public abstract net.minecraft.class_10439$class_10441 modifyModelBeforeBake(net.minecraft.class_10439$class_10441, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeItem$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoad$Context {
+  public abstract net.minecraft.class_2960 id();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoad {
+  public abstract net.minecraft.class_1100 modifyModelOnLoad(net.minecraft.class_1100, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoad$Context);
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock$Context {
+  public abstract net.minecraft.class_2680 state();
+}
+Compiled from "ModelModifier.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock {
+  public abstract net.minecraft.class_1087$class_9979 modifyModelOnLoad(net.minecraft.class_1087$class_9979, net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock$Context);
+}
+Compiled from "ModelModifier.java"
+public final class net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier {
+  public static final net.minecraft.class_2960 OVERRIDE_PHASE;
+  public static final net.minecraft.class_2960 DEFAULT_PHASE;
+  public static final net.minecraft.class_2960 WRAP_PHASE;
+  public static final net.minecraft.class_2960 WRAP_LAST_PHASE;
+}
+Compiled from "PreparableModelLoadingPlugin.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$DataLoader<T> {
+  public abstract java.util.concurrent.CompletableFuture<T> load(net.minecraft.class_3302$class_11558, java.util.concurrent.Executor);
+}
+Compiled from "PreparableModelLoadingPlugin.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$Holder<T> {
+  public abstract net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$DataLoader<T> loader();
+  public abstract net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin<T> plugin();
+}
+Compiled from "PreparableModelLoadingPlugin.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin<T> {
+  public static <T> void register(net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$DataLoader<T>, net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin<T>);
+  public static java.util.List<net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$Holder<?>> getAll();
+  public abstract void initialize(T, net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context);
+}
+Compiled from "SimpleUnbakedExtraModel.java"
+public final class net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel<T> implements net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel<T> {
+  public net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel(net.minecraft.class_2960, java.util.function.BiFunction<net.minecraft.class_10819, net.minecraft.class_7775, T>);
+  public static net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel<net.minecraft.class_1087> blockStateModel(net.minecraft.class_2960);
+  public static net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel<net.minecraft.class_1087> blockStateModel(net.minecraft.class_2960, net.minecraft.class_3665);
+  public void method_62326(net.minecraft.class_10526$class_10103);
+  public T bake(net.minecraft.class_7775);
+}
+Compiled from "UnbakedExtraModel.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel<T> extends net.minecraft.class_10526 {
+  public abstract T bake(net.minecraft.class_7775);
+}
+Compiled from "UnbakedModelDeserializer.java"
+public interface net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer {
+  public static void register(net.minecraft.class_2960, net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer);
+  public static net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer get(net.minecraft.class_2960);
+  public static net.minecraft.class_1100 deserialize(java.io.Reader) throws com.google.gson.JsonParseException;
+  public abstract net.minecraft.class_1100 deserialize(com.google.gson.JsonObject, com.google.gson.JsonDeserializationContext);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.model.loading.v1.package-info {
+}
+Compiled from "WrapperBakedItemModel.java"
+public abstract class net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBakedItemModel implements net.minecraft.class_10439 {
+  public void method_65584(net.minecraft.class_10444, net.minecraft.class_1799, net.minecraft.class_10442, net.minecraft.class_811, net.minecraft.class_638, net.minecraft.class_11566, int);
+}
+Compiled from "WrapperBlockStateModel.java"
+public abstract class net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel implements net.minecraft.class_1087 {
+  public void method_68513(net.minecraft.class_5819, java.util.List<net.minecraft.class_10889>);
+  public java.util.List<net.minecraft.class_10889> method_68512(net.minecraft.class_5819);
+  public net.minecraft.class_1058 method_68511();
+  public void emitQuads(net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter, net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_2680, net.minecraft.class_5819, java.util.function.Predicate<net.minecraft.class_2350>);
+  public java.lang.Object createGeometryKey(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_2680, net.minecraft.class_5819);
+  public net.minecraft.class_1058 particleSprite(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_2680);
+}
+Compiled from "WrapperUnbakedGroupedBlockStateModel.java"
+public abstract class net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedGroupedBlockStateModel implements net.minecraft.class_1087$class_9979 {
+  public net.minecraft.class_1087 method_65542(net.minecraft.class_2680, net.minecraft.class_7775);
+  public java.lang.Object method_62332(net.minecraft.class_2680);
+  public void method_62326(net.minecraft.class_10526$class_10103);
+}
+Compiled from "WrapperUnbakedItemModel.java"
+public abstract class net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedItemModel implements net.minecraft.class_10439$class_10441 {
+  public void method_62326(net.minecraft.class_10526$class_10103);
+  public com.mojang.serialization.MapCodec<? extends net.minecraft.class_10439$class_10441> method_65585();
+  public net.minecraft.class_10439 method_65587(net.minecraft.class_10439$class_10440);
+}
+Compiled from "WrapperUnbakedModel.java"
+public abstract class net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedModel implements net.minecraft.class_1100 {
+  public java.lang.Boolean comp_3741();
+  public net.minecraft.class_1100$class_4751 comp_3740();
+  public net.minecraft.class_809 comp_3742();
+  public net.minecraft.class_10419$class_10420 comp_3743();
+  public net.minecraft.class_10820 comp_3739();
+  public net.minecraft.class_2960 comp_3744();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.model.loading.v1.wrapper.package-info {
+}

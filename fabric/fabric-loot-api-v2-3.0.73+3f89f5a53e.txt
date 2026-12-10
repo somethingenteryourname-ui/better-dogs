@@ -1,0 +1,50 @@
+Compiled from "FabricLootPoolBuilder.java"
+public interface net.fabricmc.fabric.api.loot.v2.FabricLootPoolBuilder {
+  public default net.minecraft.class_55$class_56 with(net.minecraft.class_79);
+  public default net.minecraft.class_55$class_56 with(java.util.Collection<? extends net.minecraft.class_79>);
+  public default net.minecraft.class_55$class_56 conditionally(net.minecraft.class_5341);
+  public default net.minecraft.class_55$class_56 conditionally(java.util.Collection<? extends net.minecraft.class_5341>);
+  public default net.minecraft.class_55$class_56 apply(net.minecraft.class_117);
+  public default net.minecraft.class_55$class_56 apply(java.util.Collection<? extends net.minecraft.class_117>);
+  public static net.minecraft.class_55$class_56 copyOf(net.minecraft.class_55);
+}
+Compiled from "FabricLootTableBuilder.java"
+public interface net.fabricmc.fabric.api.loot.v2.FabricLootTableBuilder {
+  public default net.minecraft.class_52$class_53 pool(net.minecraft.class_55);
+  public default net.minecraft.class_52$class_53 apply(net.minecraft.class_117);
+  public default net.minecraft.class_52$class_53 pools(java.util.Collection<? extends net.minecraft.class_55>);
+  public default net.minecraft.class_52$class_53 apply(java.util.Collection<? extends net.minecraft.class_117>);
+  public default net.minecraft.class_52$class_53 modifyPools(java.util.function.Consumer<? super net.minecraft.class_55$class_56>);
+  public static net.minecraft.class_52$class_53 copyOf(net.minecraft.class_52);
+}
+Compiled from "LootTableEvents.java"
+public interface net.fabricmc.fabric.api.loot.v2.LootTableEvents$Loaded {
+  public abstract void onLootTablesLoaded(net.minecraft.class_3300, net.minecraft.class_2378<net.minecraft.class_52>);
+}
+Compiled from "LootTableEvents.java"
+public interface net.fabricmc.fabric.api.loot.v2.LootTableEvents$Modify {
+  public abstract void modifyLootTable(net.minecraft.class_5321<net.minecraft.class_52>, net.minecraft.class_52$class_53, net.fabricmc.fabric.api.loot.v2.LootTableSource);
+}
+Compiled from "LootTableEvents.java"
+public interface net.fabricmc.fabric.api.loot.v2.LootTableEvents$Replace {
+  public abstract net.minecraft.class_52 replaceLootTable(net.minecraft.class_5321<net.minecraft.class_52>, net.minecraft.class_52, net.fabricmc.fabric.api.loot.v2.LootTableSource);
+}
+Compiled from "LootTableEvents.java"
+public final class net.fabricmc.fabric.api.loot.v2.LootTableEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v2.LootTableEvents$Replace> REPLACE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v2.LootTableEvents$Modify> MODIFY;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v2.LootTableEvents$Loaded> ALL_LOADED;
+}
+Compiled from "LootTableSource.java"
+public final class net.fabricmc.fabric.api.loot.v2.LootTableSource extends java.lang.Enum<net.fabricmc.fabric.api.loot.v2.LootTableSource> {
+  public static final net.fabricmc.fabric.api.loot.v2.LootTableSource VANILLA;
+  public static final net.fabricmc.fabric.api.loot.v2.LootTableSource MOD;
+  public static final net.fabricmc.fabric.api.loot.v2.LootTableSource DATA_PACK;
+  public static final net.fabricmc.fabric.api.loot.v2.LootTableSource REPLACED;
+  public static net.fabricmc.fabric.api.loot.v2.LootTableSource[] values();
+  public static net.fabricmc.fabric.api.loot.v2.LootTableSource valueOf(java.lang.String);
+  public boolean isBuiltin();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.loot.v2.package-info {
+}

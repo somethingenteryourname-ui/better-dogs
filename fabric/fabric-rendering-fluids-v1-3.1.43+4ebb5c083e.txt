@@ -1,0 +1,44 @@
+Compiled from "FluidRenderHandler.java"
+public interface net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler {
+  public abstract net.minecraft.class_1058[] getFluidSprites(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_3610);
+  public default int getFluidColor(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_3610);
+  public default void renderFluid(net.minecraft.class_2338, net.minecraft.class_1920, net.minecraft.class_4588, net.minecraft.class_2680, net.minecraft.class_3610);
+  public default void reloadTextures(net.minecraft.class_1059);
+}
+Compiled from "FluidRenderHandlerRegistry.java"
+public interface net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry {
+  public static final net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry INSTANCE;
+  public abstract net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler get(net.minecraft.class_3611);
+  public abstract net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler getOverride(net.minecraft.class_3611);
+  public abstract void register(net.minecraft.class_3611, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler);
+  public default void register(net.minecraft.class_3611, net.minecraft.class_3611, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler);
+  public abstract void setBlockTransparency(net.minecraft.class_2248, boolean);
+  public abstract boolean isBlockTransparent(net.minecraft.class_2248);
+}
+Compiled from "FluidRendering.java"
+public interface net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering$DefaultRenderer {
+  public default void render(net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler, net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_4588, net.minecraft.class_2680, net.minecraft.class_3610);
+}
+Compiled from "FluidRendering.java"
+public final class net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering {
+  public static void render(net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler, net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_4588, net.minecraft.class_2680, net.minecraft.class_3610, net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering$DefaultRenderer);
+}
+Compiled from "SimpleFluidRenderHandler.java"
+public class net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler implements net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler {
+  public static final net.minecraft.class_2960 WATER_STILL;
+  public static final net.minecraft.class_2960 WATER_FLOWING;
+  public static final net.minecraft.class_2960 WATER_OVERLAY;
+  public static final net.minecraft.class_2960 LAVA_STILL;
+  public static final net.minecraft.class_2960 LAVA_FLOWING;
+  public net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(net.minecraft.class_2960, net.minecraft.class_2960, net.minecraft.class_2960, int);
+  public net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(net.minecraft.class_2960, net.minecraft.class_2960, net.minecraft.class_2960);
+  public net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(net.minecraft.class_2960, net.minecraft.class_2960, int);
+  public net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(net.minecraft.class_2960, net.minecraft.class_2960);
+  public static net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler coloredWater(int);
+  public net.minecraft.class_1058[] getFluidSprites(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_3610);
+  public void reloadTextures(net.minecraft.class_1059);
+  public int getFluidColor(net.minecraft.class_1920, net.minecraft.class_2338, net.minecraft.class_3610);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.render.fluid.v1.package-info {
+}

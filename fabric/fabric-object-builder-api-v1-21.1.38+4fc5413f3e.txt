@@ -1,0 +1,239 @@
+Compiled from "FabricBlockEntityType.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType {
+  public default void addSupportedBlock(net.minecraft.class_2248);
+}
+Compiled from "FabricBlockEntityTypeBuilder.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder$Factory<T extends net.minecraft.class_2586> {
+  public abstract T create(net.minecraft.class_2338, net.minecraft.class_2680);
+}
+Compiled from "FabricBlockEntityTypeBuilder.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T extends net.minecraft.class_2586> {
+  public static <T extends net.minecraft.class_2586> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T> create(net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder$Factory<? extends T>, net.minecraft.class_2248...);
+  public net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T> addBlock(net.minecraft.class_2248);
+  public net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T> addBlocks(net.minecraft.class_2248...);
+  public net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T> addBlocks(java.util.Collection<? extends net.minecraft.class_2248>);
+  public net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder<T> canPotentiallyExecuteCommands(boolean);
+  public net.minecraft.class_2591<T> build();
+  public net.minecraft.class_2591<T> build(com.mojang.datafixers.types.Type<?>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.object.builder.v1.block.entity.package-info {
+}
+Compiled from "BlockSetTypeBuilder.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder {
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder();
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder openableByHand(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder openableByWindCharge(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder buttonActivatedByArrows(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder pressurePlateActivationRule(net.minecraft.class_8177$class_2441);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder soundGroup(net.minecraft.class_2498);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder doorCloseSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder doorOpenSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder trapdoorCloseSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder trapdoorOpenSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder pressurePlateClickOffSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder pressurePlateClickOnSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder buttonClickOffSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder buttonClickOnSound(net.minecraft.class_3414);
+  public static net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder copyOf(net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder);
+  public static net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder copyOf(net.minecraft.class_8177);
+  public net.minecraft.class_8177 register(net.minecraft.class_2960);
+  public net.minecraft.class_8177 build(net.minecraft.class_2960);
+}
+Compiled from "WoodTypeBuilder.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder {
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder();
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder soundGroup(net.minecraft.class_2498);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder hangingSignSoundGroup(net.minecraft.class_2498);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder fenceGateCloseSound(net.minecraft.class_3414);
+  public net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder fenceGateOpenSound(net.minecraft.class_3414);
+  public static net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder copyOf(net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder);
+  public static net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder copyOf(net.minecraft.class_4719);
+  public net.minecraft.class_4719 register(net.minecraft.class_2960, net.minecraft.class_8177);
+  public net.minecraft.class_4719 build(net.minecraft.class_2960, net.minecraft.class_8177);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.object.builder.v1.block.type.package-info {
+}
+Compiled from "FabricDefaultAttributeRegistry.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry {
+  public static void register(net.minecraft.class_1299<? extends net.minecraft.class_1309>, net.minecraft.class_5132$class_5133);
+  public static void register(net.minecraft.class_1299<? extends net.minecraft.class_1309>, net.minecraft.class_5132);
+}
+Compiled from "FabricEntityType.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Living<T extends net.minecraft.class_1309> {
+  public abstract net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Living<T> defaultAttributes(java.util.function.Supplier<net.minecraft.class_5132$class_5133>);
+}
+Compiled from "FabricEntityType.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Mob<T extends net.minecraft.class_1308> extends net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Living<T> {
+  public abstract net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Mob<T> spawnRestriction(net.minecraft.class_9168, net.minecraft.class_2902$class_2903, net.minecraft.class_1317$class_4306<T>);
+  public abstract net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Mob<T> defaultAttributes(java.util.function.Supplier<net.minecraft.class_5132$class_5133>);
+  public default net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Living defaultAttributes(java.util.function.Supplier);
+}
+Compiled from "FabricEntityType.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder<T extends net.minecraft.class_1297> {
+  public default net.minecraft.class_1299$class_1300<T> alwaysUpdateVelocity(boolean);
+  public default net.minecraft.class_1299$class_1300<T> canPotentiallyExecuteCommands(boolean);
+  public static <T extends net.minecraft.class_1309> net.minecraft.class_1299$class_1300<T> createLiving(net.minecraft.class_1299$class_4049<T>, net.minecraft.class_1311, java.util.function.UnaryOperator<net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Living<T>>);
+  public static <T extends net.minecraft.class_1308> net.minecraft.class_1299$class_1300<T> createMob(net.minecraft.class_1299$class_4049<T>, net.minecraft.class_1311, java.util.function.UnaryOperator<net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Mob<T>>);
+}
+Compiled from "FabricEntityType.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType {
+}
+Compiled from "FabricEntityTypeBuilder.java"
+public class net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T extends net.minecraft.class_1309> extends net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> {
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> spawnGroup(net.minecraft.class_1311);
+  public <N extends T> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<N> entityFactory(net.minecraft.class_1299$class_4049<N>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> specificSpawnBlocks(net.minecraft.class_2248...);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> defaultAttributes(java.util.function.Supplier<net.minecraft.class_5132$class_5133>);
+  public net.minecraft.class_1299<T> build(net.minecraft.class_5321<net.minecraft.class_1299<?>>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder specificSpawnBlocks(net.minecraft.class_2248[]);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder entityFactory(net.minecraft.class_1299$class_4049);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder spawnGroup(net.minecraft.class_1311);
+}
+Compiled from "FabricEntityTypeBuilder.java"
+public class net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T extends net.minecraft.class_1308> extends net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> {
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> spawnGroup(net.minecraft.class_1311);
+  public <N extends T> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<N> entityFactory(net.minecraft.class_1299$class_4049<N>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> specificSpawnBlocks(net.minecraft.class_2248...);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> defaultAttributes(java.util.function.Supplier<net.minecraft.class_5132$class_5133>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> spawnRestriction(net.minecraft.class_9168, net.minecraft.class_2902$class_2903, net.minecraft.class_1317$class_4306<T>);
+  public net.minecraft.class_1299<T> build(net.minecraft.class_5321<net.minecraft.class_1299<?>>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living defaultAttributes(java.util.function.Supplier);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living specificSpawnBlocks(net.minecraft.class_2248[]);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living entityFactory(net.minecraft.class_1299$class_4049);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living spawnGroup(net.minecraft.class_1311);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder specificSpawnBlocks(net.minecraft.class_2248[]);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder entityFactory(net.minecraft.class_1299$class_4049);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder spawnGroup(net.minecraft.class_1311);
+}
+Compiled from "FabricEntityTypeBuilder.java"
+public class net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T extends net.minecraft.class_1297> {
+  public static <T extends net.minecraft.class_1297> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> create();
+  public static <T extends net.minecraft.class_1297> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> create(net.minecraft.class_1311);
+  public static <T extends net.minecraft.class_1297> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> create(net.minecraft.class_1311, net.minecraft.class_1299$class_4049<T>);
+  public static <T extends net.minecraft.class_1309> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living<T> createLiving();
+  public static <T extends net.minecraft.class_1308> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Mob<T> createMob();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> spawnGroup(net.minecraft.class_1311);
+  public <N extends T> net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<N> entityFactory(net.minecraft.class_1299$class_4049<N>);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> disableSummon();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> disableSaving();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> fireImmune();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> spawnableFarFromPlayer();
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> dimensions(net.minecraft.class_4048);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> trackable(int, int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> trackable(int, int, boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> trackRangeChunks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> trackRangeBlocks(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> trackedUpdateRate(int);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> forceTrackedVelocityUpdates(boolean);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> specificSpawnBlocks(net.minecraft.class_2248...);
+  public net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder<T> requires(net.minecraft.class_7696...);
+  public net.minecraft.class_1299<T> build(net.minecraft.class_5321<net.minecraft.class_1299<?>>);
+}
+Compiled from "FabricTrackedDataRegistry.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry {
+  public static void register(net.minecraft.class_2960, net.minecraft.class_2941<?>);
+  public static net.minecraft.class_2941<?> get(net.minecraft.class_2960);
+  public static net.minecraft.class_2960 getId(net.minecraft.class_2941<?>);
+}
+Compiled from "MinecartComparatorLogic.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.entity.MinecartComparatorLogic<T extends net.minecraft.class_1688> {
+  public abstract int getComparatorValue(T, net.minecraft.class_2680, net.minecraft.class_2338);
+}
+Compiled from "MinecartComparatorLogicRegistry.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.entity.MinecartComparatorLogicRegistry {
+  public static net.fabricmc.fabric.api.object.builder.v1.entity.MinecartComparatorLogic<net.minecraft.class_1688> getCustomComparatorLogic(net.minecraft.class_1299<?>);
+  public static <T extends net.minecraft.class_1688> void register(net.minecraft.class_1299<T>, net.fabricmc.fabric.api.object.builder.v1.entity.MinecartComparatorLogic<? super T>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.object.builder.v1.entity.package-info {
+}
+Compiled from "TradeOfferHelper.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$VillagerOffersAdder {
+  public abstract void onRegister(java.util.List<net.minecraft.class_3853$class_1652>, boolean);
+}
+Compiled from "TradeOfferHelper.java"
+public interface net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder {
+  public static final net.minecraft.class_2960 BUY_ITEMS_POOL;
+  public static final net.minecraft.class_2960 SELL_SPECIAL_ITEMS_POOL;
+  public static final net.minecraft.class_2960 SELL_COMMON_ITEMS_POOL;
+  public abstract net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder pool(net.minecraft.class_2960, int, net.minecraft.class_3853$class_1652...);
+  public default net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder pool(net.minecraft.class_2960, int, java.util.Collection<? extends net.minecraft.class_3853$class_1652>);
+  public default net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder addAll(net.minecraft.class_2960, java.util.Collection<? extends net.minecraft.class_3853$class_1652>);
+  public default net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder addAll(net.minecraft.class_2960, net.minecraft.class_3853$class_1652...);
+  public abstract net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder addOffersToPool(net.minecraft.class_2960, net.minecraft.class_3853$class_1652...);
+  public default net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder addOffersToPool(net.minecraft.class_2960, java.util.Collection<net.minecraft.class_3853$class_1652>);
+}
+Compiled from "TradeOfferHelper.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper {
+  public static void registerVillagerOffers(net.minecraft.class_5321<net.minecraft.class_3852>, int, java.util.function.Consumer<java.util.List<net.minecraft.class_3853$class_1652>>);
+  public static void registerVillagerOffers(net.minecraft.class_5321<net.minecraft.class_3852>, int, net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$VillagerOffersAdder);
+  public static synchronized void registerWanderingTraderOffers(java.util.function.Consumer<net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper$WanderingTraderOffersBuilder>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.object.builder.v1.trade.package-info {
+}
+Compiled from "PointOfInterestHelper.java"
+public final class net.fabricmc.fabric.api.object.builder.v1.world.poi.PointOfInterestHelper {
+  public static net.minecraft.class_4158 register(net.minecraft.class_2960, int, int, net.minecraft.class_2248...);
+  public static net.minecraft.class_4158 register(net.minecraft.class_2960, int, int, java.lang.Iterable<net.minecraft.class_2680>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.object.builder.v1.world.poi.package-info {
+}

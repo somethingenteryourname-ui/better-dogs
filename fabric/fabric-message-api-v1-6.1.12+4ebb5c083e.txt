@@ -1,0 +1,126 @@
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$AllowChat {
+  public abstract boolean allowReceiveChatMessage(net.minecraft.class_2561, net.minecraft.class_7471, com.mojang.authlib.GameProfile, net.minecraft.class_2556$class_7602, java.time.Instant);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$AllowGame {
+  public abstract boolean allowReceiveGameMessage(net.minecraft.class_2561, boolean);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$Chat {
+  public abstract void onReceiveChatMessage(net.minecraft.class_2561, net.minecraft.class_7471, com.mojang.authlib.GameProfile, net.minecraft.class_2556$class_7602, java.time.Instant);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$ChatCanceled {
+  public abstract void onReceiveChatMessageCanceled(net.minecraft.class_2561, net.minecraft.class_7471, com.mojang.authlib.GameProfile, net.minecraft.class_2556$class_7602, java.time.Instant);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$Game {
+  public abstract void onReceiveGameMessage(net.minecraft.class_2561, boolean);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$GameCanceled {
+  public abstract void onReceiveGameMessageCanceled(net.minecraft.class_2561, boolean);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$ModifyGame {
+  public abstract net.minecraft.class_2561 modifyReceivedGameMessage(net.minecraft.class_2561, boolean);
+}
+Compiled from "ClientReceiveMessageEvents.java"
+public final class net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$AllowChat> ALLOW_CHAT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$AllowGame> ALLOW_GAME;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$ModifyGame> MODIFY_GAME;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$Chat> CHAT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$Game> GAME;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$ChatCanceled> CHAT_CANCELED;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$GameCanceled> GAME_CANCELED;
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$AllowChat {
+  public abstract boolean allowSendChatMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$AllowCommand {
+  public abstract boolean allowSendCommandMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$Chat {
+  public abstract void onSendChatMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ChatCanceled {
+  public abstract void onSendChatMessageCanceled(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$Command {
+  public abstract void onSendCommandMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$CommandCanceled {
+  public abstract void onSendCommandMessageCanceled(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ModifyChat {
+  public abstract java.lang.String modifySendChatMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public interface net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ModifyCommand {
+  public abstract java.lang.String modifySendCommandMessage(java.lang.String);
+}
+Compiled from "ClientSendMessageEvents.java"
+public final class net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$AllowChat> ALLOW_CHAT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$AllowCommand> ALLOW_COMMAND;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ModifyChat> MODIFY_CHAT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ModifyCommand> MODIFY_COMMAND;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$Chat> CHAT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$Command> COMMAND;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$ChatCanceled> CHAT_CANCELED;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents$CommandCanceled> COMMAND_CANCELED;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.message.v1.package-info {
+}
+Compiled from "ServerMessageDecoratorEvent.java"
+public final class net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent {
+  public static final net.minecraft.class_2960 CONTENT_PHASE;
+  public static final net.minecraft.class_2960 STYLING_PHASE;
+  public static final net.fabricmc.fabric.api.event.Event<net.minecraft.class_7492> EVENT;
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowChatMessage {
+  public abstract boolean allowChatMessage(net.minecraft.class_7471, net.minecraft.class_3222, net.minecraft.class_2556$class_7602);
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowCommandMessage {
+  public abstract boolean allowCommandMessage(net.minecraft.class_7471, net.minecraft.class_2168, net.minecraft.class_2556$class_7602);
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowGameMessage {
+  public abstract boolean allowGameMessage(net.minecraft.server.MinecraftServer, net.minecraft.class_2561, boolean);
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$ChatMessage {
+  public abstract void onChatMessage(net.minecraft.class_7471, net.minecraft.class_3222, net.minecraft.class_2556$class_7602);
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$CommandMessage {
+  public abstract void onCommandMessage(net.minecraft.class_7471, net.minecraft.class_2168, net.minecraft.class_2556$class_7602);
+}
+Compiled from "ServerMessageEvents.java"
+public interface net.fabricmc.fabric.api.message.v1.ServerMessageEvents$GameMessage {
+  public abstract void onGameMessage(net.minecraft.server.MinecraftServer, net.minecraft.class_2561, boolean);
+}
+Compiled from "ServerMessageEvents.java"
+public final class net.fabricmc.fabric.api.message.v1.ServerMessageEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowChatMessage> ALLOW_CHAT_MESSAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowGameMessage> ALLOW_GAME_MESSAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowCommandMessage> ALLOW_COMMAND_MESSAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$ChatMessage> CHAT_MESSAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$GameMessage> GAME_MESSAGE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.message.v1.ServerMessageEvents$CommandMessage> COMMAND_MESSAGE;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.message.v1.package-info {
+}

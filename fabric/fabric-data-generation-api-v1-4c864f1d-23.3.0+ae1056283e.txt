@@ -1,0 +1,143 @@
+Compiled from "FabricEntityLootTableGenerator.java"
+public interface net.fabricmc.fabric.api.datagen.v1.loot.FabricEntityLootTableGenerator {
+  public default net.minecraft.data.loottable.EntityLootTableGenerator withConditions(net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition...);
+}
+Compiled from "FabricLanguageProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider implements net.minecraft.data.DataProvider {
+  public abstract void generateTranslations(net.minecraft.registry.RegistryWrapper$WrapperLookup, net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider$TranslationBuilder);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+  public java.lang.String getName();
+}
+Compiled from "DataGeneratorEntrypoint.java"
+public interface net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint {
+  public abstract void onInitializeDataGenerator(net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator);
+  public default java.lang.String getEffectiveModId();
+  public default void buildRegistry(net.minecraft.registry.RegistryBuilder);
+  public default void addJsonKeySortOrders(net.fabricmc.fabric.api.datagen.v1.JsonKeySortOrderCallback);
+}
+Compiled from "FabricProvidedTagBuilder.java"
+public interface net.fabricmc.fabric.api.datagen.v1.provider.FabricProvidedTagBuilder<E, T> {
+  public default net.minecraft.data.tag.ProvidedTagBuilder<E, T> setReplace(boolean);
+  public default net.minecraft.data.tag.ProvidedTagBuilder<E, T> forceAddTag(net.minecraft.registry.tag.TagKey<T>);
+}
+Compiled from "FabricTagProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider<T> extends net.minecraft.data.tag.TagProvider<T> {
+  public net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput, net.minecraft.registry.RegistryKey<? extends net.minecraft.registry.Registry<T>>, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>);
+  public java.util.Map<net.minecraft.util.Identifier, net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider<T>.AliasGroupBuilder> getAliasGroupBuilders();
+}
+Compiled from "FabricRecipeProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider extends net.minecraft.data.recipe.RecipeGenerator$RecipeProvider {
+  public net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.datagen.v1.builder.package-info {
+}
+Compiled from "SoundTypeBuilder.java"
+public interface net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder {
+  public static net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder of(net.minecraft.sound.SoundEvent);
+  public static net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder of();
+  public default net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder category(net.minecraft.sound.SoundCategory);
+  public abstract net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder replace(boolean);
+  public abstract net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder subtitle(java.lang.String);
+  public abstract net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder sound(net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder$EntryBuilder);
+  public abstract net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder sound(net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder$EntryBuilder, int);
+}
+Compiled from "FabricAdvancementProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider implements net.minecraft.data.DataProvider {
+  public abstract void generateAdvancement(net.minecraft.registry.RegistryWrapper$WrapperLookup, java.util.function.Consumer<net.minecraft.advancement.AdvancementEntry>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+  public java.lang.String getName();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.datagen.v1.recipe.package-info {
+}
+Compiled from "FabricLootTableProvider.java"
+public interface net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableProvider extends net.minecraft.data.loottable.LootTableGenerator,net.minecraft.data.DataProvider {
+  public default java.util.function.BiConsumer<net.minecraft.registry.RegistryKey<net.minecraft.loot.LootTable>, net.minecraft.loot.LootTable$Builder> withConditions(java.util.function.BiConsumer<net.minecraft.registry.RegistryKey<net.minecraft.loot.LootTable>, net.minecraft.loot.LootTable$Builder>, net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition...);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.datagen.v1.package-info {
+}
+Compiled from "FabricDataOutput.java"
+public final class net.fabricmc.fabric.api.datagen.v1.FabricDataOutput extends net.minecraft.data.DataOutput {
+  public net.fabricmc.fabric.api.datagen.v1.FabricDataOutput(net.fabricmc.loader.api.ModContainer, java.nio.file.Path, boolean);
+  public net.fabricmc.loader.api.ModContainer getModContainer();
+  public java.lang.String getModId();
+  public boolean isStrictValidationEnabled();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.datagen.v1.provider.package-info {
+}
+Compiled from "FabricDynamicRegistryProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider implements net.minecraft.data.DataProvider {
+  public net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.datagen.v1.provider.package-info {
+}
+Compiled from "FabricSoundsProvider.java"
+public abstract class net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider implements net.minecraft.data.DataProvider {
+  public net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider(net.minecraft.data.DataOutput, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+}
+Compiled from "FabricDataGenerator.java"
+public final class net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator extends net.minecraft.data.DataGenerator {
+  public net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator(java.nio.file.Path, net.fabricmc.loader.api.ModContainer, boolean, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>);
+  public net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator$Pack createPack();
+  public net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator$Pack createBuiltinResourcePack(net.minecraft.util.Identifier);
+  public net.fabricmc.loader.api.ModContainer getModContainer();
+  public java.lang.String getModId();
+  public boolean isStrictValidationEnabled();
+  public java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup> getRegistries();
+  public net.minecraft.data.DataGenerator$Pack createVanillaPack(boolean);
+  public net.minecraft.data.DataGenerator$Pack createVanillaSubPack(boolean, java.lang.String);
+}
+Compiled from "FabricRecipeExporter.java"
+public interface net.fabricmc.fabric.api.datagen.v1.recipe.FabricRecipeExporter {
+  public default net.minecraft.util.Identifier getRecipeIdentifier(net.minecraft.util.Identifier);
+}
+Compiled from "FabricEntityLootTableProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootTableProvider extends net.minecraft.data.loottable.EntityLootTableGenerator implements net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableProvider {
+  public abstract void generate();
+  public void excludeFromStrictValidation(net.minecraft.entity.EntityType<?>);
+  public void accept(java.util.function.BiConsumer<net.minecraft.registry.RegistryKey<net.minecraft.loot.LootTable>, net.minecraft.loot.LootTable$Builder>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+  public java.lang.String getName();
+}
+Compiled from "FabricBlockLootTableGenerator.java"
+public interface net.fabricmc.fabric.api.datagen.v1.loot.FabricBlockLootTableGenerator {
+  public default net.minecraft.data.loottable.BlockLootTableGenerator withConditions(net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition...);
+}
+Compiled from "SimpleFabricLootTableProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider implements net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableProvider {
+  public net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput, java.util.concurrent.CompletableFuture<net.minecraft.registry.RegistryWrapper$WrapperLookup>, net.minecraft.util.context.ContextType);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+  public java.lang.String getName();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.datagen.v1.loot.package-info {
+}
+Compiled from "FabricCodecDataProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider<T> implements net.minecraft.data.DataProvider {
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+}
+Compiled from "FabricBlockLootTableProvider.java"
+public abstract class net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider extends net.minecraft.data.loottable.BlockLootTableGenerator implements net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableProvider {
+  public abstract void generate();
+  public void excludeFromStrictValidation(net.minecraft.block.Block);
+  public void accept(java.util.function.BiConsumer<net.minecraft.registry.RegistryKey<net.minecraft.loot.LootTable>, net.minecraft.loot.LootTable$Builder>);
+  public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.DataWriter);
+  public java.lang.String getName();
+}
+Compiled from "FabricModelProvider.java"
+public abstract class net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider extends net.minecraft.client.data.ModelProvider {
+  public net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput);
+  public abstract void generateBlockStateModels(net.minecraft.client.data.BlockStateModelGenerator);
+  public abstract void generateItemModels(net.minecraft.client.data.ItemModelGenerator);
+}
+Compiled from "JsonKeySortOrderCallback.java"
+public interface net.fabricmc.fabric.api.datagen.v1.JsonKeySortOrderCallback {
+  public abstract void add(java.lang.String, int);
+}

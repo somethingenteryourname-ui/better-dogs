@@ -1,0 +1,74 @@
+Compiled from "DynamicRegistries.java"
+public final class net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption extends java.lang.Enum<net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption> {
+  public static final net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption SKIP_WHEN_EMPTY;
+  public static net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption[] values();
+  public static net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption valueOf(java.lang.String);
+}
+Compiled from "DynamicRegistries.java"
+public final class net.fabricmc.fabric.api.event.registry.DynamicRegistries {
+  public static java.util.List<net.minecraft.class_7655$class_7657<?>> getDynamicRegistries();
+  public static <T> void register(net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, com.mojang.serialization.Codec<T>);
+  public static <T> void registerSynced(net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, com.mojang.serialization.Codec<T>, net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption...);
+  public static <T> void registerSynced(net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, com.mojang.serialization.Codec<T>, com.mojang.serialization.Codec<T>, net.fabricmc.fabric.api.event.registry.DynamicRegistries$SyncOption...);
+}
+Compiled from "DynamicRegistrySetupCallback.java"
+public interface net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback> EVENT;
+  public abstract void onRegistrySetup(net.fabricmc.fabric.api.event.registry.DynamicRegistryView);
+}
+Compiled from "DynamicRegistryView.java"
+public interface net.fabricmc.fabric.api.event.registry.DynamicRegistryView {
+  public abstract net.minecraft.class_5455 asDynamicRegistryManager();
+  public abstract java.util.stream.Stream<net.minecraft.class_2378<?>> stream();
+  public abstract <T> java.util.Optional<net.minecraft.class_2378<T>> getOptional(net.minecraft.class_5321<? extends net.minecraft.class_2378<? extends T>>);
+  public abstract <T> void registerEntryAdded(net.minecraft.class_5321<? extends net.minecraft.class_2378<? extends T>>, net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback<T>);
+}
+Compiled from "FabricRegistry.java"
+public interface net.fabricmc.fabric.api.event.registry.FabricRegistry {
+  public default void addAlias(net.minecraft.class_2960, net.minecraft.class_2960);
+}
+Compiled from "FabricRegistryBuilder.java"
+public final class net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, R extends net.minecraft.class_2385<T>> {
+  public static <T, R extends net.minecraft.class_2385<T>> net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, R> from(R);
+  public static <T> net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, net.minecraft.class_2370<T>> createSimple(net.minecraft.class_5321<net.minecraft.class_2378<T>>);
+  public static <T> net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, net.minecraft.class_2348<T>> createDefaulted(net.minecraft.class_5321<net.minecraft.class_2378<T>>, net.minecraft.class_2960);
+  public static <T> net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, net.minecraft.class_2370<T>> createSimple(java.lang.Class<T>, net.minecraft.class_2960);
+  public static <T> net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, net.minecraft.class_2348<T>> createDefaulted(java.lang.Class<T>, net.minecraft.class_2960, net.minecraft.class_2960);
+  public net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder<T, R> attribute(net.fabricmc.fabric.api.event.registry.RegistryAttribute);
+  public R buildAndRegister();
+}
+Compiled from "RegistryAttribute.java"
+public final class net.fabricmc.fabric.api.event.registry.RegistryAttribute extends java.lang.Enum<net.fabricmc.fabric.api.event.registry.RegistryAttribute> {
+  public static final net.fabricmc.fabric.api.event.registry.RegistryAttribute SYNCED;
+  public static final net.fabricmc.fabric.api.event.registry.RegistryAttribute MODDED;
+  public static final net.fabricmc.fabric.api.event.registry.RegistryAttribute OPTIONAL;
+  public static net.fabricmc.fabric.api.event.registry.RegistryAttribute[] values();
+  public static net.fabricmc.fabric.api.event.registry.RegistryAttribute valueOf(java.lang.String);
+}
+Compiled from "RegistryAttributeHolder.java"
+public interface net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder {
+  public static net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder get(net.minecraft.class_5321<?>);
+  public static net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder get(net.minecraft.class_2378<?>);
+  public abstract net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder addAttribute(net.fabricmc.fabric.api.event.registry.RegistryAttribute);
+  public abstract boolean hasAttribute(net.fabricmc.fabric.api.event.registry.RegistryAttribute);
+}
+Compiled from "RegistryEntryAddedCallback.java"
+public interface net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback<T> {
+  public abstract void onEntryAdded(int, net.minecraft.class_2960, T);
+  public static <T> net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback<T>> event(net.minecraft.class_2378<T>);
+  public static <T> void allEntries(net.minecraft.class_2378<T>, java.util.function.Consumer<net.minecraft.class_6880$class_6883<T>>);
+}
+Compiled from "RegistryIdRemapCallback.java"
+public interface net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback$RemapState<T> {
+  public abstract it.unimi.dsi.fastutil.ints.Int2IntMap getRawIdChangeMap();
+  public abstract net.minecraft.class_2960 getIdFromOld(int);
+  public abstract net.minecraft.class_2960 getIdFromNew(int);
+}
+Compiled from "RegistryIdRemapCallback.java"
+public interface net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback<T> {
+  public abstract void onRemap(net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback$RemapState<T>);
+  public static <T> net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback<T>> event(net.minecraft.class_2378<T>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.registry.package-info {
+}

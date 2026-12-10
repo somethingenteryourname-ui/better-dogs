@@ -1,0 +1,189 @@
+Compiled from "ConventionalBiomeTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> IN_OVERWORLD;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> IN_THE_END;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> IN_NETHER;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> TAIGA;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> EXTREME_HILLS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> WINDSWEPT;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> JUNGLE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> MESA;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> PLAINS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> SAVANNA;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> ICY;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> AQUATIC_ICY;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> BEACH;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> FOREST;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> BIRCH_FOREST;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> OCEAN;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> DESERT;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> RIVER;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> SWAMP;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> MUSHROOM;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> UNDERGROUND;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> MOUNTAIN;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CLIMATE_HOT;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CLIMATE_TEMPERATE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CLIMATE_COLD;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CLIMATE_WET;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CLIMATE_DRY;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> VEGETATION_SPARSE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> VEGETATION_DENSE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> TREE_CONIFEROUS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> TREE_SAVANNA;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> TREE_JUNGLE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> TREE_DECIDUOUS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> VOID;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> MOUNTAIN_PEAK;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> MOUNTAIN_SLOPE;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> AQUATIC;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> WASTELAND;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> DEAD;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> FLORAL;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> SNOWY;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> BADLANDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> CAVES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> END_ISLANDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> NETHER_FORESTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> SNOWY_PLAINS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> STONY_SHORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> FLOWER_FORESTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> DEEP_OCEAN;
+  public static final net.minecraft.class_6862<net.minecraft.class_1959> SHALLOW_OCEAN;
+}
+Compiled from "ConventionalBlockTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> QUARTZ_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> BOOKSHELVES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> CHESTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> GLASS_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> GLASS_PANES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> SHULKER_BOXES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> WOODEN_BARRELS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> BUDDING_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> BUDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> CLUSTERS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> VILLAGER_JOB_SITES;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> RED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> RED_SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> RED_SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> UNCOLORED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> UNCOLORED_SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> UNCOLORED_SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_2248> MOVEMENT_RESTRICTED;
+}
+Compiled from "ConventionalEnchantmentTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalEnchantmentTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_1887> INCREASES_BLOCK_DROPS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1887> INCREASES_ENTITY_DROPS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1887> WEAPON_DAMAGE_ENHANCEMENT;
+  public static final net.minecraft.class_6862<net.minecraft.class_1887> ENTITY_MOVEMENT_ENHANCEMENT;
+  public static final net.minecraft.class_6862<net.minecraft.class_1887> ENTITY_DEFENSE_ENHANCEMENT;
+}
+Compiled from "ConventionalEntityTypeTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalEntityTypeTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_1299<?>> BOSSES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1299<?>> MINECARTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1299<?>> BOATS;
+}
+Compiled from "ConventionalFluidTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalFluidTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_3611> LAVA;
+  public static final net.minecraft.class_6862<net.minecraft.class_3611> WATER;
+  public static final net.minecraft.class_6862<net.minecraft.class_3611> MILK;
+  public static final net.minecraft.class_6862<net.minecraft.class_3611> HONEY;
+}
+Compiled from "ConventionalItemTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags {
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SHEARS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SPEARS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BOWS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SHIELDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> DUSTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GEMS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> INGOTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> NUGGETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> IRON_INGOTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_IRON_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_IRON_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_GOLD_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_GOLD_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GOLD_INGOTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> REDSTONE_DUSTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> COPPER_INGOTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_COPPER_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RAW_COPPER_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> NETHERITE_INGOTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> QUARTZ_ORES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> QUARTZ;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LAPIS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> DIAMONDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> EMERALDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> COAL;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> FOODS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> POTIONS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> WATER_BUCKETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> ENTITY_WATER_BUCKETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LAVA_BUCKETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> MILK_BUCKETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> EMPTY_BUCKETS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BOOKSHELVES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> CHESTS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GLASS_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GLASS_PANES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SHULKER_BOXES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> WOODEN_BARRELS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BUDDING_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BUDS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> CLUSTERS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> VILLAGER_JOB_SITES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RED_SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RED_SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> UNCOLORED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> UNCOLORED_SANDSTONE_SLABS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> UNCOLORED_SANDSTONE_STAIRS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BLACK_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BLUE_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> BROWN_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> CYAN_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GRAY_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> GREEN_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LIGHT_BLUE_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LIGHT_GRAY_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LIME_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> MAGENTA_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> ORANGE_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> PINK_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> PURPLE_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> RED_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> WHITE_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> YELLOW_DYES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> WATER_BUCKET;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> LAVA_BUCKET;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> MILK_BUCKET;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> EMPTY_BUCKET;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> PICKAXES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SHOVELS;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> HOES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> AXES;
+  public static final net.minecraft.class_6862<net.minecraft.class_1792> SWORDS;
+}
+Compiled from "TagUtil.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.TagUtil {
+  public static <T> boolean isIn(net.minecraft.class_6862<T>, T);
+  public static <T> boolean isIn(net.minecraft.class_5455, net.minecraft.class_6862<T>, T);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.tag.convention.v1.package-info {
+}

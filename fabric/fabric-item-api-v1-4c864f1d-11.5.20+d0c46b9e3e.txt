@@ -1,0 +1,72 @@
+Compiled from "EquipmentSlotProvider.java"
+public interface net.fabricmc.fabric.api.item.v1.EquipmentSlotProvider {
+  public abstract net.minecraft.entity.EquipmentSlot getPreferredEquipmentSlot(net.minecraft.entity.LivingEntity, net.minecraft.item.ItemStack);
+}
+Compiled from "EnchantmentSource.java"
+public final class net.fabricmc.fabric.api.item.v1.EnchantmentSource extends java.lang.Enum<net.fabricmc.fabric.api.item.v1.EnchantmentSource> {
+  public static final net.fabricmc.fabric.api.item.v1.EnchantmentSource VANILLA;
+  public static final net.fabricmc.fabric.api.item.v1.EnchantmentSource MOD;
+  public static final net.fabricmc.fabric.api.item.v1.EnchantmentSource DATA_PACK;
+  public static net.fabricmc.fabric.api.item.v1.EnchantmentSource[] values();
+  public static net.fabricmc.fabric.api.item.v1.EnchantmentSource valueOf(java.lang.String);
+  public boolean isBuiltin();
+}
+Compiled from "EnchantingContext.java"
+public final class net.fabricmc.fabric.api.item.v1.EnchantingContext extends java.lang.Enum<net.fabricmc.fabric.api.item.v1.EnchantingContext> {
+  public static final net.fabricmc.fabric.api.item.v1.EnchantingContext ACCEPTABLE;
+  public static final net.fabricmc.fabric.api.item.v1.EnchantingContext PRIMARY;
+  public static net.fabricmc.fabric.api.item.v1.EnchantingContext[] values();
+  public static net.fabricmc.fabric.api.item.v1.EnchantingContext valueOf(java.lang.String);
+}
+Compiled from "FabricItem.java"
+public interface net.fabricmc.fabric.api.item.v1.FabricItem {
+  public default boolean allowComponentsUpdateAnimation(net.minecraft.entity.player.PlayerEntity, net.minecraft.util.Hand, net.minecraft.item.ItemStack, net.minecraft.item.ItemStack);
+  public default boolean allowContinuingBlockBreaking(net.minecraft.entity.player.PlayerEntity, net.minecraft.item.ItemStack, net.minecraft.item.ItemStack);
+  public default net.minecraft.item.ItemStack getRecipeRemainder(net.minecraft.item.ItemStack);
+  public default boolean canBeEnchantedWith(net.minecraft.item.ItemStack, net.minecraft.registry.entry.RegistryEntry<net.minecraft.enchantment.Enchantment>, net.fabricmc.fabric.api.item.v1.EnchantingContext);
+  public default java.lang.String getCreatorNamespace(net.minecraft.item.ItemStack);
+}
+Compiled from "FabricItemStack.java"
+public interface net.fabricmc.fabric.api.item.v1.FabricItemStack {
+  public default net.minecraft.item.ItemStack getRecipeRemainder();
+  public default boolean canBeEnchantedWith(net.minecraft.registry.entry.RegistryEntry<net.minecraft.enchantment.Enchantment>, net.fabricmc.fabric.api.item.v1.EnchantingContext);
+  public default java.lang.String getCreatorNamespace();
+}
+Compiled from "FabricComponentMapBuilder.java"
+public interface net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder {
+  public default <T> T getOrCreate(net.minecraft.component.ComponentType<T>, java.util.function.Supplier<T>);
+  public default <T> T getOrDefault(net.minecraft.component.ComponentType<T>, T);
+  public default <T> java.util.List<T> getOrEmpty(net.minecraft.component.ComponentType<java.util.List<T>>);
+  public default boolean contains(net.minecraft.component.ComponentType<?>);
+}
+Compiled from "ItemTooltipCallback.java"
+public interface net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback> EVENT;
+  public abstract void getTooltip(net.minecraft.item.ItemStack, net.minecraft.item.Item$TooltipContext, net.minecraft.item.tooltip.TooltipType, java.util.List<net.minecraft.text.Text>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.item.v1.package-info {
+}
+Compiled from "EnchantmentEvents.java"
+public final class net.fabricmc.fabric.api.item.v1.EnchantmentEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.item.v1.EnchantmentEvents$AllowEnchanting> ALLOW_ENCHANTING;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.item.v1.EnchantmentEvents$Modify> MODIFY;
+}
+Compiled from "ComponentTooltipAppenderRegistry.java"
+public interface net.fabricmc.fabric.api.item.v1.ComponentTooltipAppenderRegistry {
+  public static void addFirst(net.minecraft.component.ComponentType<? extends net.minecraft.item.tooltip.TooltipAppender>);
+  public static void addLast(net.minecraft.component.ComponentType<? extends net.minecraft.item.tooltip.TooltipAppender>);
+  public static void addBefore(net.minecraft.component.ComponentType<?>, net.minecraft.component.ComponentType<? extends net.minecraft.item.tooltip.TooltipAppender>);
+  public static void addAfter(net.minecraft.component.ComponentType<?>, net.minecraft.component.ComponentType<? extends net.minecraft.item.tooltip.TooltipAppender>);
+}
+Compiled from "CustomDamageHandler.java"
+public interface net.fabricmc.fabric.api.item.v1.CustomDamageHandler {
+  public abstract int damage(net.minecraft.item.ItemStack, int, net.minecraft.entity.LivingEntity, net.minecraft.entity.EquipmentSlot, java.lang.Runnable);
+}
+Compiled from "DefaultItemComponentEvents.java"
+public final class net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyCallback> MODIFY;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.item.v1.package-info {
+}

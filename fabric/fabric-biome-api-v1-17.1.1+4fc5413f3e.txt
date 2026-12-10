@@ -1,0 +1,130 @@
+Compiled from "BiomeModification.java"
+public class net.fabricmc.fabric.api.biome.v1.BiomeModification {
+  public net.fabricmc.fabric.api.biome.v1.BiomeModification add(net.fabricmc.fabric.api.biome.v1.ModificationPhase, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>, java.util.function.Consumer<net.fabricmc.fabric.api.biome.v1.BiomeModificationContext>);
+  public net.fabricmc.fabric.api.biome.v1.BiomeModification add(net.fabricmc.fabric.api.biome.v1.ModificationPhase, java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>, java.util.function.BiConsumer<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext, net.fabricmc.fabric.api.biome.v1.BiomeModificationContext>);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$AttributesContext {
+  public abstract void addAll(net.minecraft.class_12199);
+  public default void addAll(net.minecraft.class_12199$class_12200);
+  public abstract <T> void set(net.minecraft.class_12197<T>, T);
+  public abstract <T, M> void setModifier(net.minecraft.class_12197<T>, net.minecraft.class_12212<T, M>, M);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$EffectsContext {
+  public abstract void setFogColor(int);
+  public abstract void setWaterColor(int);
+  public abstract void setWaterFogColor(int);
+  public abstract void setSkyColor(int);
+  public abstract void setFoliageColor(java.util.Optional<java.lang.Integer>);
+  public default void setFoliageColor(int);
+  public default void setFoliageColor(java.util.OptionalInt);
+  public default void clearFoliageColor();
+  public abstract void setDryFoliageColor(java.util.Optional<java.lang.Integer>);
+  public default void setDryFoliageColor(int);
+  public default void setDryFoliageColor(java.util.OptionalInt);
+  public default void clearDryFoliageColor();
+  public abstract void setGrassColor(java.util.Optional<java.lang.Integer>);
+  public default void setGrassColor(int);
+  public default void setGrassColor(java.util.OptionalInt);
+  public default void clearGrassColor();
+  public abstract void setGrassColorModifier(net.minecraft.class_4763$class_5486);
+  public abstract void setMusicVolume(float);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$GenerationSettingsContext {
+  public abstract boolean removeFeature(net.minecraft.class_2893$class_2895, net.minecraft.class_5321<net.minecraft.class_6796>);
+  public default boolean removeFeature(net.minecraft.class_5321<net.minecraft.class_6796>);
+  public abstract void addFeature(net.minecraft.class_2893$class_2895, net.minecraft.class_5321<net.minecraft.class_6796>);
+  public abstract void addCarver(net.minecraft.class_5321<net.minecraft.class_2922<?>>);
+  public abstract boolean removeCarver(net.minecraft.class_5321<net.minecraft.class_2922<?>>);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$SpawnSettingsContext {
+  public abstract void setCreatureSpawnProbability(float);
+  public abstract java.util.List<net.minecraft.class_6010<net.minecraft.class_5483$class_1964>> getSpawnEntries(net.minecraft.class_1311);
+  public abstract void addSpawn(net.minecraft.class_1311, net.minecraft.class_5483$class_1964, int);
+  public abstract boolean removeSpawns(java.util.function.BiPredicate<net.minecraft.class_1311, net.minecraft.class_5483$class_1964>);
+  public default boolean removeSpawnsOfEntityType(net.minecraft.class_1299<?>);
+  public default void clearSpawns(net.minecraft.class_1311);
+  public default void clearSpawns();
+  public abstract void setSpawnCost(net.minecraft.class_1299<?>, double, double);
+  public abstract void clearSpawnCost(net.minecraft.class_1299<?>);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$WeatherContext {
+  public abstract void setPrecipitation(boolean);
+  public abstract void setTemperature(float);
+  public abstract void setTemperatureModifier(net.minecraft.class_1959$class_5484);
+  public abstract void setDownfall(float);
+}
+Compiled from "BiomeModificationContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeModificationContext {
+  public abstract net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$WeatherContext getWeather();
+  public abstract net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$AttributesContext getAttributes();
+  public abstract net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$EffectsContext getEffects();
+  public abstract net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$GenerationSettingsContext getGenerationSettings();
+  public abstract net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$SpawnSettingsContext getSpawnSettings();
+}
+Compiled from "BiomeModifications.java"
+public final class net.fabricmc.fabric.api.biome.v1.BiomeModifications {
+  public static void addFeature(java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>, net.minecraft.class_2893$class_2895, net.minecraft.class_5321<net.minecraft.class_6796>);
+  public static void addCarver(java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>, net.minecraft.class_5321<net.minecraft.class_2922<?>>);
+  public static void addSpawn(java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>, net.minecraft.class_1311, net.minecraft.class_1299<?>, int, int, int);
+  public static net.fabricmc.fabric.api.biome.v1.BiomeModification create(net.minecraft.class_2960);
+}
+Compiled from "BiomeSelectionContext.java"
+public interface net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext {
+  public abstract net.minecraft.class_5321<net.minecraft.class_1959> getBiomeKey();
+  public abstract net.minecraft.class_1959 getBiome();
+  public abstract net.minecraft.class_6880<net.minecraft.class_1959> getBiomeRegistryEntry();
+  public default boolean hasFeature(net.minecraft.class_5321<net.minecraft.class_2975<?, ?>>);
+  public default boolean hasPlacedFeature(net.minecraft.class_5321<net.minecraft.class_6796>);
+  public abstract java.util.Optional<net.minecraft.class_5321<net.minecraft.class_2975<?, ?>>> getFeatureKey(net.minecraft.class_2975<?, ?>);
+  public abstract java.util.Optional<net.minecraft.class_5321<net.minecraft.class_6796>> getPlacedFeatureKey(net.minecraft.class_6796);
+  public abstract boolean validForStructure(net.minecraft.class_5321<net.minecraft.class_3195>);
+  public abstract java.util.Optional<net.minecraft.class_5321<net.minecraft.class_3195>> getStructureKey(net.minecraft.class_3195);
+  public abstract boolean canGenerateIn(net.minecraft.class_5321<net.minecraft.class_5363>);
+  public abstract boolean hasTag(net.minecraft.class_6862<net.minecraft.class_1959>);
+}
+Compiled from "BiomeSelectors.java"
+public final class net.fabricmc.fabric.api.biome.v1.BiomeSelectors {
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> all();
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> vanilla();
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> foundInOverworld();
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> foundInTheNether();
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> foundInTheEnd();
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> tag(net.minecraft.class_6862<net.minecraft.class_1959>);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> excludeByKey(net.minecraft.class_5321<net.minecraft.class_1959>...);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> excludeByKey(java.util.Collection<net.minecraft.class_5321<net.minecraft.class_1959>>);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> includeByKey(net.minecraft.class_5321<net.minecraft.class_1959>...);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> includeByKey(java.util.Collection<net.minecraft.class_5321<net.minecraft.class_1959>>);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> spawnsOneOf(net.minecraft.class_1299<?>...);
+  public static java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> spawnsOneOf(java.util.Set<net.minecraft.class_1299<?>>);
+}
+Compiled from "ModificationPhase.java"
+public final class net.fabricmc.fabric.api.biome.v1.ModificationPhase extends java.lang.Enum<net.fabricmc.fabric.api.biome.v1.ModificationPhase> {
+  public static final net.fabricmc.fabric.api.biome.v1.ModificationPhase ADDITIONS;
+  public static final net.fabricmc.fabric.api.biome.v1.ModificationPhase REMOVALS;
+  public static final net.fabricmc.fabric.api.biome.v1.ModificationPhase REPLACEMENTS;
+  public static final net.fabricmc.fabric.api.biome.v1.ModificationPhase POST_PROCESSING;
+  public static net.fabricmc.fabric.api.biome.v1.ModificationPhase[] values();
+  public static net.fabricmc.fabric.api.biome.v1.ModificationPhase valueOf(java.lang.String);
+}
+Compiled from "NetherBiomes.java"
+public final class net.fabricmc.fabric.api.biome.v1.NetherBiomes {
+  public static void addNetherBiome(net.minecraft.class_5321<net.minecraft.class_1959>, net.minecraft.class_6544$class_6553);
+  public static void addNetherBiome(net.minecraft.class_5321<net.minecraft.class_1959>, net.minecraft.class_6544$class_4762);
+  public static boolean canGenerateInNether(net.minecraft.class_5321<net.minecraft.class_1959>);
+}
+Compiled from "TheEndBiomes.java"
+public final class net.fabricmc.fabric.api.biome.v1.TheEndBiomes {
+  public static void addMainIslandBiome(net.minecraft.class_5321<net.minecraft.class_1959>, double);
+  public static void addHighlandsBiome(net.minecraft.class_5321<net.minecraft.class_1959>, double);
+  public static void addSmallIslandsBiome(net.minecraft.class_5321<net.minecraft.class_1959>, double);
+  public static void addMidlandsBiome(net.minecraft.class_5321<net.minecraft.class_1959>, net.minecraft.class_5321<net.minecraft.class_1959>, double);
+  public static void addBarrensBiome(net.minecraft.class_5321<net.minecraft.class_1959>, net.minecraft.class_5321<net.minecraft.class_1959>, double);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.biome.v1.package-info {
+}

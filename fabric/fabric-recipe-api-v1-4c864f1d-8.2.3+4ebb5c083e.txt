@@ -1,0 +1,74 @@
+Compiled from "FabricIngredient.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.FabricIngredient {
+  public default net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient getCustomIngredient();
+  public default boolean requiresTesting();
+}
+Compiled from "FabricServerRecipeManager.java"
+public interface net.fabricmc.fabric.api.recipe.v1.FabricServerRecipeManager extends net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager {
+  public default <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.stream.Stream<net.minecraft.recipe.RecipeEntry<T>> getAllMatches(net.minecraft.recipe.RecipeType<T>, I, net.minecraft.world.World);
+  public default <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.Collection<net.minecraft.recipe.RecipeEntry<T>> getAllOfType(net.minecraft.recipe.RecipeType<T>);
+}
+Compiled from "DefaultCustomIngredients.java"
+public final class net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients {
+  public static net.minecraft.recipe.Ingredient all(net.minecraft.recipe.Ingredient...);
+  public static net.minecraft.recipe.Ingredient any(net.minecraft.recipe.Ingredient...);
+  public static net.minecraft.recipe.Ingredient difference(net.minecraft.recipe.Ingredient, net.minecraft.recipe.Ingredient);
+  public static net.minecraft.recipe.Ingredient components(net.minecraft.recipe.Ingredient, net.minecraft.component.ComponentChanges);
+  public static net.minecraft.recipe.Ingredient components(net.minecraft.recipe.Ingredient, java.util.function.UnaryOperator<net.minecraft.component.ComponentChanges$Builder>);
+  public static net.minecraft.recipe.Ingredient components(net.minecraft.item.ItemStack);
+  public static net.minecraft.recipe.Ingredient customData(net.minecraft.recipe.Ingredient, net.minecraft.nbt.NbtCompound);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.recipe.v1.sync.package-info {
+}
+Compiled from "CustomIngredientSerializer.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<T extends net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient> {
+  public static void register(net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?>);
+  public static net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?> get(net.minecraft.util.Identifier);
+  public abstract net.minecraft.util.Identifier getIdentifier();
+  public abstract com.mojang.serialization.MapCodec<T> getCodec();
+  public abstract net.minecraft.network.codec.PacketCodec<net.minecraft.network.RegistryByteBuf, T> getPacketCodec();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.ingredient.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.sync.package-info {
+}
+Compiled from "ClientRecipeSynchronizedEvent.java"
+public interface net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent> EVENT;
+  public abstract void onRecipesSynchronized(net.minecraft.client.MinecraftClient, net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes);
+}
+Compiled from "RecipeSynchronization.java"
+public final class net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization {
+  public static final net.minecraft.util.Identifier RECIPE_SYNC_EVENT_PHASE;
+  public static void synchronizeRecipeSerializer(net.minecraft.recipe.RecipeSerializer<?>);
+}
+Compiled from "CustomIngredient.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient {
+  public abstract boolean test(net.minecraft.item.ItemStack);
+  public abstract java.util.stream.Stream<net.minecraft.registry.entry.RegistryEntry<net.minecraft.item.Item>> getMatchingItems();
+  public abstract boolean requiresTesting();
+  public abstract net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?> getSerializer();
+  public default net.minecraft.recipe.display.SlotDisplay toDisplay();
+  public default net.minecraft.recipe.Ingredient toVanilla();
+}
+Compiled from "FabricRecipeManager.java"
+public interface net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager {
+  public default net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes getSynchronizedRecipes();
+}
+Compiled from "SynchronizedRecipes.java"
+public interface net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes {
+  public abstract <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.stream.Stream<net.minecraft.recipe.RecipeEntry<T>> getAllMatches(net.minecraft.recipe.RecipeType<T>, I, net.minecraft.world.World);
+  public abstract <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.Collection<net.minecraft.recipe.RecipeEntry<T>> getAllOfType(net.minecraft.recipe.RecipeType<T>);
+  public default <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.Optional<net.minecraft.recipe.RecipeEntry<T>> getFirstMatch(net.minecraft.recipe.RecipeType<T>, I, net.minecraft.world.World, net.minecraft.registry.RegistryKey<net.minecraft.recipe.Recipe<?>>);
+  public default <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.Optional<net.minecraft.recipe.RecipeEntry<T>> getFirstMatch(net.minecraft.recipe.RecipeType<T>, I, net.minecraft.world.World, net.minecraft.recipe.RecipeEntry<T>);
+  public abstract <I extends net.minecraft.recipe.input.RecipeInput, T extends net.minecraft.recipe.Recipe<I>> java.util.Optional<net.minecraft.recipe.RecipeEntry<T>> getFirstMatch(net.minecraft.recipe.RecipeType<T>, I, net.minecraft.world.World);
+  public abstract net.minecraft.recipe.RecipeEntry<?> get(net.minecraft.registry.RegistryKey<net.minecraft.recipe.Recipe<?>>);
+  public default <T extends net.minecraft.recipe.Recipe<?>> net.minecraft.recipe.RecipeEntry<T> get(net.minecraft.recipe.RecipeType<T>, net.minecraft.registry.RegistryKey<net.minecraft.recipe.Recipe<?>>);
+  public abstract java.util.Collection<net.minecraft.recipe.RecipeEntry<?>> recipes();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.package-info {
+}

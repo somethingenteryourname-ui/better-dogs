@@ -1,0 +1,74 @@
+Compiled from "ClientRecipeSynchronizedEvent.java"
+public interface net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent> EVENT;
+  public abstract void onRecipesSynchronized(net.minecraft.class_310, net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.recipe.v1.sync.package-info {
+}
+Compiled from "FabricRecipeManager.java"
+public interface net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager {
+  public default net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes getSynchronizedRecipes();
+}
+Compiled from "FabricServerRecipeManager.java"
+public interface net.fabricmc.fabric.api.recipe.v1.FabricServerRecipeManager extends net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager {
+  public default <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.stream.Stream<net.minecraft.class_8786<T>> getAllMatches(net.minecraft.class_3956<T>, I, net.minecraft.class_1937);
+  public default <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.Collection<net.minecraft.class_8786<T>> getAllOfType(net.minecraft.class_3956<T>);
+}
+Compiled from "CustomIngredient.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient {
+  public abstract boolean test(net.minecraft.class_1799);
+  public abstract java.util.stream.Stream<net.minecraft.class_6880<net.minecraft.class_1792>> getMatchingItems();
+  public abstract boolean requiresTesting();
+  public abstract net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?> getSerializer();
+  public default net.minecraft.class_10302 toDisplay();
+  public default net.minecraft.class_1856 toVanilla();
+}
+Compiled from "CustomIngredientSerializer.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<T extends net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient> {
+  public static void register(net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?>);
+  public static net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer<?> get(net.minecraft.class_2960);
+  public abstract net.minecraft.class_2960 getIdentifier();
+  public abstract com.mojang.serialization.MapCodec<T> getCodec();
+  public abstract net.minecraft.class_9139<net.minecraft.class_9129, T> getPacketCodec();
+}
+Compiled from "DefaultCustomIngredients.java"
+public final class net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients {
+  public static net.minecraft.class_1856 all(net.minecraft.class_1856...);
+  public static net.minecraft.class_1856 any(net.minecraft.class_1856...);
+  public static net.minecraft.class_1856 difference(net.minecraft.class_1856, net.minecraft.class_1856);
+  public static net.minecraft.class_1856 components(net.minecraft.class_1856, net.minecraft.class_9326);
+  public static net.minecraft.class_1856 components(net.minecraft.class_1856, java.util.function.UnaryOperator<net.minecraft.class_9326$class_9327>);
+  public static net.minecraft.class_1856 components(net.minecraft.class_1799);
+  public static net.minecraft.class_1856 customData(net.minecraft.class_1856, net.minecraft.class_2487);
+}
+Compiled from "FabricIngredient.java"
+public interface net.fabricmc.fabric.api.recipe.v1.ingredient.FabricIngredient {
+  public default net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient getCustomIngredient();
+  public default boolean requiresTesting();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.ingredient.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.package-info {
+}
+Compiled from "RecipeSynchronization.java"
+public final class net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization {
+  public static final net.minecraft.class_2960 RECIPE_SYNC_EVENT_PHASE;
+  public static void synchronizeRecipeSerializer(net.minecraft.class_1865<?>);
+}
+Compiled from "SynchronizedRecipes.java"
+public interface net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes {
+  public abstract <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.stream.Stream<net.minecraft.class_8786<T>> getAllMatches(net.minecraft.class_3956<T>, I, net.minecraft.class_1937);
+  public abstract <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.Collection<net.minecraft.class_8786<T>> getAllOfType(net.minecraft.class_3956<T>);
+  public default <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.Optional<net.minecraft.class_8786<T>> getFirstMatch(net.minecraft.class_3956<T>, I, net.minecraft.class_1937, net.minecraft.class_5321<net.minecraft.class_1860<?>>);
+  public default <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.Optional<net.minecraft.class_8786<T>> getFirstMatch(net.minecraft.class_3956<T>, I, net.minecraft.class_1937, net.minecraft.class_8786<T>);
+  public abstract <I extends net.minecraft.class_9695, T extends net.minecraft.class_1860<I>> java.util.Optional<net.minecraft.class_8786<T>> getFirstMatch(net.minecraft.class_3956<T>, I, net.minecraft.class_1937);
+  public abstract net.minecraft.class_8786<?> get(net.minecraft.class_5321<net.minecraft.class_1860<?>>);
+  public default <T extends net.minecraft.class_1860<?>> net.minecraft.class_8786<T> get(net.minecraft.class_3956<T>, net.minecraft.class_5321<net.minecraft.class_1860<?>>);
+  public abstract java.util.Collection<net.minecraft.class_8786<?>> recipes();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.recipe.v1.sync.package-info {
+}

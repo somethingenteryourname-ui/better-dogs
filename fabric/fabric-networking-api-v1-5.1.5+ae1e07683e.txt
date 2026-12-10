@@ -1,0 +1,379 @@
+Compiled from "C2SConfigurationChannelEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Register {
+  public abstract void onChannelRegister(net.minecraft.class_8674, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "C2SConfigurationChannelEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Unregister {
+  public abstract void onChannelUnregister(net.minecraft.class_8674, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "C2SConfigurationChannelEvents.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Register> REGISTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Unregister> UNREGISTER;
+}
+Compiled from "C2SPlayChannelEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register {
+  public abstract void onChannelRegister(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "C2SPlayChannelEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister {
+  public abstract void onChannelUnregister(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "C2SPlayChannelEvents.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register> REGISTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister> UNREGISTER;
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Complete {
+  public abstract void onConfigurationComplete(net.minecraft.class_8674, net.minecraft.class_310);
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Disconnect {
+  public abstract void onConfigurationDisconnect(net.minecraft.class_8674, net.minecraft.class_310);
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Init {
+  public abstract void onConfigurationInit(net.minecraft.class_8674, net.minecraft.class_310);
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Ready {
+  public abstract void onConfigurationReady(net.minecraft.class_8674, net.minecraft.class_310);
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Start {
+  public abstract void onConfigurationStart(net.minecraft.class_8674, net.minecraft.class_310);
+}
+Compiled from "ClientConfigurationConnectionEvents.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Init> INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Start> START;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Complete> COMPLETE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Disconnect> DISCONNECT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Ready> READY;
+}
+Compiled from "ClientConfigurationNetworking.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T extends net.minecraft.class_8710> {
+  public abstract void receive(T, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$Context);
+}
+Compiled from "ClientConfigurationNetworking.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$Context {
+  public abstract net.minecraft.class_310 client();
+  public abstract net.minecraft.class_8674 networkHandler();
+  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
+}
+Compiled from "ClientConfigurationNetworking.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking {
+  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_8710$class_9154<?>);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<?> unregisterReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getReceived() throws java.lang.IllegalStateException;
+  public static java.util.Set<net.minecraft.class_2960> getSendable() throws java.lang.IllegalStateException;
+  public static boolean canSend(net.minecraft.class_2960) throws java.lang.IllegalArgumentException;
+  public static boolean canSend(net.minecraft.class_8710$class_9154<?>);
+  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender() throws java.lang.IllegalStateException;
+  public static void send(net.minecraft.class_8710);
+}
+Compiled from "ClientLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Disconnect {
+  public abstract void onLoginDisconnect(net.minecraft.class_635, net.minecraft.class_310);
+}
+Compiled from "ClientLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Init {
+  public abstract void onLoginStart(net.minecraft.class_635, net.minecraft.class_310);
+}
+Compiled from "ClientLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$QueryStart {
+  public abstract void onLoginQueryStart(net.minecraft.class_635, net.minecraft.class_310);
+}
+Compiled from "ClientLoginConnectionEvents.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Init> INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$QueryStart> QUERY_START;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Disconnect> DISCONNECT;
+}
+Compiled from "ClientLoginNetworking.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler {
+  public abstract java.util.concurrent.CompletableFuture<net.minecraft.class_2540> receive(net.minecraft.class_310, net.minecraft.class_635, net.minecraft.class_2540, java.util.function.Consumer<io.netty.channel.ChannelFutureListener>);
+}
+Compiled from "ClientLoginNetworking.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking {
+  public static boolean registerGlobalReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler);
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler unregisterGlobalReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static boolean registerReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler) throws java.lang.IllegalStateException;
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler unregisterReceiver(net.minecraft.class_2960) throws java.lang.IllegalStateException;
+}
+Compiled from "ClientPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Disconnect {
+  public abstract void onPlayDisconnect(net.minecraft.class_634, net.minecraft.class_310);
+}
+Compiled from "ClientPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Init {
+  public abstract void onPlayInit(net.minecraft.class_634, net.minecraft.class_310);
+}
+Compiled from "ClientPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Join {
+  public abstract void onPlayReady(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310);
+}
+Compiled from "ClientPlayConnectionEvents.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Init> INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Join> JOIN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Disconnect> DISCONNECT;
+}
+Compiled from "ClientPlayNetworking.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$Context {
+  public abstract net.minecraft.class_310 client();
+  public abstract net.minecraft.class_746 player();
+  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
+}
+Compiled from "ClientPlayNetworking.java"
+public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T extends net.minecraft.class_8710> {
+  public abstract void receive(T, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$Context);
+}
+Compiled from "ClientPlayNetworking.java"
+public final class net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking {
+  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<?> unregisterReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getReceived() throws java.lang.IllegalStateException;
+  public static java.util.Set<net.minecraft.class_2960> getSendable() throws java.lang.IllegalStateException;
+  public static boolean canSend(net.minecraft.class_2960) throws java.lang.IllegalArgumentException;
+  public static boolean canSend(net.minecraft.class_8710$class_9154<?>);
+  public static <T extends net.minecraft.class_8710> net.minecraft.class_2596<net.minecraft.class_8706> createC2SPacket(T);
+  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender() throws java.lang.IllegalStateException;
+  public static void send(net.minecraft.class_8710);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.networking.v1.package-info {
+}
+Compiled from "EntityTrackingEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StartTracking {
+  public abstract void onStartTracking(net.minecraft.class_1297, net.minecraft.class_3222);
+}
+Compiled from "EntityTrackingEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StopTracking {
+  public abstract void onStopTracking(net.minecraft.class_1297, net.minecraft.class_3222);
+}
+Compiled from "EntityTrackingEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StartTracking> START_TRACKING;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StopTracking> STOP_TRACKING;
+}
+Compiled from "FabricServerConfigurationNetworkHandler.java"
+public interface net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationNetworkHandler {
+  public default void addTask(net.minecraft.class_8605);
+  public default void completeTask(net.minecraft.class_8605$class_8606);
+}
+Compiled from "LoginPacketSender.java"
+public interface net.fabricmc.fabric.api.networking.v1.LoginPacketSender extends net.fabricmc.fabric.api.networking.v1.PacketSender {
+  public abstract net.minecraft.class_2596<?> createPacket(net.minecraft.class_2960, net.minecraft.class_2540);
+  public default void sendPacket(net.minecraft.class_2960, net.minecraft.class_2540);
+  public default void sendPacket(net.minecraft.class_2960, net.minecraft.class_2540, io.netty.channel.ChannelFutureListener);
+}
+Compiled from "PacketByteBufs.java"
+public final class net.fabricmc.fabric.api.networking.v1.PacketByteBufs {
+  public static net.minecraft.class_2540 empty();
+  public static net.minecraft.class_2540 create();
+  public static net.minecraft.class_2540 readBytes(io.netty.buffer.ByteBuf, int);
+  public static net.minecraft.class_2540 readSlice(io.netty.buffer.ByteBuf, int);
+  public static net.minecraft.class_2540 readRetainedSlice(io.netty.buffer.ByteBuf, int);
+  public static net.minecraft.class_2540 copy(io.netty.buffer.ByteBuf);
+  public static net.minecraft.class_2540 copy(io.netty.buffer.ByteBuf, int, int);
+  public static net.minecraft.class_2540 slice(io.netty.buffer.ByteBuf);
+  public static net.minecraft.class_2540 retainedSlice(io.netty.buffer.ByteBuf);
+  public static net.minecraft.class_2540 slice(io.netty.buffer.ByteBuf, int, int);
+  public static net.minecraft.class_2540 retainedSlice(io.netty.buffer.ByteBuf, int, int);
+  public static net.minecraft.class_2540 duplicate(io.netty.buffer.ByteBuf);
+  public static net.minecraft.class_2540 retainedDuplicate(io.netty.buffer.ByteBuf);
+}
+Compiled from "PacketSender.java"
+public interface net.fabricmc.fabric.api.networking.v1.PacketSender {
+  public abstract net.minecraft.class_2596<?> createPacket(net.minecraft.class_8710);
+  public default void sendPacket(net.minecraft.class_2596<?>);
+  public default void sendPacket(net.minecraft.class_8710);
+  public abstract void sendPacket(net.minecraft.class_2596<?>, io.netty.channel.ChannelFutureListener);
+  public default void sendPacket(net.minecraft.class_8710, io.netty.channel.ChannelFutureListener);
+  public abstract void disconnect(net.minecraft.class_2561);
+}
+Compiled from "PayloadTypeRegistry.java"
+public interface net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<B extends net.minecraft.class_2540> {
+  public abstract <T extends net.minecraft.class_8710> net.minecraft.class_8710$class_9155<? super B, T> register(net.minecraft.class_8710$class_9154<T>, net.minecraft.class_9139<? super B, T>);
+  public abstract <T extends net.minecraft.class_8710> net.minecraft.class_8710$class_9155<? super B, T> registerLarge(net.minecraft.class_8710$class_9154<T>, net.minecraft.class_9139<? super B, T>, int);
+  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_2540> configurationC2S();
+  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_2540> configurationS2C();
+  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_9129> playC2S();
+  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_9129> playS2C();
+}
+Compiled from "PlayerLookup.java"
+public final class net.fabricmc.fabric.api.networking.v1.PlayerLookup {
+  public static java.util.Collection<net.minecraft.class_3222> all(net.minecraft.server.MinecraftServer);
+  public static java.util.Collection<net.minecraft.class_3222> world(net.minecraft.class_3218);
+  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_3218, net.minecraft.class_1923);
+  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_1297);
+  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_2586);
+  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_3218, net.minecraft.class_2338);
+  public static java.util.Collection<net.minecraft.class_3222> around(net.minecraft.class_3218, net.minecraft.class_243, double);
+  public static java.util.Collection<net.minecraft.class_3222> around(net.minecraft.class_3218, net.minecraft.class_2382, double);
+}
+Compiled from "S2CConfigurationChannelEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Register {
+  public abstract void onChannelRegister(net.minecraft.class_8610, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "S2CConfigurationChannelEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Unregister {
+  public abstract void onChannelUnregister(net.minecraft.class_8610, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "S2CConfigurationChannelEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Register> REGISTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Unregister> UNREGISTER;
+}
+Compiled from "S2CPlayChannelEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Register {
+  public abstract void onChannelRegister(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "S2CPlayChannelEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Unregister {
+  public abstract void onChannelUnregister(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
+}
+Compiled from "S2CPlayChannelEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Register> REGISTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Unregister> UNREGISTER;
+}
+Compiled from "ServerConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure {
+  public abstract void onSendConfiguration(net.minecraft.class_8610, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerConfigurationConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Disconnect {
+  public abstract void onConfigureDisconnect(net.minecraft.class_8610, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerConfigurationConnectionEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure> BEFORE_CONFIGURE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure> CONFIGURE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Disconnect> DISCONNECT;
+}
+Compiled from "ServerConfigurationNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T extends net.minecraft.class_8710> {
+  public abstract void receive(T, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$Context);
+}
+Compiled from "ServerConfigurationNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$Context {
+  public abstract net.minecraft.server.MinecraftServer server();
+  public abstract net.minecraft.class_8610 networkHandler();
+  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
+}
+Compiled from "ServerConfigurationNetworking.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking {
+  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T>);
+  public static net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8610, net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T>);
+  public static net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<?> unregisterReceiver(net.minecraft.class_8610, net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_8610);
+  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_8610);
+  public static boolean canSend(net.minecraft.class_8610, net.minecraft.class_2960);
+  public static boolean canSend(net.minecraft.class_8610, net.minecraft.class_8710$class_9154<?>);
+  public static net.minecraft.class_2596<net.minecraft.class_8705> createS2CPacket(net.minecraft.class_8710);
+  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_8610);
+  public static void send(net.minecraft.class_8610, net.minecraft.class_8710);
+  public static net.minecraft.server.MinecraftServer getServer(net.minecraft.class_8610);
+  public static boolean isReconfiguring(net.minecraft.class_8610);
+}
+Compiled from "ServerLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Disconnect {
+  public abstract void onLoginDisconnect(net.minecraft.class_3248, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Init {
+  public abstract void onLoginInit(net.minecraft.class_3248, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerLoginConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$QueryStart {
+  public abstract void onLoginStart(net.minecraft.class_3248, net.minecraft.server.MinecraftServer, net.fabricmc.fabric.api.networking.v1.LoginPacketSender, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer);
+}
+Compiled from "ServerLoginConnectionEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Init> INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$QueryStart> QUERY_START;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Disconnect> DISCONNECT;
+}
+Compiled from "ServerLoginNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler {
+  public abstract void receive(net.minecraft.server.MinecraftServer, net.minecraft.class_3248, boolean, net.minecraft.class_2540, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer, net.fabricmc.fabric.api.networking.v1.PacketSender);
+}
+Compiled from "ServerLoginNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer {
+  public abstract void waitFor(java.util.concurrent.Future<?>);
+}
+Compiled from "ServerLoginNetworking.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking {
+  public static boolean registerGlobalReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler);
+  public static net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler unregisterGlobalReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static boolean registerReceiver(net.minecraft.class_3248, net.minecraft.class_2960, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler);
+  public static net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler unregisterReceiver(net.minecraft.class_3248, net.minecraft.class_2960);
+  public static net.minecraft.server.MinecraftServer getServer(net.minecraft.class_3248);
+  public static net.fabricmc.fabric.api.networking.v1.LoginPacketSender getSender(net.minecraft.class_3248);
+}
+Compiled from "ServerPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Disconnect {
+  public abstract void onPlayDisconnect(net.minecraft.class_3244, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Init {
+  public abstract void onPlayInit(net.minecraft.class_3244, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerPlayConnectionEvents.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Join {
+  public abstract void onPlayReady(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer);
+}
+Compiled from "ServerPlayConnectionEvents.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Init> INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Join> JOIN;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Disconnect> DISCONNECT;
+}
+Compiled from "ServerPlayNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context {
+  public abstract net.minecraft.server.MinecraftServer server();
+  public abstract net.minecraft.class_3222 player();
+  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
+}
+Compiled from "ServerPlayNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T extends net.minecraft.class_8710> {
+  public abstract void receive(T, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context);
+}
+Compiled from "ServerPlayNetworking.java"
+public final class net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking {
+  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
+  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_3244, net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T>);
+  public static net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<?> unregisterReceiver(net.minecraft.class_3244, net.minecraft.class_2960);
+  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_3222);
+  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_3244);
+  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_3222);
+  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_3244);
+  public static boolean canSend(net.minecraft.class_3222, net.minecraft.class_2960);
+  public static boolean canSend(net.minecraft.class_3222, net.minecraft.class_8710$class_9154<?>);
+  public static boolean canSend(net.minecraft.class_3244, net.minecraft.class_2960);
+  public static boolean canSend(net.minecraft.class_3244, net.minecraft.class_8710$class_9154<?>);
+  public static <T extends net.minecraft.class_8710> net.minecraft.class_2596<net.minecraft.class_8705> createS2CPacket(T);
+  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_3222);
+  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_3244);
+  public static void send(net.minecraft.class_3222, net.minecraft.class_8710);
+  public static void reconfigure(net.minecraft.class_3222);
+  public static void reconfigure(net.minecraft.class_3244);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.networking.v1.package-info {
+}

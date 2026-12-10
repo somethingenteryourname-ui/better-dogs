@@ -1,0 +1,112 @@
+Compiled from "BlockAttackInteractionAware.java"
+public interface net.fabricmc.fabric.api.block.BlockAttackInteractionAware {
+  public abstract boolean onAttackInteraction(net.minecraft.class_2680, net.minecraft.class_1937, net.minecraft.class_2338, net.minecraft.class_1657, net.minecraft.class_1268, net.minecraft.class_2350);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.block.package-info {
+}
+Compiled from "FakePlayer.java"
+final class net.fabricmc.fabric.api.entity.FakePlayer$FakePlayerKey extends java.lang.Record {
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.class_3218 world();
+  public com.mojang.authlib.GameProfile profile();
+}
+Compiled from "FakePlayer.java"
+public class net.fabricmc.fabric.api.entity.FakePlayer extends net.minecraft.class_3222 {
+  public static final java.util.UUID DEFAULT_UUID;
+  public static net.fabricmc.fabric.api.entity.FakePlayer get(net.minecraft.class_3218);
+  public static net.fabricmc.fabric.api.entity.FakePlayer get(net.minecraft.class_3218, com.mojang.authlib.GameProfile);
+  public void method_5773();
+  public void method_14213(net.minecraft.class_8791);
+  public void method_7342(net.minecraft.class_3445<?>, int);
+  public void method_7266(net.minecraft.class_3445<?>);
+  public boolean method_5679(net.minecraft.class_3218, net.minecraft.class_1282);
+  public net.minecraft.class_268 method_5781();
+  public void method_18403(net.minecraft.class_2338);
+  public boolean method_5873(net.minecraft.class_1297, boolean, boolean);
+  public void method_7311(net.minecraft.class_2625, boolean);
+  public java.util.OptionalInt method_17355(net.minecraft.class_3908);
+  public void method_7291(net.minecraft.class_1496, net.minecraft.class_1263);
+  public net.minecraft.class_1937 method_73183();
+  public net.minecraft.class_1297 method_5731(net.minecraft.class_5454);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.entity.package-info {
+}
+Compiled from "ClientPlayerBlockBreakEvents.java"
+public interface net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After {
+  public abstract void afterBlockBreak(net.minecraft.class_638, net.minecraft.class_746, net.minecraft.class_2338, net.minecraft.class_2680);
+}
+Compiled from "ClientPlayerBlockBreakEvents.java"
+public final class net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After> AFTER;
+}
+Compiled from "ClientPreAttackCallback.java"
+public interface net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback> EVENT;
+  public abstract boolean onClientPlayerPreAttack(net.minecraft.class_310, net.minecraft.class_746, int);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.client.player.package-info {
+}
+Compiled from "AttackBlockCallback.java"
+public interface net.fabricmc.fabric.api.event.player.AttackBlockCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.AttackBlockCallback> EVENT;
+  public abstract net.minecraft.class_1269 interact(net.minecraft.class_1657, net.minecraft.class_1937, net.minecraft.class_1268, net.minecraft.class_2338, net.minecraft.class_2350);
+}
+Compiled from "AttackEntityCallback.java"
+public interface net.fabricmc.fabric.api.event.player.AttackEntityCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.AttackEntityCallback> EVENT;
+  public abstract net.minecraft.class_1269 interact(net.minecraft.class_1657, net.minecraft.class_1937, net.minecraft.class_1268, net.minecraft.class_1297, net.minecraft.class_3966);
+}
+Compiled from "PlayerBlockBreakEvents.java"
+public interface net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$After {
+  public abstract void afterBlockBreak(net.minecraft.class_1937, net.minecraft.class_1657, net.minecraft.class_2338, net.minecraft.class_2680, net.minecraft.class_2586);
+}
+Compiled from "PlayerBlockBreakEvents.java"
+public interface net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before {
+  public abstract boolean beforeBlockBreak(net.minecraft.class_1937, net.minecraft.class_1657, net.minecraft.class_2338, net.minecraft.class_2680, net.minecraft.class_2586);
+}
+Compiled from "PlayerBlockBreakEvents.java"
+public interface net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Canceled {
+  public abstract void onBlockBreakCanceled(net.minecraft.class_1937, net.minecraft.class_1657, net.minecraft.class_2338, net.minecraft.class_2680, net.minecraft.class_2586);
+}
+Compiled from "PlayerBlockBreakEvents.java"
+public final class net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before> BEFORE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$After> AFTER;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Canceled> CANCELED;
+}
+Compiled from "PlayerPickItemEvents.java"
+public interface net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromBlock {
+  public abstract net.minecraft.class_1799 onPickItemFromBlock(net.minecraft.class_3222, net.minecraft.class_2338, net.minecraft.class_2680, boolean);
+}
+Compiled from "PlayerPickItemEvents.java"
+public interface net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromEntity {
+  public abstract net.minecraft.class_1799 onPickItemFromEntity(net.minecraft.class_3222, net.minecraft.class_1297, boolean);
+}
+Compiled from "PlayerPickItemEvents.java"
+public final class net.fabricmc.fabric.api.event.player.PlayerPickItemEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromBlock> BLOCK;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromEntity> ENTITY;
+}
+Compiled from "UseBlockCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseBlockCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseBlockCallback> EVENT;
+  public abstract net.minecraft.class_1269 interact(net.minecraft.class_1657, net.minecraft.class_1937, net.minecraft.class_1268, net.minecraft.class_3965);
+}
+Compiled from "UseEntityCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseEntityCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseEntityCallback> EVENT;
+  public abstract net.minecraft.class_1269 interact(net.minecraft.class_1657, net.minecraft.class_1937, net.minecraft.class_1268, net.minecraft.class_1297, net.minecraft.class_3966);
+}
+Compiled from "UseItemCallback.java"
+public interface net.fabricmc.fabric.api.event.player.UseItemCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.event.player.UseItemCallback> EVENT;
+  public abstract net.minecraft.class_1269 interact(net.minecraft.class_1657, net.minecraft.class_1937, net.minecraft.class_1268);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.player.package-info {
+}

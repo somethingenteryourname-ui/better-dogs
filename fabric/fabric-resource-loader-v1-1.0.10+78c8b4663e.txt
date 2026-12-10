@@ -1,0 +1,94 @@
+Compiled from "DataResourceLoader.java"
+public interface net.fabricmc.fabric.api.resource.v1.DataResourceLoader extends net.fabricmc.fabric.api.resource.v1.ResourceLoader {
+  public static final net.minecraft.class_3302$class_11559<net.minecraft.class_1863> RECIPE_MANAGER_KEY;
+  public static final net.minecraft.class_3302$class_11559<net.minecraft.class_2989> ADVANCEMENT_LOADER_KEY;
+  public static final net.minecraft.class_3302$class_11559<net.fabricmc.fabric.api.resource.v1.DataResourceStore$Mutable> DATA_RESOURCE_STORE_KEY;
+  public static net.fabricmc.fabric.api.resource.v1.DataResourceLoader get();
+  public abstract void registerReloader(net.minecraft.class_2960, java.util.function.Function<net.minecraft.class_7225$class_7874, net.minecraft.class_3302>);
+}
+Compiled from "DataResourceStore.java"
+public final class net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key<T> {
+  public net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key();
+}
+Compiled from "DataResourceStore.java"
+public interface net.fabricmc.fabric.api.resource.v1.DataResourceStore$Mutable extends net.fabricmc.fabric.api.resource.v1.DataResourceStore {
+  public abstract <T> void put(net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key<T>, T);
+}
+Compiled from "DataResourceStore.java"
+public interface net.fabricmc.fabric.api.resource.v1.DataResourceStore {
+  public abstract <T> T getOrThrow(net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key<T>);
+}
+Compiled from "FabricResource.java"
+public interface net.fabricmc.fabric.api.resource.v1.FabricResource {
+  public default net.minecraft.class_5352 getFabricPackSource();
+}
+Compiled from "ResourceLoader.java"
+public interface net.fabricmc.fabric.api.resource.v1.ResourceLoader {
+  public static final net.minecraft.class_3302$class_11559<net.minecraft.class_7225$class_7874> RELOADER_REGISTRY_LOOKUP_KEY;
+  public static final net.minecraft.class_3302$class_11559<net.minecraft.class_7699> RELOADER_FEATURE_SET_KEY;
+  public static net.fabricmc.fabric.api.resource.v1.ResourceLoader get(net.minecraft.class_3264);
+  public abstract void registerReloader(net.minecraft.class_2960, net.minecraft.class_3302);
+  public abstract void addReloaderOrdering(net.minecraft.class_2960, net.minecraft.class_2960);
+  public static boolean registerBuiltinPack(net.minecraft.class_2960, net.fabricmc.loader.api.ModContainer, net.fabricmc.fabric.api.resource.v1.pack.PackActivationType);
+  public static boolean registerBuiltinPack(net.minecraft.class_2960, net.fabricmc.loader.api.ModContainer, net.minecraft.class_2561, net.fabricmc.fabric.api.resource.v1.pack.PackActivationType);
+}
+Compiled from "ModPackResources.java"
+public interface net.fabricmc.fabric.api.resource.v1.pack.ModPackResources extends net.minecraft.class_3262 {
+  public abstract net.fabricmc.loader.api.metadata.ModMetadata getFabricModMetadata();
+  public abstract net.fabricmc.fabric.api.resource.v1.pack.ModPackResources createOverlay(java.lang.String);
+}
+Compiled from "PackActivationType.java"
+public final class net.fabricmc.fabric.api.resource.v1.pack.PackActivationType extends java.lang.Enum<net.fabricmc.fabric.api.resource.v1.pack.PackActivationType> {
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType NORMAL;
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType DEFAULT_ENABLED;
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType ALWAYS_ENABLED;
+  public static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType[] values();
+  public static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType valueOf(java.lang.String);
+  public boolean isEnabledByDefault();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.pack.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.package-info {
+}
+Compiled from "ResourceReloaderKeys.java"
+public final class net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys$Client {
+  public static final net.minecraft.class_2960 BLOCK_ENTITY_RENDERERS;
+  public static final net.minecraft.class_2960 BLOCK_RENDER_MANAGER;
+  public static final net.minecraft.class_2960 CLOUD_CELLS;
+  public static final net.minecraft.class_2960 EQUIPMENT_MODELS;
+  public static final net.minecraft.class_2960 ENTITY_RENDERERS;
+  public static final net.minecraft.class_2960 DRY_FOLIAGE_COLORMAP;
+  public static final net.minecraft.class_2960 FOLIAGE_COLORMAP;
+  public static final net.minecraft.class_2960 FONTS;
+  public static final net.minecraft.class_2960 GRASS_COLORMAP;
+  public static final net.minecraft.class_2960 ATLAS;
+  public static final net.minecraft.class_2960 LANGUAGES;
+  public static final net.minecraft.class_2960 MODELS;
+  public static final net.minecraft.class_2960 PARTICLES;
+  public static final net.minecraft.class_2960 SHADERS;
+  public static final net.minecraft.class_2960 SOUNDS;
+  public static final net.minecraft.class_2960 SPLASH_TEXTS;
+  public static final net.minecraft.class_2960 TEXTURES;
+  public static final net.minecraft.class_2960 WAYPOINT_STYLE_ASSETS;
+}
+Compiled from "ResourceReloaderKeys.java"
+public final class net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys$Server {
+  public static final net.minecraft.class_2960 ADVANCEMENTS;
+  public static final net.minecraft.class_2960 FUNCTIONS;
+  public static final net.minecraft.class_2960 RECIPES;
+}
+Compiled from "ResourceReloaderKeys.java"
+public final class net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys {
+  public static final net.minecraft.class_2960 BEFORE_VANILLA;
+  public static final net.minecraft.class_2960 AFTER_VANILLA;
+}
+Compiled from "SimpleResourceReloader.java"
+public abstract class net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader<T> implements net.minecraft.class_3302 {
+  public net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader();
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> method_25931(net.minecraft.class_3302$class_11558, java.util.concurrent.Executor, net.minecraft.class_3302$class_4045, java.util.concurrent.Executor);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.reloader.package-info {
+}

@@ -1,0 +1,8 @@
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.sound.v1.package-info {
+}
+Compiled from "FabricSoundInstance.java"
+public interface net.fabricmc.fabric.api.client.sound.v1.FabricSoundInstance {
+  public static final net.minecraft.util.Identifier EMPTY_SOUND;
+  public default java.util.concurrent.CompletableFuture<net.minecraft.client.sound.AudioStream> getAudioStream(net.minecraft.client.sound.SoundLoader, net.minecraft.util.Identifier, boolean);
+}

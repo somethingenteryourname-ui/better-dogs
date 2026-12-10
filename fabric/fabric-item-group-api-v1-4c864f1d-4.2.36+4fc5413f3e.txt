@@ -1,0 +1,60 @@
+Compiled from "ItemGroupEvents.java"
+public final class net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntriesAll> MODIFY_ENTRIES_ALL;
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntries> modifyEntriesEvent(net.minecraft.registry.RegistryKey<net.minecraft.item.ItemGroup>);
+}
+Compiled from "FabricItemGroup.java"
+public final class net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup {
+  public static net.minecraft.item.ItemGroup$Builder builder();
+}
+Compiled from "FabricItemGroupEntries.java"
+public class net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries implements net.minecraft.item.ItemGroup$Entries {
+  public net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries(net.minecraft.item.ItemGroup$DisplayContext, java.util.List<net.minecraft.item.ItemStack>, java.util.List<net.minecraft.item.ItemStack>);
+  public net.minecraft.item.ItemGroup$DisplayContext getContext();
+  public net.minecraft.resource.featuretoggle.FeatureSet getEnabledFeatures();
+  public boolean shouldShowOpRestrictedItems();
+  public java.util.List<net.minecraft.item.ItemStack> getDisplayStacks();
+  public java.util.List<net.minecraft.item.ItemStack> getSearchTabStacks();
+  public void add(net.minecraft.item.ItemStack, net.minecraft.item.ItemGroup$StackVisibility);
+  public void prepend(net.minecraft.item.ItemStack);
+  public void prepend(net.minecraft.item.ItemStack, net.minecraft.item.ItemGroup$StackVisibility);
+  public void prepend(net.minecraft.item.ItemConvertible);
+  public void prepend(net.minecraft.item.ItemConvertible, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addAfter(net.minecraft.item.ItemConvertible, net.minecraft.item.ItemStack...);
+  public void addAfter(net.minecraft.item.ItemStack, net.minecraft.item.ItemStack...);
+  public void addAfter(net.minecraft.item.ItemConvertible, net.minecraft.item.ItemConvertible...);
+  public void addAfter(net.minecraft.item.ItemStack, net.minecraft.item.ItemConvertible...);
+  public void addAfter(net.minecraft.item.ItemConvertible, java.util.Collection<net.minecraft.item.ItemStack>);
+  public void addAfter(net.minecraft.item.ItemStack, java.util.Collection<net.minecraft.item.ItemStack>);
+  public void addAfter(net.minecraft.item.ItemConvertible, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addAfter(net.minecraft.item.ItemStack, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addAfter(java.util.function.Predicate<net.minecraft.item.ItemStack>, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addBefore(net.minecraft.item.ItemConvertible, net.minecraft.item.ItemStack...);
+  public void addBefore(net.minecraft.item.ItemStack, net.minecraft.item.ItemStack...);
+  public void addBefore(net.minecraft.item.ItemConvertible, net.minecraft.item.ItemConvertible...);
+  public void addBefore(net.minecraft.item.ItemStack, net.minecraft.item.ItemConvertible...);
+  public void addBefore(net.minecraft.item.ItemConvertible, java.util.Collection<net.minecraft.item.ItemStack>);
+  public void addBefore(net.minecraft.item.ItemStack, java.util.Collection<net.minecraft.item.ItemStack>);
+  public void addBefore(net.minecraft.item.ItemConvertible, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addBefore(net.minecraft.item.ItemStack, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+  public void addBefore(java.util.function.Predicate<net.minecraft.item.ItemStack>, java.util.Collection<net.minecraft.item.ItemStack>, net.minecraft.item.ItemGroup$StackVisibility);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.itemgroup.v1.package-info {
+}
+Compiled from "FabricCreativeInventoryScreen.java"
+public interface net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen {
+  public default boolean switchToPage(int);
+  public default boolean switchToNextPage();
+  public default boolean switchToPreviousPage();
+  public default int getCurrentPage();
+  public default int getPageCount();
+  public default java.util.List<net.minecraft.item.ItemGroup> getItemGroupsOnPage(int);
+  public default int getPage(net.minecraft.item.ItemGroup);
+  public default boolean hasAdditionalPages();
+  public default net.minecraft.item.ItemGroup getSelectedItemGroup();
+  public default boolean setSelectedItemGroup(net.minecraft.item.ItemGroup);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.itemgroup.v1.package-info {
+}

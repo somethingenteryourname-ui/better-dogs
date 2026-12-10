@@ -1,0 +1,59 @@
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.package-info {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.reloader.package-info {
+}
+Compiled from "ModPackResources.java"
+public interface net.fabricmc.fabric.api.resource.v1.pack.ModPackResources extends net.minecraft.resource.ResourcePack {
+  public abstract net.fabricmc.loader.api.metadata.ModMetadata getFabricModMetadata();
+  public abstract net.fabricmc.fabric.api.resource.v1.pack.ModPackResources createOverlay(java.lang.String);
+}
+Compiled from "DataResourceLoader.java"
+public interface net.fabricmc.fabric.api.resource.v1.DataResourceLoader extends net.fabricmc.fabric.api.resource.v1.ResourceLoader {
+  public static final net.minecraft.resource.ResourceReloader$Key<net.minecraft.recipe.ServerRecipeManager> RECIPE_MANAGER_KEY;
+  public static final net.minecraft.resource.ResourceReloader$Key<net.minecraft.server.ServerAdvancementLoader> ADVANCEMENT_LOADER_KEY;
+  public static final net.minecraft.resource.ResourceReloader$Key<net.fabricmc.fabric.api.resource.v1.DataResourceStore$Mutable> DATA_RESOURCE_STORE_KEY;
+  public static net.fabricmc.fabric.api.resource.v1.DataResourceLoader get();
+  public abstract void registerReloader(net.minecraft.util.Identifier, java.util.function.Function<net.minecraft.registry.RegistryWrapper$WrapperLookup, net.minecraft.resource.ResourceReloader>);
+}
+Compiled from "DataResourceStore.java"
+public interface net.fabricmc.fabric.api.resource.v1.DataResourceStore {
+  public abstract <T> T getOrThrow(net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key<T>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.v1.pack.package-info {
+}
+Compiled from "PackActivationType.java"
+public final class net.fabricmc.fabric.api.resource.v1.pack.PackActivationType extends java.lang.Enum<net.fabricmc.fabric.api.resource.v1.pack.PackActivationType> {
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType NORMAL;
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType DEFAULT_ENABLED;
+  public static final net.fabricmc.fabric.api.resource.v1.pack.PackActivationType ALWAYS_ENABLED;
+  public static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType[] values();
+  public static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType valueOf(java.lang.String);
+  public boolean isEnabledByDefault();
+}
+Compiled from "ResourceLoader.java"
+public interface net.fabricmc.fabric.api.resource.v1.ResourceLoader {
+  public static final net.minecraft.resource.ResourceReloader$Key<net.minecraft.registry.RegistryWrapper$WrapperLookup> RELOADER_REGISTRY_LOOKUP_KEY;
+  public static final net.minecraft.resource.ResourceReloader$Key<net.minecraft.resource.featuretoggle.FeatureSet> RELOADER_FEATURE_SET_KEY;
+  public static net.fabricmc.fabric.api.resource.v1.ResourceLoader get(net.minecraft.resource.ResourceType);
+  public abstract void registerReloader(net.minecraft.util.Identifier, net.minecraft.resource.ResourceReloader);
+  public abstract void addReloaderOrdering(net.minecraft.util.Identifier, net.minecraft.util.Identifier);
+  public static boolean registerBuiltinPack(net.minecraft.util.Identifier, net.fabricmc.loader.api.ModContainer, net.fabricmc.fabric.api.resource.v1.pack.PackActivationType);
+  public static boolean registerBuiltinPack(net.minecraft.util.Identifier, net.fabricmc.loader.api.ModContainer, net.minecraft.text.Text, net.fabricmc.fabric.api.resource.v1.pack.PackActivationType);
+}
+Compiled from "ResourceReloaderKeys.java"
+public final class net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys {
+  public static final net.minecraft.util.Identifier BEFORE_VANILLA;
+  public static final net.minecraft.util.Identifier AFTER_VANILLA;
+}
+Compiled from "SimpleResourceReloader.java"
+public abstract class net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader<T> implements net.minecraft.resource.ResourceReloader {
+  public net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader();
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.resource.ResourceReloader$Store, java.util.concurrent.Executor, net.minecraft.resource.ResourceReloader$Synchronizer, java.util.concurrent.Executor);
+}
+Compiled from "FabricResource.java"
+public interface net.fabricmc.fabric.api.resource.v1.FabricResource {
+  public default net.minecraft.resource.ResourcePackSource getFabricPackSource();
+}

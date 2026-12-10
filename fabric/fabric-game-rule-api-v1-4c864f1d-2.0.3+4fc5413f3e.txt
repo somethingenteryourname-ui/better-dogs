@@ -1,0 +1,36 @@
+Compiled from "FabricGameRuleVisitor.java"
+public interface net.fabricmc.fabric.api.gamerule.v1.FabricGameRuleVisitor extends net.minecraft.world.rule.GameRuleVisitor {
+  public default void visitDouble(net.minecraft.world.rule.GameRule<java.lang.Double>);
+  public default <E extends java.lang.Enum<E>> void visitEnum(net.minecraft.world.rule.GameRule<E>);
+}
+Compiled from "CustomGameRuleCategory.java"
+public final class net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory {
+  public net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory(net.minecraft.util.Identifier, net.minecraft.text.Text);
+  public net.minecraft.util.Identifier getId();
+  public net.minecraft.text.Text getName();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public static <T> java.util.Optional<net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory> getCategory(net.minecraft.world.rule.GameRule<T>);
+}
+Compiled from "GameRuleEvents.java"
+public final class net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents {
+  public static <T> net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents$ValueUpdate<T>> changeCallback(net.minecraft.world.rule.GameRule<T>);
+}
+Compiled from "GameRuleBuilder.java"
+public class net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> {
+  public static net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder$BooleanRuleBuilder forBoolean(boolean);
+  public static net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder$IntegerRuleBuilder forInteger(int);
+  public static net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder$DoubleRuleBuilder forDouble(double);
+  public static <E extends java.lang.Enum<E>> net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder$EnumRuleBuilder<E> forEnum(E);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> category(net.minecraft.world.rule.GameRuleCategory);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> category(net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> codec(com.mojang.serialization.Codec<T>);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> argumentType(com.mojang.brigadier.arguments.ArgumentType<T>);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> commandResultSupplier(java.util.function.ToIntFunction<T>);
+  public net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder<T> requiredFeatures(net.minecraft.resource.featuretoggle.FeatureSet);
+  public net.minecraft.world.rule.GameRule<T> build();
+  public net.minecraft.world.rule.GameRule<T> buildAndRegister(net.minecraft.util.Identifier);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.gamerule.v1.package-info {
+}

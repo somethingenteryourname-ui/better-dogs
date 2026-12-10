@@ -1,0 +1,67 @@
+Compiled from "FabricSpriteProvider.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.FabricSpriteProvider extends net.minecraft.class_4002 {
+  public abstract net.minecraft.class_1059 getAtlas();
+  public abstract java.util.List<net.minecraft.class_1058> getSprites();
+}
+Compiled from "ParticleFactoryRegistry.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry$PendingParticleFactory<T extends net.minecraft.class_2394> {
+  public abstract net.minecraft.class_707<T> create(net.fabricmc.fabric.api.client.particle.v1.FabricSpriteProvider);
+}
+Compiled from "ParticleFactoryRegistry.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry {
+  public static net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry getInstance();
+  public abstract <T extends net.minecraft.class_2394> void register(net.minecraft.class_2396<T>, net.minecraft.class_707<T>);
+  public abstract <T extends net.minecraft.class_2394> void register(net.minecraft.class_2396<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry$PendingParticleFactory<T>);
+}
+Compiled from "ParticleRenderEvents.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowBlockDustTint {
+  public abstract boolean allowBlockDustTint(net.minecraft.class_2680, net.minecraft.class_638, net.minecraft.class_2338);
+}
+Compiled from "ParticleRenderEvents.java"
+public final class net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowBlockDustTint> ALLOW_BLOCK_DUST_TINT;
+}
+Compiled from "ParticleRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.particle.v1.ParticleRendererRegistry {
+  public static void register(net.minecraft.class_3999, java.util.function.Function<net.minecraft.class_702, net.minecraft.class_11938<?>>);
+  public static void registerOrdering(net.minecraft.class_3999, net.minecraft.class_2960);
+  public static void registerOrdering(net.minecraft.class_3999, net.minecraft.class_3999);
+  public static void registerOrdering(net.minecraft.class_2960, net.minecraft.class_3999);
+  public static void registerOrdering(net.minecraft.class_2960, net.minecraft.class_2960);
+  public static net.minecraft.class_3999 getParticleTextureSheet(net.minecraft.class_2960);
+  public static net.minecraft.class_2960 getId(net.minecraft.class_3999);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.particle.v1.package-info {
+}
+Compiled from "FabricBlockStateParticleEffect.java"
+public interface net.fabricmc.fabric.api.particle.v1.FabricBlockStateParticleEffect {
+  public static net.minecraft.class_2388 create(net.minecraft.class_2396<net.minecraft.class_2388>, net.minecraft.class_2680, net.minecraft.class_2338);
+  public default net.minecraft.class_2338 getBlockPos();
+}
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1 extends net.minecraft.class_2400 {
+  public net.minecraft.class_2396 method_10295();
+}
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2 extends net.minecraft.class_2396<T> {
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3 extends net.minecraft.class_2396<T> {
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+Compiled from "FabricParticleTypes.java"
+public final class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes {
+  public static net.minecraft.class_2400 simple();
+  public static net.minecraft.class_2400 simple(boolean);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.particle.v1.package-info {
+}

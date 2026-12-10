@@ -1,0 +1,39 @@
+Compiled from "LootTableSource.java"
+public final class net.fabricmc.fabric.api.loot.v3.LootTableSource extends java.lang.Enum<net.fabricmc.fabric.api.loot.v3.LootTableSource> {
+  public static final net.fabricmc.fabric.api.loot.v3.LootTableSource VANILLA;
+  public static final net.fabricmc.fabric.api.loot.v3.LootTableSource MOD;
+  public static final net.fabricmc.fabric.api.loot.v3.LootTableSource DATA_PACK;
+  public static final net.fabricmc.fabric.api.loot.v3.LootTableSource REPLACED;
+  public static net.fabricmc.fabric.api.loot.v3.LootTableSource[] values();
+  public static net.fabricmc.fabric.api.loot.v3.LootTableSource valueOf(java.lang.String);
+  public boolean isBuiltin();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.loot.v3.package-info {
+}
+Compiled from "LootTableEvents.java"
+public final class net.fabricmc.fabric.api.loot.v3.LootTableEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v3.LootTableEvents$Replace> REPLACE;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v3.LootTableEvents$Modify> MODIFY;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v3.LootTableEvents$Loaded> ALL_LOADED;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.loot.v3.LootTableEvents$ModifyDrops> MODIFY_DROPS;
+}
+Compiled from "FabricLootPoolBuilder.java"
+public interface net.fabricmc.fabric.api.loot.v3.FabricLootPoolBuilder {
+  public default net.minecraft.loot.LootPool$Builder with(net.minecraft.loot.entry.LootPoolEntry);
+  public default net.minecraft.loot.LootPool$Builder with(java.util.Collection<? extends net.minecraft.loot.entry.LootPoolEntry>);
+  public default net.minecraft.loot.LootPool$Builder conditionally(net.minecraft.loot.condition.LootCondition);
+  public default net.minecraft.loot.LootPool$Builder conditionally(java.util.Collection<? extends net.minecraft.loot.condition.LootCondition>);
+  public default net.minecraft.loot.LootPool$Builder apply(net.minecraft.loot.function.LootFunction);
+  public default net.minecraft.loot.LootPool$Builder apply(java.util.Collection<? extends net.minecraft.loot.function.LootFunction>);
+  public static net.minecraft.loot.LootPool$Builder copyOf(net.minecraft.loot.LootPool);
+}
+Compiled from "FabricLootTableBuilder.java"
+public interface net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder {
+  public default net.minecraft.loot.LootTable$Builder pool(net.minecraft.loot.LootPool);
+  public default net.minecraft.loot.LootTable$Builder apply(net.minecraft.loot.function.LootFunction);
+  public default net.minecraft.loot.LootTable$Builder pools(java.util.Collection<? extends net.minecraft.loot.LootPool>);
+  public default net.minecraft.loot.LootTable$Builder apply(java.util.Collection<? extends net.minecraft.loot.function.LootFunction>);
+  public default net.minecraft.loot.LootTable$Builder modifyPools(java.util.function.Consumer<? super net.minecraft.loot.LootPool$Builder>);
+  public static net.minecraft.loot.LootTable$Builder copyOf(net.minecraft.loot.LootTable);
+}

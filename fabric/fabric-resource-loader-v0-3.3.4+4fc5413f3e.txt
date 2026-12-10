@@ -1,0 +1,54 @@
+Compiled from "IdentifiableResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener extends net.minecraft.class_3302 {
+  public abstract net.minecraft.class_2960 getFabricId();
+  public default java.util.Collection<net.minecraft.class_2960> getFabricDependencies();
+}
+Compiled from "ModResourcePack.java"
+public interface net.fabricmc.fabric.api.resource.ModResourcePack extends net.fabricmc.fabric.api.resource.v1.pack.ModPackResources {
+  public abstract net.fabricmc.loader.api.metadata.ModMetadata getFabricModMetadata();
+  public abstract net.fabricmc.fabric.api.resource.ModResourcePack createOverlay(java.lang.String);
+  public default net.fabricmc.fabric.api.resource.v1.pack.ModPackResources createOverlay(java.lang.String);
+}
+Compiled from "ResourceManagerHelper.java"
+public interface net.fabricmc.fabric.api.resource.ResourceManagerHelper {
+  public default void addReloadListener(net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener);
+  public abstract void registerReloadListener(net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener);
+  public abstract void registerReloadListener(net.minecraft.class_2960, java.util.function.Function<net.minecraft.class_7225$class_7874, net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener>);
+  public static net.fabricmc.fabric.api.resource.ResourceManagerHelper get(net.minecraft.class_3264);
+  public static boolean registerBuiltinResourcePack(net.minecraft.class_2960, net.fabricmc.loader.api.ModContainer, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.class_2960, net.fabricmc.loader.api.ModContainer, net.minecraft.class_2561, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.class_2960, net.fabricmc.loader.api.ModContainer, java.lang.String, net.fabricmc.fabric.api.resource.ResourcePackActivationType);
+  public static boolean registerBuiltinResourcePack(net.minecraft.class_2960, java.lang.String, net.fabricmc.loader.api.ModContainer, boolean);
+}
+Compiled from "ResourcePackActivationType.java"
+public final class net.fabricmc.fabric.api.resource.ResourcePackActivationType extends java.lang.Enum<net.fabricmc.fabric.api.resource.ResourcePackActivationType> {
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType NORMAL;
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType DEFAULT_ENABLED;
+  public static final net.fabricmc.fabric.api.resource.ResourcePackActivationType ALWAYS_ENABLED;
+  public static net.fabricmc.fabric.api.resource.ResourcePackActivationType[] values();
+  public static net.fabricmc.fabric.api.resource.ResourcePackActivationType valueOf(java.lang.String);
+  public boolean isEnabledByDefault();
+}
+Compiled from "ResourceReloadListenerKeys.java"
+public final class net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys {
+  public static final net.minecraft.class_2960 SOUNDS;
+  public static final net.minecraft.class_2960 FONTS;
+  public static final net.minecraft.class_2960 MODELS;
+  public static final net.minecraft.class_2960 LANGUAGES;
+  public static final net.minecraft.class_2960 TEXTURES;
+  public static final net.minecraft.class_2960 RECIPES;
+  public static final net.minecraft.class_2960 ADVANCEMENTS;
+  public static final net.minecraft.class_2960 FUNCTIONS;
+}
+Compiled from "SimpleResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.SimpleResourceReloadListener<T> extends net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {
+  public default java.util.concurrent.CompletableFuture<java.lang.Void> method_25931(net.minecraft.class_3302$class_11558, java.util.concurrent.Executor, net.minecraft.class_3302$class_4045, java.util.concurrent.Executor);
+  public abstract java.util.concurrent.CompletableFuture<T> load(net.minecraft.class_3300, java.util.concurrent.Executor);
+  public abstract java.util.concurrent.CompletableFuture<java.lang.Void> apply(T, net.minecraft.class_3300, java.util.concurrent.Executor);
+}
+Compiled from "SimpleSynchronousResourceReloadListener.java"
+public interface net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener extends net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener,net.minecraft.class_4013 {
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.resource.package-info {
+}

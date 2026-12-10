@@ -1,0 +1,45 @@
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.particle.v1.package-info {
+}
+Compiled from "FabricBlockStateParticleEffect.java"
+public interface net.fabricmc.fabric.api.particle.v1.FabricBlockStateParticleEffect {
+  public static net.minecraft.particle.BlockStateParticleEffect create(net.minecraft.particle.ParticleType<net.minecraft.particle.BlockStateParticleEffect>, net.minecraft.block.BlockState, net.minecraft.util.math.BlockPos);
+  public default net.minecraft.util.math.BlockPos getBlockPos();
+}
+Compiled from "FabricSpriteProvider.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.FabricSpriteProvider extends net.minecraft.client.particle.SpriteProvider {
+  public abstract net.minecraft.client.texture.SpriteAtlasTexture getAtlas();
+  public abstract java.util.List<net.minecraft.client.texture.Sprite> getSprites();
+}
+Compiled from "ParticleRenderEvents.java"
+public final class net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowBlockDustTint> ALLOW_BLOCK_DUST_TINT;
+}
+Compiled from "FabricParticleTypes.java"
+public final class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes {
+  public static net.minecraft.particle.SimpleParticleType simple();
+  public static net.minecraft.particle.SimpleParticleType simple(boolean);
+  public static <T extends net.minecraft.particle.ParticleEffect> net.minecraft.particle.ParticleType<T> complex(com.mojang.serialization.MapCodec<T>, net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, T>);
+  public static <T extends net.minecraft.particle.ParticleEffect> net.minecraft.particle.ParticleType<T> complex(boolean, com.mojang.serialization.MapCodec<T>, net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, T>);
+  public static <T extends net.minecraft.particle.ParticleEffect> net.minecraft.particle.ParticleType<T> complex(java.util.function.Function<net.minecraft.particle.ParticleType<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.particle.ParticleType<T>, net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, T>>);
+  public static <T extends net.minecraft.particle.ParticleEffect> net.minecraft.particle.ParticleType<T> complex(boolean, java.util.function.Function<net.minecraft.particle.ParticleType<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.particle.ParticleType<T>, net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, T>>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.particle.v1.package-info {
+}
+Compiled from "ParticleFactoryRegistry.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry {
+  public static net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry getInstance();
+  public abstract <T extends net.minecraft.particle.ParticleEffect> void register(net.minecraft.particle.ParticleType<T>, net.minecraft.client.particle.ParticleFactory<T>);
+  public abstract <T extends net.minecraft.particle.ParticleEffect> void register(net.minecraft.particle.ParticleType<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry$PendingParticleFactory<T>);
+}
+Compiled from "ParticleRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.particle.v1.ParticleRendererRegistry {
+  public static void register(net.minecraft.client.particle.ParticleTextureSheet, java.util.function.Function<net.minecraft.client.particle.ParticleManager, net.minecraft.client.particle.ParticleRenderer<?>>);
+  public static void registerOrdering(net.minecraft.client.particle.ParticleTextureSheet, net.minecraft.util.Identifier);
+  public static void registerOrdering(net.minecraft.client.particle.ParticleTextureSheet, net.minecraft.client.particle.ParticleTextureSheet);
+  public static void registerOrdering(net.minecraft.util.Identifier, net.minecraft.client.particle.ParticleTextureSheet);
+  public static void registerOrdering(net.minecraft.util.Identifier, net.minecraft.util.Identifier);
+  public static net.minecraft.client.particle.ParticleTextureSheet getParticleTextureSheet(net.minecraft.util.Identifier);
+  public static net.minecraft.util.Identifier getId(net.minecraft.client.particle.ParticleTextureSheet);
+}

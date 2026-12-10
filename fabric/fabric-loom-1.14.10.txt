@@ -1,0 +1,419 @@
+Compiled from "InterfaceInjectionExtensionAPI.java"
+public interface net.fabricmc.loom.api.InterfaceInjectionExtensionAPI {
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEnableDependencyInterfaceInjection();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getIsEnabled();
+  public abstract org.gradle.api.provider.ListProperty<org.gradle.api.tasks.SourceSet> getInterfaceInjectionSourceSets();
+  public default boolean isEnabled();
+}
+Compiled from "LoomGradleExtensionAPI.java"
+public interface net.fabricmc.loom.api.LoomGradleExtensionAPI {
+  public abstract net.fabricmc.loom.util.DeprecationHelper getDeprecationHelper();
+  public abstract org.gradle.api.file.RegularFileProperty getAccessWidenerPath();
+  public abstract org.gradle.api.file.RegularFileProperty getFabricModJsonPath();
+  public abstract org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.api.decompilers.DecompilerOptions> getDecompilerOptions();
+  public abstract void decompilers(org.gradle.api.Action<org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.api.decompilers.DecompilerOptions>>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.configuration.processors.JarProcessor> getGameJarProcessors();
+  public default void addJarProcessor(net.fabricmc.loom.configuration.processors.JarProcessor);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.processor.MinecraftJarProcessor<?>> getMinecraftJarProcessors();
+  public abstract void addMinecraftJarProcessor(java.lang.Class<? extends net.fabricmc.loom.api.processor.MinecraftJarProcessor<?>>, java.lang.Object...);
+  public abstract org.gradle.api.file.ConfigurableFileCollection getLog4jConfigs();
+  public abstract org.gradle.api.artifacts.Dependency officialMojangMappings();
+  public abstract org.gradle.api.artifacts.Dependency layered(org.gradle.api.Action<net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder>);
+  public abstract void runs(org.gradle.api.Action<org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.configuration.ide.RunConfigSettings>>);
+  public abstract org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.configuration.ide.RunConfigSettings> getRunConfigs();
+  public default org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.configuration.ide.RunConfigSettings> getRuns();
+  public abstract void mixin(org.gradle.api.Action<net.fabricmc.loom.api.MixinExtensionAPI>);
+  public abstract void mods(org.gradle.api.Action<org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.api.ModSettings>>);
+  public abstract org.gradle.api.NamedDomainObjectContainer<net.fabricmc.loom.api.ModSettings> getMods();
+  public abstract org.gradle.api.NamedDomainObjectList<net.fabricmc.loom.api.RemapConfigurationSettings> getRemapConfigurations();
+  public abstract net.fabricmc.loom.api.RemapConfigurationSettings addRemapConfiguration(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.RemapConfigurationSettings>);
+  public abstract void createRemapConfigurations(org.gradle.api.tasks.SourceSet);
+  public default java.util.List<net.fabricmc.loom.api.RemapConfigurationSettings> getCompileRemapConfigurations();
+  public default java.util.List<net.fabricmc.loom.api.RemapConfigurationSettings> getRuntimeRemapConfigurations();
+  public abstract net.fabricmc.loom.api.MixinExtensionAPI getMixin();
+  public default void interfaceInjection(org.gradle.api.Action<net.fabricmc.loom.api.InterfaceInjectionExtensionAPI>);
+  public abstract net.fabricmc.loom.api.InterfaceInjectionExtensionAPI getInterfaceInjection();
+  public default void versionsManifests(org.gradle.api.Action<net.fabricmc.loom.api.manifest.VersionsManifestsAPI>);
+  public abstract net.fabricmc.loom.configuration.providers.minecraft.ManifestLocations getVersionsManifests();
+  public default org.gradle.api.provider.Property<java.lang.String> getCustomMinecraftManifest();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getCustomMinecraftMetadata();
+  public abstract org.gradle.api.provider.SetProperty<java.lang.String> getKnownIndyBsms();
+  public abstract void disableDeprecatedPomGeneration(org.gradle.api.publish.maven.MavenPublication);
+  public abstract java.lang.String getModVersion();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEnableTransitiveAccessWideners();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEnableModProvidedJavadoc();
+  public abstract net.fabricmc.loom.api.mappings.intermediate.IntermediateMappingsProvider getIntermediateMappingsProvider();
+  public abstract void setIntermediateMappingsProvider(net.fabricmc.loom.api.mappings.intermediate.IntermediateMappingsProvider);
+  public abstract <T extends net.fabricmc.loom.api.mappings.intermediate.IntermediateMappingsProvider> void setIntermediateMappingsProvider(java.lang.Class<T>, org.gradle.api.Action<T>);
+  public default void noIntermediateMappings();
+  public abstract java.io.File getMappingsFile();
+  public abstract net.fabricmc.loom.task.GenerateSourcesTask getDecompileTask(net.fabricmc.loom.api.decompilers.DecompilerOptions, boolean);
+  public abstract org.gradle.api.provider.Property<java.lang.String> getIntermediaryUrl();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getProductionNamespace();
+  public abstract org.gradle.api.provider.Property<net.fabricmc.loom.configuration.providers.minecraft.MinecraftJarConfiguration<?, ?, ?>> getMinecraftJarConfiguration();
+  public default void serverOnlyMinecraftJar();
+  public default void clientOnlyMinecraftJar();
+  public default void splitMinecraftJar();
+  public abstract void splitEnvironmentSourceSets();
+  public abstract boolean areEnvironmentSourceSetsSplit();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getRemapJsrAnnotationsToJetBrains();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getRuntimeOnlyLog4j();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getSplitModDependencies();
+  public abstract <T extends net.fabricmc.loom.api.remapping.RemapperParameters> void addRemapperExtension(java.lang.Class<? extends net.fabricmc.loom.api.remapping.RemapperExtension<T>>, java.lang.Class<T>, org.gradle.api.Action<T>);
+  public abstract org.gradle.api.provider.Provider<java.lang.String> getMinecraftVersion();
+  public abstract org.gradle.api.file.FileCollection getNamedMinecraftJars();
+  public abstract void nestJars(org.gradle.api.tasks.TaskProvider<? extends org.gradle.jvm.tasks.Jar>, org.gradle.api.file.FileCollection);
+}
+Compiled from "MixinExtensionAPI.java"
+public interface net.fabricmc.loom.api.MixinExtensionAPI {
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getUseLegacyMixinAp();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getDefaultRefmapName();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getRefmapTargetNamespace();
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String> getMessages();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getShowMessageTypes();
+  public abstract void add(org.gradle.api.tasks.SourceSet, java.lang.String, org.gradle.api.Action<org.gradle.api.tasks.util.PatternSet>);
+  public abstract void add(org.gradle.api.tasks.SourceSet, java.lang.String);
+  public abstract void add(org.gradle.api.tasks.SourceSet, org.gradle.api.Action<org.gradle.api.tasks.util.PatternSet>);
+  public abstract void add(org.gradle.api.tasks.SourceSet);
+  public abstract void add(java.lang.String, java.lang.String, org.gradle.api.Action<org.gradle.api.tasks.util.PatternSet>);
+  public abstract void add(java.lang.String, java.lang.String);
+  public abstract void add(java.lang.String, org.gradle.api.Action<org.gradle.api.tasks.util.PatternSet>);
+  public abstract void add(java.lang.String);
+  public abstract void messages(org.gradle.api.Action<org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String>>);
+}
+Compiled from "ModSettings.java"
+public abstract class net.fabricmc.loom.api.ModSettings implements org.gradle.api.Named {
+  public abstract org.gradle.api.file.ConfigurableFileCollection getModFiles();
+  public net.fabricmc.loom.api.ModSettings();
+  public void sourceSet(org.gradle.api.tasks.SourceSet);
+  public void sourceSet(java.lang.String);
+  public void sourceSet(org.gradle.api.tasks.SourceSet, org.gradle.api.Project);
+  public void sourceSet(java.lang.String, org.gradle.api.Project);
+  public void sourceSet(java.lang.String, java.lang.String);
+  public void sourceSet(java.lang.String, org.gradle.api.artifacts.ProjectDependency);
+  public void dependency(org.gradle.api.artifacts.Dependency...);
+  public void configuration(org.gradle.api.artifacts.Configuration);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.configuration.classpathgroups.ExternalClasspathGroup> getExternalGroups();
+  public abstract org.gradle.api.Project getProject();
+  public java.lang.String toString();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.util.gradle.SourceSetReference> getModSourceSets();
+}
+Compiled from "RemapConfigurationSettings.java"
+public abstract class net.fabricmc.loom.api.RemapConfigurationSettings implements org.gradle.api.Named {
+  public net.fabricmc.loom.api.RemapConfigurationSettings(java.lang.String);
+  public java.lang.String getName();
+  public abstract org.gradle.api.provider.Property<org.gradle.api.tasks.SourceSet> getSourceSet();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getTargetConfigurationName();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getClientSourceConfigurationName();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getOnCompileClasspath();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getOnRuntimeClasspath();
+  public abstract org.gradle.api.provider.Property<net.fabricmc.loom.api.RemapConfigurationSettings$PublishingMode> getPublishingMode();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getApplyDependencyTransforms();
+  public final java.lang.String getRemappedConfigurationName();
+  public final org.gradle.api.NamedDomainObjectProvider<org.gradle.api.artifacts.Configuration> getSourceConfiguration();
+  public java.lang.String toString();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.package-info {
+}
+Compiled from "DecompilationMetadata.java"
+public final class net.fabricmc.loom.api.decompilers.DecompilationMetadata extends java.lang.Record {
+  public net.fabricmc.loom.api.decompilers.DecompilationMetadata(int, java.nio.file.Path, java.util.Collection<java.nio.file.Path>, net.fabricmc.loom.util.IOStringConsumer, java.util.Map<java.lang.String, java.lang.String>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int numberOfThreads();
+  public java.nio.file.Path javaDocs();
+  public java.util.Collection<java.nio.file.Path> libraries();
+  public net.fabricmc.loom.util.IOStringConsumer logger();
+  public java.util.Map<java.lang.String, java.lang.String> options();
+}
+Compiled from "DecompilerOptions.java"
+public abstract class net.fabricmc.loom.api.decompilers.DecompilerOptions implements org.gradle.api.Named {
+  public abstract org.gradle.api.provider.Property<java.lang.String> getDecompilerClassName();
+  public abstract org.gradle.api.file.ConfigurableFileCollection getClasspath();
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String> getOptions();
+  public abstract org.gradle.api.provider.Property<java.lang.Long> getMemory();
+  public abstract org.gradle.api.provider.Property<java.lang.Integer> getMaxThreads();
+  public net.fabricmc.loom.api.decompilers.DecompilerOptions();
+  public java.lang.String getFormattedName();
+  public net.fabricmc.loom.api.decompilers.DecompilerOptions$Dto toDto();
+}
+Compiled from "LoomDecompiler.java"
+public interface net.fabricmc.loom.api.decompilers.LoomDecompiler {
+  public abstract void decompile(java.nio.file.Path, java.nio.file.Path, java.nio.file.Path, net.fabricmc.loom.api.decompilers.DecompilationMetadata);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.decompilers.package-info {
+}
+Compiled from "DataGenerationSettings.java"
+public interface net.fabricmc.loom.api.fabricapi.DataGenerationSettings {
+  public abstract org.gradle.api.file.RegularFileProperty getOutputDirectory();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getCreateRunConfiguration();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getCreateSourceSet();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getModId();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getStrictValidation();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getAddToResources();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getClient();
+  public default void modId(java.io.File);
+}
+Compiled from "FabricApiExtension.java"
+public interface net.fabricmc.loom.api.fabricapi.FabricApiExtension {
+  public abstract org.gradle.api.artifacts.Dependency module(java.lang.String, java.lang.String);
+  public abstract java.lang.String moduleVersion(java.lang.String, java.lang.String);
+  public abstract void configureDataGeneration();
+  public abstract void configureDataGeneration(org.gradle.api.Action<net.fabricmc.loom.api.fabricapi.DataGenerationSettings>);
+  public abstract void configureTests();
+  public abstract void configureTests(org.gradle.api.Action<net.fabricmc.loom.api.fabricapi.GameTestSettings>);
+}
+Compiled from "GameTestSettings.java"
+public interface net.fabricmc.loom.api.fabricapi.GameTestSettings {
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getCreateSourceSet();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getModId();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEnableGameTests();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEnableClientGameTests();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getEula();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getClearRunDirectory();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getUsername();
+  public default void modId(java.io.File);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.fabricapi.package-info {
+}
+Compiled from "FabricModJsonV1Spec.java"
+public abstract class net.fabricmc.loom.api.fmj.FabricModJsonV1Spec {
+  public net.fabricmc.loom.api.fmj.FabricModJsonV1Spec();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getModId();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getVersion();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getName();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getDescription();
+  public abstract org.gradle.api.provider.ListProperty<java.lang.String> getProvides();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getEnvironment();
+  public void client();
+  public void server();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Entrypoint> getEntrypoints();
+  public void entrypoint(java.lang.String, java.lang.String);
+  public void entrypoint(java.lang.String, java.lang.String, java.lang.String);
+  public void entrypoint(java.lang.String, java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Entrypoint>);
+  public void entrypoint(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Entrypoint>);
+  public abstract org.gradle.api.provider.ListProperty<java.lang.String> getJars();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Mixin> getMixins();
+  public void mixin(java.lang.String);
+  public void mixin(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Mixin>);
+  public void mixin(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Mixin>);
+  public abstract org.gradle.api.provider.Property<java.lang.String> getAccessWidener();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency> getDepends();
+  public void depends(java.lang.String, java.lang.Iterable<java.lang.String>);
+  public void depends(java.lang.String, java.lang.String);
+  public void depends(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public void depends(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency> getRecommends();
+  public void recommends(java.lang.String, java.lang.Iterable<java.lang.String>);
+  public void recommends(java.lang.String, java.lang.String);
+  public void recommends(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public void recommends(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency> getSuggests();
+  public void suggests(java.lang.String, java.lang.Iterable<java.lang.String>);
+  public void suggests(java.lang.String, java.lang.String);
+  public void suggests(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public void suggests(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency> getConflicts();
+  public void conflicts(java.lang.String, java.lang.Iterable<java.lang.String>);
+  public void conflicts(java.lang.String, java.lang.String);
+  public void conflicts(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public void conflicts(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency> getBreaks();
+  public void breaks(java.lang.String, java.lang.Iterable<java.lang.String>);
+  public void breaks(java.lang.String, java.lang.String);
+  public void breaks(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public void breaks(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Dependency>);
+  public abstract org.gradle.api.provider.ListProperty<java.lang.String> getLicenses();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person> getAuthors();
+  public void author(java.lang.String);
+  public void author(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person>);
+  public void author(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person>);
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person> getContributors();
+  public void contributor(java.lang.String);
+  public void contributor(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person>);
+  public void contributor(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Person>);
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String> getContactInformation();
+  public abstract org.gradle.api.provider.ListProperty<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Icon> getIcons();
+  public void icon(java.lang.String);
+  public void icon(int, java.lang.String);
+  public void icon(java.lang.String, org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Icon>);
+  public void icon(org.gradle.api.Action<net.fabricmc.loom.api.fmj.FabricModJsonV1Spec$Icon>);
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.String> getLanguageAdapters();
+  public abstract org.gradle.api.provider.MapProperty<java.lang.String, java.lang.Object> getCustomData();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.fmj.package-info {
+}
+Compiled from "VersionsManifestsAPI.java"
+public interface net.fabricmc.loom.api.manifest.VersionsManifestsAPI {
+  public default void add(java.lang.String, java.lang.String);
+  public abstract void add(java.lang.String, java.lang.String, int);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.manifest.package-info {
+}
+Compiled from "IntermediateMappingsProvider.java"
+public abstract class net.fabricmc.loom.api.mappings.intermediate.IntermediateMappingsProvider implements org.gradle.api.Named {
+  public net.fabricmc.loom.api.mappings.intermediate.IntermediateMappingsProvider();
+  public abstract org.gradle.api.provider.Property<java.lang.String> getMinecraftVersion();
+  public abstract org.gradle.api.provider.Property<java.util.function.Function<java.lang.String, net.fabricmc.loom.util.download.DownloadBuilder>> getDownloader();
+  public abstract org.gradle.api.provider.Property<java.lang.Boolean> getUseSplitOfficialNamespaces();
+  public abstract void provide(java.nio.file.Path) throws java.io.IOException;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.mappings.intermediate.package-info {
+}
+Compiled from "MappingContext.java"
+public interface net.fabricmc.loom.api.mappings.layered.MappingContext {
+  public abstract java.nio.file.Path resolveDependency(org.gradle.api.artifacts.Dependency);
+  public abstract java.nio.file.Path resolveDependency(org.gradle.api.artifacts.MinimalExternalModuleDependency);
+  public abstract java.nio.file.Path resolveMavenDependency(java.lang.String);
+  public abstract java.util.function.Supplier<net.fabricmc.mappingio.tree.MemoryMappingTree> intermediaryTree();
+  public abstract boolean isUsingIntermediateMappings();
+  public abstract net.fabricmc.loom.configuration.providers.minecraft.MinecraftProvider minecraftProvider();
+  public default java.lang.String minecraftVersion();
+  public abstract java.nio.file.Path workingDirectory(java.lang.String);
+  public abstract org.gradle.api.logging.Logger getLogger();
+  public abstract net.fabricmc.loom.util.download.DownloadBuilder download(java.lang.String);
+  public abstract boolean refreshDeps();
+  public abstract boolean hasProperty(java.lang.String);
+}
+Compiled from "MappingLayer.java"
+public interface net.fabricmc.loom.api.mappings.layered.MappingLayer {
+  public abstract void visit(net.fabricmc.mappingio.MappingVisitor) throws java.io.IOException;
+  public default net.fabricmc.loom.api.mappings.layered.MappingsNamespace getSourceNamespace();
+  public default java.util.List<java.lang.Class<? extends net.fabricmc.loom.api.mappings.layered.MappingLayer>> dependsOn();
+}
+Compiled from "MappingsNamespace.java"
+public final class net.fabricmc.loom.api.mappings.layered.MappingsNamespace extends java.lang.Enum<net.fabricmc.loom.api.mappings.layered.MappingsNamespace> {
+  public static final net.fabricmc.loom.api.mappings.layered.MappingsNamespace OFFICIAL;
+  public static final net.fabricmc.loom.api.mappings.layered.MappingsNamespace CLIENT_OFFICIAL;
+  public static final net.fabricmc.loom.api.mappings.layered.MappingsNamespace SERVER_OFFICIAL;
+  public static final net.fabricmc.loom.api.mappings.layered.MappingsNamespace INTERMEDIARY;
+  public static final net.fabricmc.loom.api.mappings.layered.MappingsNamespace NAMED;
+  public static net.fabricmc.loom.api.mappings.layered.MappingsNamespace[] values();
+  public static net.fabricmc.loom.api.mappings.layered.MappingsNamespace valueOf(java.lang.String);
+  public static net.fabricmc.loom.api.mappings.layered.MappingsNamespace of(java.lang.String);
+  public java.lang.String toString();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.mappings.layered.package-info {
+}
+Compiled from "FileMappingsSpecBuilder.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder {
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder mappingPath(java.lang.String);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder fallbackNamespaces(java.lang.String, java.lang.String);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder enigmaMappings();
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder containsAnnotations();
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder containsUnpick();
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder mergeNamespace(net.fabricmc.loom.api.mappings.layered.MappingsNamespace);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder mergeNamespace(java.lang.String);
+}
+Compiled from "FileSpec.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.FileSpec {
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec create(java.lang.Object);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromMavenDependency(java.lang.String);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromDependency(org.gradle.api.artifacts.Dependency);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromFile(java.io.File);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromFile(org.gradle.api.file.FileSystemLocation);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromFile(java.nio.file.Path);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromUrl(java.net.URL);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromFile(org.gradle.api.file.RegularFileProperty);
+  public static net.fabricmc.loom.api.mappings.layered.spec.FileSpec createFromMinimalExternalModuleDependency(org.gradle.api.artifacts.MinimalExternalModuleDependency);
+  public abstract java.nio.file.Path get(net.fabricmc.loom.api.mappings.layered.MappingContext);
+}
+Compiled from "LayeredMappingSpecBuilder.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder {
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder addLayer(net.fabricmc.loom.api.mappings.layered.spec.MappingsSpec<?>);
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder officialMojangMappings();
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder officialMojangMappings(groovy.lang.Closure);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder officialMojangMappings(org.gradle.api.Action<net.fabricmc.loom.api.mappings.layered.spec.MojangMappingsSpecBuilder>);
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder parchment(java.lang.Object);
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder parchment(java.lang.Object, groovy.lang.Closure);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder parchment(java.lang.Object, org.gradle.api.Action<net.fabricmc.loom.api.mappings.layered.spec.ParchmentMappingsSpecBuilder>);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder signatureFix(java.lang.Object);
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder mappings(java.lang.Object);
+  public default net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder mappings(java.lang.Object, groovy.lang.Closure<?>);
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.LayeredMappingSpecBuilder mappings(java.lang.Object, org.gradle.api.Action<? super net.fabricmc.loom.api.mappings.layered.spec.FileMappingsSpecBuilder>);
+}
+Compiled from "MappingsSpec.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.MappingsSpec<L extends net.fabricmc.loom.api.mappings.layered.MappingLayer> {
+  public abstract L createLayer(net.fabricmc.loom.api.mappings.layered.MappingContext);
+}
+Compiled from "MojangMappingsSpecBuilder.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.MojangMappingsSpecBuilder {
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.MojangMappingsSpecBuilder setNameSyntheticMembers(boolean);
+  public abstract boolean getNameSyntheticMembers();
+}
+Compiled from "ParchmentMappingsSpecBuilder.java"
+public interface net.fabricmc.loom.api.mappings.layered.spec.ParchmentMappingsSpecBuilder {
+  public abstract net.fabricmc.loom.api.mappings.layered.spec.ParchmentMappingsSpecBuilder setRemovePrefix(boolean);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.mappings.layered.spec.package-info {
+}
+Compiled from "MappingProcessorContext.java"
+public interface net.fabricmc.loom.api.processor.MappingProcessorContext {
+  public abstract net.fabricmc.loom.util.LazyCloseable<net.fabricmc.tinyremapper.TinyRemapper> createRemapper(net.fabricmc.loom.api.mappings.layered.MappingsNamespace, net.fabricmc.loom.api.mappings.layered.MappingsNamespace);
+  public abstract net.fabricmc.loom.api.mappings.layered.MappingsNamespace getProductionNamespace();
+}
+Compiled from "MinecraftJarProcessor.java"
+public interface net.fabricmc.loom.api.processor.MinecraftJarProcessor<S extends net.fabricmc.loom.api.processor.MinecraftJarProcessor$Spec> extends org.gradle.api.Named {
+  public abstract S buildSpec(net.fabricmc.loom.api.processor.SpecContext);
+  public abstract void processJar(java.nio.file.Path, S, net.fabricmc.loom.api.processor.ProcessorContext) throws java.io.IOException;
+  public default net.fabricmc.loom.api.processor.MinecraftJarProcessor$MappingsProcessor<S> processMappings();
+}
+Compiled from "ProcessorContext.java"
+public interface net.fabricmc.loom.api.processor.ProcessorContext {
+  public abstract net.fabricmc.loom.configuration.providers.minecraft.MinecraftJarConfiguration getJarConfiguration();
+  public abstract boolean isMerged();
+  public abstract boolean includesClient();
+  public abstract boolean includesServer();
+  public abstract net.fabricmc.loom.util.LazyCloseable<net.fabricmc.tinyremapper.TinyRemapper> createRemapper(net.fabricmc.loom.api.mappings.layered.MappingsNamespace, net.fabricmc.loom.api.mappings.layered.MappingsNamespace);
+  public abstract net.fabricmc.mappingio.tree.MemoryMappingTree getMappings();
+  public abstract boolean disableObfuscation();
+  public abstract net.fabricmc.loom.api.mappings.layered.MappingsNamespace getProductionNamespace();
+}
+Compiled from "SpecContext.java"
+public interface net.fabricmc.loom.api.processor.SpecContext {
+  public abstract java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> modDependencies();
+  public abstract java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> localMods();
+  public abstract java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> modDependenciesCompileRuntime();
+  public abstract java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> modDependenciesCompileRuntimeClient();
+  public abstract net.fabricmc.loom.api.mappings.layered.MappingsNamespace productionNamespace();
+  public default java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> allMods();
+  public static java.util.stream.Stream<org.gradle.api.Project> getDependentProjects(net.fabricmc.loom.configuration.processors.speccontext.ProjectView);
+  public static java.util.List<net.fabricmc.loom.util.fmj.FabricModJson> distinctSorted(java.util.List<net.fabricmc.loom.util.fmj.FabricModJson>);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.processor.package-info {
+}
+Compiled from "RemapperContext.java"
+public interface net.fabricmc.loom.api.remapping.RemapperContext {
+  public abstract org.objectweb.asm.commons.Remapper remapper();
+  public abstract java.lang.String sourceNamespace();
+  public abstract java.lang.String targetNamespace();
+}
+Compiled from "RemapperExtension.java"
+public interface net.fabricmc.loom.api.remapping.RemapperExtension<T extends net.fabricmc.loom.api.remapping.RemapperParameters> {
+  public abstract org.objectweb.asm.ClassVisitor insertVisitor(java.lang.String, net.fabricmc.loom.api.remapping.RemapperContext, org.objectweb.asm.ClassVisitor);
+}
+Compiled from "RemapperParameters.java"
+public interface net.fabricmc.loom.api.remapping.RemapperParameters extends java.io.Serializable {
+}
+Compiled from "TinyRemapperExtension.java"
+public interface net.fabricmc.loom.api.remapping.TinyRemapperExtension {
+  public default net.fabricmc.tinyremapper.TinyRemapper$AnalyzeVisitorProvider getAnalyzeVisitorProvider(net.fabricmc.loom.api.remapping.TinyRemapperExtension$Context);
+  public default net.fabricmc.tinyremapper.TinyRemapper$ApplyVisitorProvider getPreApplyVisitor(net.fabricmc.loom.api.remapping.TinyRemapperExtension$Context);
+  public default net.fabricmc.tinyremapper.TinyRemapper$ApplyVisitorProvider getPostApplyVisitor(net.fabricmc.loom.api.remapping.TinyRemapperExtension$Context);
+  public default net.fabricmc.tinyremapper.TinyRemapper$AnalyzeVisitorProvider getAnalyzeVisitorProvider();
+  public default net.fabricmc.tinyremapper.TinyRemapper$ApplyVisitorProvider getPreApplyVisitor();
+  public default net.fabricmc.tinyremapper.TinyRemapper$ApplyVisitorProvider getPostApplyVisitor();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.loom.api.remapping.package-info {
+}

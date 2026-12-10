@@ -1,0 +1,352 @@
+Compiled from "ClientModInitializer.java"
+public interface net.fabricmc.api.ClientModInitializer {
+  public abstract void onInitializeClient();
+}
+Compiled from "DedicatedServerModInitializer.java"
+public interface net.fabricmc.api.DedicatedServerModInitializer {
+  public abstract void onInitializeServer();
+}
+Compiled from "EnvType.java"
+public final class net.fabricmc.api.EnvType extends java.lang.Enum<net.fabricmc.api.EnvType> {
+  public static final net.fabricmc.api.EnvType CLIENT;
+  public static final net.fabricmc.api.EnvType SERVER;
+  public static net.fabricmc.api.EnvType[] values();
+  public static net.fabricmc.api.EnvType valueOf(java.lang.String);
+}
+Compiled from "Environment.java"
+public interface net.fabricmc.api.Environment extends java.lang.annotation.Annotation {
+  public abstract net.fabricmc.api.EnvType value();
+}
+Compiled from "EnvironmentInterface.java"
+public interface net.fabricmc.api.EnvironmentInterface extends java.lang.annotation.Annotation {
+  public abstract net.fabricmc.api.EnvType value();
+  public abstract java.lang.Class<?> itf();
+}
+Compiled from "EnvironmentInterfaces.java"
+public interface net.fabricmc.api.EnvironmentInterfaces extends java.lang.annotation.Annotation {
+  public abstract net.fabricmc.api.EnvironmentInterface[] value();
+}
+Compiled from "ModInitializer.java"
+public interface net.fabricmc.api.ModInitializer {
+  public abstract void onInitialize();
+}
+Compiled from "EntrypointException.java"
+public class net.fabricmc.loader.api.EntrypointException extends java.lang.RuntimeException {
+  public net.fabricmc.loader.api.EntrypointException(java.lang.String, java.lang.Throwable);
+  public net.fabricmc.loader.api.EntrypointException(java.lang.String, java.lang.String, java.lang.Throwable);
+  public net.fabricmc.loader.api.EntrypointException(java.lang.String);
+  public net.fabricmc.loader.api.EntrypointException(java.lang.Throwable);
+  public java.lang.String getKey();
+}
+Compiled from "FabricLoader.java"
+public interface net.fabricmc.loader.api.FabricLoader {
+  public static net.fabricmc.loader.api.FabricLoader getInstance();
+  public abstract <T> java.util.List<T> getEntrypoints(java.lang.String, java.lang.Class<T>);
+  public abstract <T> java.util.List<net.fabricmc.loader.api.entrypoint.EntrypointContainer<T>> getEntrypointContainers(java.lang.String, java.lang.Class<T>);
+  public abstract <T> void invokeEntrypoints(java.lang.String, java.lang.Class<T>, java.util.function.Consumer<? super T>);
+  public abstract net.fabricmc.loader.api.ObjectShare getObjectShare();
+  public abstract net.fabricmc.loader.api.MappingResolver getMappingResolver();
+  public abstract java.util.Optional<net.fabricmc.loader.api.ModContainer> getModContainer(java.lang.String);
+  public abstract java.util.Collection<net.fabricmc.loader.api.ModContainer> getAllMods();
+  public abstract boolean isModLoaded(java.lang.String);
+  public abstract boolean isDevelopmentEnvironment();
+  public abstract net.fabricmc.api.EnvType getEnvironmentType();
+  public abstract java.lang.String getRawGameVersion();
+  public abstract java.lang.Object getGameInstance();
+  public abstract java.nio.file.Path getGameDir();
+  public abstract java.io.File getGameDirectory();
+  public abstract java.nio.file.Path getConfigDir();
+  public abstract java.io.File getConfigDirectory();
+  public abstract java.lang.String[] getLaunchArguments(boolean);
+}
+Compiled from "LanguageAdapter.java"
+public interface net.fabricmc.loader.api.LanguageAdapter {
+  public static net.fabricmc.loader.api.LanguageAdapter getDefault();
+  public abstract <T> T create(net.fabricmc.loader.api.ModContainer, java.lang.String, java.lang.Class<T>) throws net.fabricmc.loader.api.LanguageAdapterException;
+}
+Compiled from "LanguageAdapterException.java"
+public class net.fabricmc.loader.api.LanguageAdapterException extends java.lang.Exception {
+  public net.fabricmc.loader.api.LanguageAdapterException(java.lang.String);
+  public net.fabricmc.loader.api.LanguageAdapterException(java.lang.Throwable);
+  public net.fabricmc.loader.api.LanguageAdapterException(java.lang.String, java.lang.Throwable);
+}
+Compiled from "MappingResolver.java"
+public interface net.fabricmc.loader.api.MappingResolver {
+  public abstract java.util.Collection<java.lang.String> getNamespaces();
+  public abstract java.lang.String getCurrentRuntimeNamespace();
+  public abstract java.lang.String mapClassName(java.lang.String, java.lang.String);
+  public abstract java.lang.String unmapClassName(java.lang.String, java.lang.String);
+  public abstract java.lang.String mapFieldName(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public abstract java.lang.String mapMethodName(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+}
+Compiled from "ModContainer.java"
+public interface net.fabricmc.loader.api.ModContainer {
+  public abstract net.fabricmc.loader.api.metadata.ModMetadata getMetadata();
+  public abstract java.util.List<java.nio.file.Path> getRootPaths();
+  public default java.util.Optional<java.nio.file.Path> findPath(java.lang.String);
+  public abstract net.fabricmc.loader.api.metadata.ModOrigin getOrigin();
+  public abstract java.util.Optional<net.fabricmc.loader.api.ModContainer> getContainingMod();
+  public abstract java.util.Collection<net.fabricmc.loader.api.ModContainer> getContainedMods();
+  public default java.nio.file.Path getRoot();
+  public abstract java.nio.file.Path getRootPath();
+  public abstract java.nio.file.Path getPath(java.lang.String);
+}
+Compiled from "ObjectShare.java"
+public interface net.fabricmc.loader.api.ObjectShare {
+  public abstract java.lang.Object get(java.lang.String);
+  public abstract void whenAvailable(java.lang.String, java.util.function.BiConsumer<java.lang.String, java.lang.Object>);
+  public abstract java.lang.Object put(java.lang.String, java.lang.Object);
+  public abstract java.lang.Object putIfAbsent(java.lang.String, java.lang.Object);
+  public abstract java.lang.Object remove(java.lang.String);
+}
+Compiled from "SemanticVersion.java"
+public interface net.fabricmc.loader.api.SemanticVersion extends net.fabricmc.loader.api.Version {
+  public static final int COMPONENT_WILDCARD;
+  public abstract int getVersionComponentCount();
+  public abstract int getVersionComponent(int);
+  public abstract java.util.Optional<java.lang.String> getPrereleaseKey();
+  public abstract java.util.Optional<java.lang.String> getBuildKey();
+  public abstract boolean hasWildcard();
+  public default int compareTo(net.fabricmc.loader.api.SemanticVersion);
+  public static net.fabricmc.loader.api.SemanticVersion parse(java.lang.String) throws net.fabricmc.loader.api.VersionParsingException;
+}
+Compiled from "Version.java"
+public interface net.fabricmc.loader.api.Version extends java.lang.Comparable<net.fabricmc.loader.api.Version> {
+  public abstract java.lang.String getFriendlyString();
+  public static net.fabricmc.loader.api.Version parse(java.lang.String) throws net.fabricmc.loader.api.VersionParsingException;
+}
+Compiled from "VersionParsingException.java"
+public class net.fabricmc.loader.api.VersionParsingException extends net.fabricmc.loader.util.version.VersionParsingException {
+  public net.fabricmc.loader.api.VersionParsingException();
+  public net.fabricmc.loader.api.VersionParsingException(java.lang.Throwable);
+  public net.fabricmc.loader.api.VersionParsingException(java.lang.String);
+  public net.fabricmc.loader.api.VersionParsingException(java.lang.String, java.lang.Throwable);
+}
+Compiled from "EntrypointContainer.java"
+public interface net.fabricmc.loader.api.entrypoint.EntrypointContainer<T> {
+  public abstract T getEntrypoint();
+  public abstract net.fabricmc.loader.api.ModContainer getProvider();
+  public default java.lang.String getDefinition();
+}
+Compiled from "PreLaunchEntrypoint.java"
+public interface net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint {
+  public abstract void onPreLaunch();
+}
+Compiled from "ContactInformation.java"
+public interface net.fabricmc.loader.api.metadata.ContactInformation {
+  public static final net.fabricmc.loader.api.metadata.ContactInformation EMPTY;
+  public abstract java.util.Optional<java.lang.String> get(java.lang.String);
+  public abstract java.util.Map<java.lang.String, java.lang.String> asMap();
+}
+Compiled from "CustomValue.java"
+public interface net.fabricmc.loader.api.metadata.CustomValue {
+  public abstract net.fabricmc.loader.api.metadata.CustomValue$CvType getType();
+  public abstract net.fabricmc.loader.api.metadata.CustomValue$CvObject getAsObject();
+  public abstract net.fabricmc.loader.api.metadata.CustomValue$CvArray getAsArray();
+  public abstract java.lang.String getAsString();
+  public abstract java.lang.Number getAsNumber();
+  public abstract boolean getAsBoolean();
+}
+Compiled from "ModDependency.java"
+public interface net.fabricmc.loader.api.metadata.ModDependency {
+  public abstract net.fabricmc.loader.api.metadata.ModDependency$Kind getKind();
+  public abstract java.lang.String getModId();
+  public abstract boolean matches(net.fabricmc.loader.api.Version);
+  public abstract java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionPredicate> getVersionRequirements();
+  public abstract java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> getVersionIntervals();
+}
+Compiled from "ModEnvironment.java"
+public final class net.fabricmc.loader.api.metadata.ModEnvironment extends java.lang.Enum<net.fabricmc.loader.api.metadata.ModEnvironment> {
+  public static final net.fabricmc.loader.api.metadata.ModEnvironment CLIENT;
+  public static final net.fabricmc.loader.api.metadata.ModEnvironment SERVER;
+  public static final net.fabricmc.loader.api.metadata.ModEnvironment UNIVERSAL;
+  public static net.fabricmc.loader.api.metadata.ModEnvironment[] values();
+  public static net.fabricmc.loader.api.metadata.ModEnvironment valueOf(java.lang.String);
+  public boolean matches(net.fabricmc.api.EnvType);
+}
+Compiled from "ModMetadata.java"
+public interface net.fabricmc.loader.api.metadata.ModMetadata {
+  public abstract java.lang.String getType();
+  public abstract java.lang.String getId();
+  public abstract java.util.Collection<java.lang.String> getProvides();
+  public abstract net.fabricmc.loader.api.Version getVersion();
+  public abstract net.fabricmc.loader.api.metadata.ModEnvironment getEnvironment();
+  public abstract java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getDependencies();
+  public default java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getDepends();
+  public default java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getRecommends();
+  public default java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getSuggests();
+  public default java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getConflicts();
+  public default java.util.Collection<net.fabricmc.loader.api.metadata.ModDependency> getBreaks();
+  public abstract java.lang.String getName();
+  public abstract java.lang.String getDescription();
+  public abstract java.util.Collection<net.fabricmc.loader.api.metadata.Person> getAuthors();
+  public abstract java.util.Collection<net.fabricmc.loader.api.metadata.Person> getContributors();
+  public abstract net.fabricmc.loader.api.metadata.ContactInformation getContact();
+  public abstract java.util.Collection<java.lang.String> getLicense();
+  public abstract java.util.Optional<java.lang.String> getIconPath(int);
+  public abstract boolean containsCustomValue(java.lang.String);
+  public abstract net.fabricmc.loader.api.metadata.CustomValue getCustomValue(java.lang.String);
+  public abstract java.util.Map<java.lang.String, net.fabricmc.loader.api.metadata.CustomValue> getCustomValues();
+  public abstract boolean containsCustomElement(java.lang.String);
+}
+Compiled from "ModOrigin.java"
+public interface net.fabricmc.loader.api.metadata.ModOrigin {
+  public abstract net.fabricmc.loader.api.metadata.ModOrigin$Kind getKind();
+  public abstract java.util.List<java.nio.file.Path> getPaths();
+  public abstract java.lang.String getParentModId();
+  public abstract java.lang.String getParentSubLocation();
+}
+Compiled from "Person.java"
+public interface net.fabricmc.loader.api.metadata.Person {
+  public abstract java.lang.String getName();
+  public abstract net.fabricmc.loader.api.metadata.ContactInformation getContact();
+}
+Compiled from "VersionComparisonOperator.java"
+public abstract class net.fabricmc.loader.api.metadata.version.VersionComparisonOperator extends java.lang.Enum<net.fabricmc.loader.api.metadata.version.VersionComparisonOperator> {
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator GREATER_EQUAL;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator LESS_EQUAL;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator GREATER;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator LESS;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator EQUAL;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator SAME_TO_NEXT_MINOR;
+  public static final net.fabricmc.loader.api.metadata.version.VersionComparisonOperator SAME_TO_NEXT_MAJOR;
+  public static net.fabricmc.loader.api.metadata.version.VersionComparisonOperator[] values();
+  public static net.fabricmc.loader.api.metadata.version.VersionComparisonOperator valueOf(java.lang.String);
+  public final java.lang.String getSerialized();
+  public final boolean isMinInclusive();
+  public final boolean isMaxInclusive();
+  public final boolean test(net.fabricmc.loader.api.Version, net.fabricmc.loader.api.Version);
+  public abstract boolean test(net.fabricmc.loader.api.SemanticVersion, net.fabricmc.loader.api.SemanticVersion);
+  public net.fabricmc.loader.api.SemanticVersion minVersion(net.fabricmc.loader.api.SemanticVersion);
+  public net.fabricmc.loader.api.SemanticVersion maxVersion(net.fabricmc.loader.api.SemanticVersion);
+}
+Compiled from "VersionInterval.java"
+public interface net.fabricmc.loader.api.metadata.version.VersionInterval {
+  public static final net.fabricmc.loader.api.metadata.version.VersionInterval INFINITE;
+  public abstract boolean isSemantic();
+  public abstract net.fabricmc.loader.api.Version getMin();
+  public abstract boolean isMinInclusive();
+  public abstract net.fabricmc.loader.api.Version getMax();
+  public abstract boolean isMaxInclusive();
+  public default net.fabricmc.loader.api.metadata.version.VersionInterval and(net.fabricmc.loader.api.metadata.version.VersionInterval);
+  public default java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> or(java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionInterval>);
+  public default java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> not();
+  public static net.fabricmc.loader.api.metadata.version.VersionInterval and(net.fabricmc.loader.api.metadata.version.VersionInterval, net.fabricmc.loader.api.metadata.version.VersionInterval);
+  public static java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> and(java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionInterval>, java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionInterval>);
+  public static java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> or(java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionInterval>, net.fabricmc.loader.api.metadata.version.VersionInterval);
+  public static java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> not(net.fabricmc.loader.api.metadata.version.VersionInterval);
+  public static java.util.List<net.fabricmc.loader.api.metadata.version.VersionInterval> not(java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionInterval>);
+}
+Compiled from "VersionPredicate.java"
+public interface net.fabricmc.loader.api.metadata.version.VersionPredicate extends java.util.function.Predicate<net.fabricmc.loader.api.Version> {
+  public abstract java.util.Collection<? extends net.fabricmc.loader.api.metadata.version.VersionPredicate$PredicateTerm> getTerms();
+  public abstract net.fabricmc.loader.api.metadata.version.VersionInterval getInterval();
+  public static net.fabricmc.loader.api.metadata.version.VersionPredicate parse(java.lang.String) throws net.fabricmc.loader.api.VersionParsingException;
+  public static java.util.Collection<net.fabricmc.loader.api.metadata.version.VersionPredicate> parse(java.util.Collection<java.lang.String>) throws net.fabricmc.loader.api.VersionParsingException;
+}
+Compiled from "AccessWidener.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener {
+  public abstract net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener$Access getClassAccess();
+  public abstract net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener$Access getMethodAccess(net.fabricmc.loader.impl.lib.classtweaker.utils.EntryTriple);
+  public abstract net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener$Access getFieldAccess(net.fabricmc.loader.impl.lib.classtweaker.utils.EntryTriple);
+  public abstract net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener$Access getCanonicalConstructorAccess();
+}
+Compiled from "ClassTweaker.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweaker extends net.fabricmc.loader.impl.lib.classtweaker.api.visitor.ClassTweakerVisitor {
+  public static net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweaker newInstance();
+  public abstract java.util.Set<java.lang.String> getTargets();
+  public abstract net.fabricmc.loader.impl.lib.classtweaker.api.AccessWidener getAccessWidener(java.lang.String);
+  public abstract java.util.List<net.fabricmc.loader.impl.lib.classtweaker.api.InjectedInterface> getInjectedInterfaces(java.lang.String);
+  public abstract org.objectweb.asm.ClassVisitor createClassVisitor(int, org.objectweb.asm.ClassVisitor, java.util.function.BiConsumer<java.lang.String, byte[]>);
+}
+Compiled from "ClassTweakerReader.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweakerReader {
+  public static net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweakerReader create(net.fabricmc.loader.impl.lib.classtweaker.api.visitor.ClassTweakerVisitor);
+  public abstract void read(byte[], java.lang.String);
+  public abstract void read(java.io.BufferedReader, java.lang.String) throws java.io.IOException;
+}
+Compiled from "ClassTweakerWriter.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweakerWriter extends net.fabricmc.loader.impl.lib.classtweaker.api.visitor.ClassTweakerVisitor {
+  public static net.fabricmc.loader.impl.lib.classtweaker.api.ClassTweakerWriter create(int);
+  public abstract byte[] getOutput();
+}
+Compiled from "InjectedInterface.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.InjectedInterface {
+  public abstract java.lang.String getInterfaceName();
+  public abstract java.lang.String getInterfaceSignature();
+  public abstract boolean hasGenerics();
+}
+Compiled from "AccessWidenerVisitor.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor {
+  public default void visitClass(net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor$AccessType, boolean);
+  public default void visitMethod(java.lang.String, java.lang.String, net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor$AccessType, boolean);
+  public default void visitField(java.lang.String, java.lang.String, net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor$AccessType, boolean);
+}
+Compiled from "ClassTweakerVisitor.java"
+public interface net.fabricmc.loader.impl.lib.classtweaker.api.visitor.ClassTweakerVisitor {
+  public default void visitHeader(java.lang.String);
+  public default net.fabricmc.loader.impl.lib.classtweaker.api.visitor.AccessWidenerVisitor visitAccessWidener(java.lang.String);
+  public default void visitInjectedInterface(java.lang.String, java.lang.String, boolean);
+  public default void visitLineNumber(int);
+}
+Compiled from "TrClass.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrClass {
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrEnvironment getEnvironment();
+  public abstract java.lang.String getName();
+  public abstract int getAccess();
+  public abstract java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField> getFields(java.lang.String, java.lang.String, boolean, java.util.function.Predicate<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField>, java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField>);
+  public abstract java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod> getMethods(java.lang.String, java.lang.String, boolean, java.util.function.Predicate<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod>, java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod>);
+  public abstract java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField> resolveFields(java.lang.String, java.lang.String, boolean, java.util.function.Predicate<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField>, java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrField>);
+  public abstract java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod> resolveMethods(java.lang.String, java.lang.String, boolean, java.util.function.Predicate<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod>, java.util.Collection<net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod>);
+  public abstract boolean isAssignableFrom(net.fabricmc.loader.impl.lib.tinyremapper.api.TrClass);
+  public default boolean isInterface();
+  public default boolean isRecord();
+  public abstract boolean isInput();
+}
+Compiled from "TrEnvironment.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrEnvironment {
+  public abstract int getMrjVersion();
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrRemapper getRemapper();
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrLogger getLogger();
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrClass getClass(java.lang.String);
+  public abstract void propagate(net.fabricmc.loader.impl.lib.tinyremapper.api.TrMember, java.lang.String);
+}
+Compiled from "TrField.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrField extends net.fabricmc.loader.impl.lib.tinyremapper.api.TrMember {
+}
+Compiled from "TrLogger.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrLogger {
+  public abstract void log(net.fabricmc.loader.impl.lib.tinyremapper.api.TrLogger$Level, java.lang.String);
+  public default void log(net.fabricmc.loader.impl.lib.tinyremapper.api.TrLogger$Level, java.lang.String, java.lang.Object...);
+  public default void warn(java.lang.String);
+  public default void warn(java.lang.String, java.lang.Object...);
+  public default void error(java.lang.String);
+  public default void error(java.lang.String, java.lang.Object...);
+}
+Compiled from "TrMember.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrMember {
+  public default boolean isField();
+  public default boolean isMethod();
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrMember$MemberType getType();
+  public abstract net.fabricmc.loader.impl.lib.tinyremapper.api.TrClass getOwner();
+  public abstract java.lang.String getName();
+  public abstract java.lang.String getDesc();
+  public abstract int getAccess();
+  public abstract int getIndex();
+  public default boolean isPublic();
+  public default boolean isProtected();
+  public default boolean isPrivate();
+  public default boolean isStatic();
+  public default boolean isSynthetic();
+}
+Compiled from "TrMethod.java"
+public interface net.fabricmc.loader.impl.lib.tinyremapper.api.TrMethod extends net.fabricmc.loader.impl.lib.tinyremapper.api.TrMember {
+  public default boolean isBridge();
+  public default boolean isAbstract();
+  public default boolean isVirtual();
+}
+Compiled from "TrRemapper.java"
+public abstract class net.fabricmc.loader.impl.lib.tinyremapper.api.TrRemapper extends org.objectweb.asm.commons.Remapper {
+  public net.fabricmc.loader.impl.lib.tinyremapper.api.TrRemapper();
+  public java.lang.String mapAnnotationAttributeName(java.lang.String, java.lang.String);
+}

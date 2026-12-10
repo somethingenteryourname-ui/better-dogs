@@ -1,0 +1,18 @@
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.screenhandler.v1.package-info {
+}
+Compiled from "FabricScreenHandlerFactory.java"
+public interface net.fabricmc.fabric.api.screenhandler.v1.FabricScreenHandlerFactory {
+  public default boolean shouldCloseCurrentScreen();
+}
+Compiled from "ExtendedScreenHandlerType.java"
+public class net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType<T extends net.minecraft.screen.ScreenHandler, D> extends net.minecraft.screen.ScreenHandlerType<T> {
+  public net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType(net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType$ExtendedFactory<T, D>, net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, D>);
+  public final T create(int, net.minecraft.entity.player.PlayerInventory);
+  public T create(int, net.minecraft.entity.player.PlayerInventory, D);
+  public net.minecraft.network.codec.PacketCodec<? super net.minecraft.network.RegistryByteBuf, D> getPacketCodec();
+}
+Compiled from "ExtendedScreenHandlerFactory.java"
+public interface net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory<D> extends net.minecraft.screen.NamedScreenHandlerFactory {
+  public abstract D getScreenOpeningData(net.minecraft.server.network.ServerPlayerEntity);
+}

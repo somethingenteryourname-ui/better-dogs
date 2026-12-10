@@ -1,0 +1,189 @@
+Compiled from "TagUtil.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.TagUtil {
+  public static <T> boolean isIn(net.minecraft.registry.tag.TagKey<T>, T);
+  public static <T> boolean isIn(net.minecraft.registry.DynamicRegistryManager, net.minecraft.registry.tag.TagKey<T>, T);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.tag.convention.v1.package-info {
+}
+Compiled from "ConventionalBlockTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> QUARTZ_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> BOOKSHELVES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> CHESTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> GLASS_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> GLASS_PANES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> SHULKER_BOXES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> WOODEN_BARRELS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> BUDDING_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> BUDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> CLUSTERS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> VILLAGER_JOB_SITES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> RED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> RED_SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> RED_SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> UNCOLORED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> UNCOLORED_SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> UNCOLORED_SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.block.Block> MOVEMENT_RESTRICTED;
+}
+Compiled from "ConventionalItemTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SHEARS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SPEARS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BOWS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SHIELDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> DUSTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GEMS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> INGOTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> NUGGETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> IRON_INGOTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_IRON_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_IRON_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_GOLD_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_GOLD_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GOLD_INGOTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> REDSTONE_DUSTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> COPPER_INGOTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_COPPER_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RAW_COPPER_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> NETHERITE_INGOTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> QUARTZ_ORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> QUARTZ;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LAPIS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> DIAMONDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> EMERALDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> COAL;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> FOODS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> POTIONS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> WATER_BUCKETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> ENTITY_WATER_BUCKETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LAVA_BUCKETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> MILK_BUCKETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> EMPTY_BUCKETS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BOOKSHELVES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> CHESTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GLASS_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GLASS_PANES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SHULKER_BOXES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> WOODEN_BARRELS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BUDDING_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BUDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> CLUSTERS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> VILLAGER_JOB_SITES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RED_SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RED_SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> UNCOLORED_SANDSTONE_BLOCKS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> UNCOLORED_SANDSTONE_SLABS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> UNCOLORED_SANDSTONE_STAIRS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BLACK_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BLUE_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> BROWN_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> CYAN_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GRAY_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> GREEN_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LIGHT_BLUE_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LIGHT_GRAY_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LIME_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> MAGENTA_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> ORANGE_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> PINK_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> PURPLE_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> RED_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> WHITE_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> YELLOW_DYES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> WATER_BUCKET;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> LAVA_BUCKET;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> MILK_BUCKET;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> EMPTY_BUCKET;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> PICKAXES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SHOVELS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> HOES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> AXES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.item.Item> SWORDS;
+}
+Compiled from "ConventionalEnchantmentTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalEnchantmentTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.enchantment.Enchantment> INCREASES_BLOCK_DROPS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.enchantment.Enchantment> INCREASES_ENTITY_DROPS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.enchantment.Enchantment> WEAPON_DAMAGE_ENHANCEMENT;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.enchantment.Enchantment> ENTITY_MOVEMENT_ENHANCEMENT;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.enchantment.Enchantment> ENTITY_DEFENSE_ENHANCEMENT;
+}
+Compiled from "ConventionalEntityTypeTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalEntityTypeTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.entity.EntityType<?>> BOSSES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.entity.EntityType<?>> MINECARTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.entity.EntityType<?>> BOATS;
+}
+Compiled from "ConventionalFluidTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalFluidTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.fluid.Fluid> LAVA;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.fluid.Fluid> WATER;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.fluid.Fluid> MILK;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.fluid.Fluid> HONEY;
+}
+Compiled from "ConventionalBiomeTags.java"
+public final class net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags {
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> IN_OVERWORLD;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> IN_THE_END;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> IN_NETHER;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> TAIGA;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> EXTREME_HILLS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> WINDSWEPT;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> JUNGLE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> MESA;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> PLAINS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> SAVANNA;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> ICY;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> AQUATIC_ICY;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> BEACH;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> FOREST;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> BIRCH_FOREST;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> OCEAN;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> DESERT;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> RIVER;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> SWAMP;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> MUSHROOM;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> UNDERGROUND;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> MOUNTAIN;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CLIMATE_HOT;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CLIMATE_TEMPERATE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CLIMATE_COLD;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CLIMATE_WET;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CLIMATE_DRY;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> VEGETATION_SPARSE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> VEGETATION_DENSE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> TREE_CONIFEROUS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> TREE_SAVANNA;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> TREE_JUNGLE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> TREE_DECIDUOUS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> VOID;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> MOUNTAIN_PEAK;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> MOUNTAIN_SLOPE;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> AQUATIC;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> WASTELAND;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> DEAD;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> FLORAL;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> SNOWY;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> BADLANDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> CAVES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> END_ISLANDS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> NETHER_FORESTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> SNOWY_PLAINS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> STONY_SHORES;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> FLOWER_FORESTS;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> DEEP_OCEAN;
+  public static final net.minecraft.registry.tag.TagKey<net.minecraft.world.biome.Biome> SHALLOW_OCEAN;
+}

@@ -1,0 +1,66 @@
+Compiled from "Event.java"
+public abstract class net.fabricmc.fabric.api.event.Event<T> {
+  public static final net.minecraft.util.Identifier DEFAULT_PHASE;
+  public net.fabricmc.fabric.api.event.Event();
+  public final T invoker();
+  public abstract void register(T);
+  public void register(net.minecraft.util.Identifier, T);
+  public void addPhaseOrdering(net.minecraft.util.Identifier, net.minecraft.util.Identifier);
+}
+Compiled from "TriState.java"
+public final class net.fabricmc.fabric.api.util.TriState extends java.lang.Enum<net.fabricmc.fabric.api.util.TriState> implements net.minecraft.util.StringIdentifiable {
+  public static final net.fabricmc.fabric.api.util.TriState FALSE;
+  public static final net.fabricmc.fabric.api.util.TriState DEFAULT;
+  public static final net.fabricmc.fabric.api.util.TriState TRUE;
+  public static final com.mojang.serialization.Codec<net.fabricmc.fabric.api.util.TriState> CODEC;
+  public static net.fabricmc.fabric.api.util.TriState[] values();
+  public static net.fabricmc.fabric.api.util.TriState valueOf(java.lang.String);
+  public static net.fabricmc.fabric.api.util.TriState of(boolean);
+  public static net.fabricmc.fabric.api.util.TriState of(java.lang.Boolean);
+  public boolean get();
+  public java.lang.Boolean getBoxed();
+  public boolean orElse(boolean);
+  public boolean orElseGet(java.util.function.BooleanSupplier);
+  public <T> java.util.Optional<T> map(net.fabricmc.fabric.api.util.BooleanFunction<? extends T>);
+  public <X extends java.lang.Throwable> boolean orElseThrow(java.util.function.Supplier<X>) throws X;
+  public static net.fabricmc.fabric.api.util.TriState fromSystemProperty(java.lang.String);
+  public java.lang.String asString();
+}
+Compiled from "NbtType.java"
+public final class net.fabricmc.fabric.api.util.NbtType {
+  public static final int END;
+  public static final int BYTE;
+  public static final int SHORT;
+  public static final int INT;
+  public static final int LONG;
+  public static final int FLOAT;
+  public static final int DOUBLE;
+  public static final int BYTE_ARRAY;
+  public static final int STRING;
+  public static final int LIST;
+  public static final int COMPOUND;
+  public static final int INT_ARRAY;
+  public static final int LONG_ARRAY;
+}
+Compiled from "BooleanFunction.java"
+public interface net.fabricmc.fabric.api.util.BooleanFunction<R> {
+  public abstract R apply(boolean);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.util.package-info {
+}
+Compiled from "EventFactory.java"
+public final class net.fabricmc.fabric.api.event.EventFactory {
+  public static <T> net.fabricmc.fabric.api.event.Event<T> createArrayBacked(java.lang.Class<? super T>, java.util.function.Function<T[], T>);
+  public static <T> net.fabricmc.fabric.api.event.Event<T> createArrayBacked(java.lang.Class<T>, T, java.util.function.Function<T[], T>);
+  public static <T> net.fabricmc.fabric.api.event.Event<T> createWithPhases(java.lang.Class<? super T>, java.util.function.Function<T[], T>, net.minecraft.util.Identifier...);
+  public static java.lang.String getHandlerName(java.lang.Object);
+  public static boolean isProfilingEnabled();
+  public static void invalidate();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.event.package-info {
+}
+Compiled from "AutoInvokingEvent.java"
+public interface net.fabricmc.fabric.api.event.AutoInvokingEvent extends java.lang.annotation.Annotation {
+}

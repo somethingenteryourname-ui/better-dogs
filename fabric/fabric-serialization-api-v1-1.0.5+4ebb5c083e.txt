@@ -1,0 +1,23 @@
+Compiled from "MoreCodecs.java"
+public interface net.fabricmc.fabric.api.serialization.v1.MoreCodecs {
+  public static final com.mojang.serialization.Codec<long[]> LONG_ARRAY;
+  public static final com.mojang.serialization.Codec<byte[]> BYTE_ARRAY;
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.serialization.v1.package-info {
+}
+Compiled from "FabricReadView.java"
+public interface net.fabricmc.fabric.api.serialization.v1.view.FabricReadView {
+  public default java.util.Collection<java.lang.String> keys();
+  public default boolean contains(java.lang.String);
+  public default java.util.Optional<long[]> getOptionalLongArray(java.lang.String);
+  public default java.util.Optional<byte[]> getOptionalByteArray(java.lang.String);
+}
+Compiled from "FabricWriteView.java"
+public interface net.fabricmc.fabric.api.serialization.v1.view.FabricWriteView {
+  public default void putLongArray(java.lang.String, long[]);
+  public default void putByteArray(java.lang.String, byte[]);
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.serialization.v1.view.package-info {
+}
