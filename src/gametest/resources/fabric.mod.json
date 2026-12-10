@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "betterdogs-gametest",
+  "version": "1.0.0",
+  "name": "Better Dogs test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.betterdogs.test.BetterDogsClientTest"]
+  },
+  "depends": { "betterdogs": "*" }
+}

@@ -35,3 +35,14 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+
+// Headless in-game test (GitHub Actions only): spawns every dog variant and takes screenshots.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "betterdogs-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}

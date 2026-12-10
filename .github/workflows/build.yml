@@ -39,6 +39,14 @@ jobs:
             build/libs/*.jar
             !build/libs/*-sources.jar
 
+      - name: In-game screenshot test (headless)
+        id: gametest
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
+          set -o pipefail
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace 2>&1 | tail -400 > gametest.log
+
       - name: Publish build log to the build-log branch
         if: always()
         run: |
@@ -48,5 +56,8 @@ jobs:
           cp "$GITHUB_WORKSPACE/build.log" . 2>/dev/null || echo "no log" > build.log
           echo "${{ github.sha }} ${{ job.status }}" > status.txt
           mkdir -p jar && cp "$GITHUB_WORKSPACE"/build/libs/*.jar jar/ 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE/gametest.log" . 2>/dev/null || true
+          mkdir -p shots && find "$GITHUB_WORKSPACE" -path '*screenshots*' -name '*.png' -exec cp {} shots/ \; 2>/dev/null || true
+          find "$GITHUB_WORKSPACE" -name 'latest.log' -path '*logs*' -exec cp {} game-latest.log \; 2>/dev/null || true
           git add -A && git commit -qm "build log for ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" build-log
