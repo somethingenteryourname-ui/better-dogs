@@ -42,7 +42,10 @@ public class BetterDogsClientTest implements FabricClientGameTest {
                 int k = 0;
                 for (WolfEntity wolf : wolves) {
                     wolf.setTamedBy(p);
-                    if (k++ % 3 == 0) wolf.setSitting(true);
+                    if (k++ % 3 == 0) {
+                        wolf.setSitting(true);
+                        wolf.setInSittingPose(true);
+                    }
                 }
             });
             ctx.waitTicks(40);

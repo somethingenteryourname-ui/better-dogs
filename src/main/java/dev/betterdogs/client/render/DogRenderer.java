@@ -53,7 +53,7 @@ public class DogRenderer extends MobEntityRenderer<WolfEntity, DogRenderState, D
         String variant = ((dev.betterdogs.mixin.WolfEntityInvoker) wolf).bd$getVariant().getKey().map(k -> k.getValue().getPath()).orElse("pale");
         s.texture = texture(variant, s.angry);
         s.tailAngle = wolf.getTailAngle();
-        s.sitting = wolf.isInSittingPose();
+        s.sitting = wolf.isInSittingPose() || (wolf.isTamed() && wolf.isSitting());
         s.begProgress = wolf.getBegAnimationProgress(tickDelta);
         s.shakeProgress = wolf.getShakeProgress(tickDelta);
         s.wetness = wolf.getFurWetBrightnessMultiplier(tickDelta);
@@ -74,7 +74,7 @@ public class DogRenderer extends MobEntityRenderer<WolfEntity, DogRenderState, D
         float speed = (float) wolf.getVelocity().horizontalLength();
         boolean hot = wolf.getEntityWorld().getBiome(wolf.getBlockPos()).value().getTemperature() > 1.0F;
         s.panting = !s.angry && !s.holdingStick && !s.latching
-                && (speed > 0.16F || s.happy || hot || (wolf.isTamed() && ((wolf.age / 200) % 3 == 0)));
+                && (speed > 0.16F || s.happy || hot || (wolf.isTamed() && (((wolf.age + wolf.getId() * 137) / 160) % 5 == 0)));
     }
 
     @Override

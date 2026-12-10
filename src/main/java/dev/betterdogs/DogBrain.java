@@ -511,7 +511,7 @@ public final class DogBrain {
         float yaw = p.getYaw();
         Vec3d fwd = Vec3d.fromPolar(0, yaw);
         Vec3d right = new Vec3d(-fwd.z, 0, fwd.x);
-        Vec3d at = Compat.pos(p).add(fwd.multiply(0.72)).add(right.multiply(0.42));
+        Vec3d at = Compat.pos(p).add(fwd.multiply(0.62)).add(right.multiply(0.38));
         float face = MathHelper.wrapDegrees(yaw + 180F);
         wolf.refreshPositionAndAngles(at.x, p.getY() + 0.05, at.z, face, 0F);
         wolf.setBodyYaw(face);

@@ -175,24 +175,24 @@ public class DogModel extends EntityModel<DogRenderState> {
     }
 
     private void poseLatch(float age) {
-        float t = -1.15F;
-        torso.originY = -27F;
-        torso.originZ = 6F;
+        float t = -1.0F;
+        torso.originY = -21F;
+        torso.originZ = 4F;
         torso.pitch = t;
         torso.roll = MathHelper.sin(age * 0.9F) * 0.08F;
-        head.pitch = -t + 0.05F;
+        head.pitch = -t + 0.35F;
         head.yaw = 0F;
         head.roll = MathHelper.sin(age * 1.6F) * 0.3F;   // shaking the arm
         neck.pitch = 0.85F;
-        legFL.pitch = -0.5F;
-        legFR.pitch = -0.6F;
-        legFLLower.pitch = 0.9F;
-        legFRLower.pitch = 1.0F;
-        legHL.pitch = -0.3F - t - 0.25F;
-        legHR.pitch = -0.3F - t - 0.25F;
-        legHLHock.pitch = 0.65F;
-        legHRHock.pitch = 0.65F;
-        tail.pitch = 0.25F;
+        legFL.pitch = -1.2F;
+        legFR.pitch = -1.0F;
+        legFLLower.pitch = 0.6F;
+        legFRLower.pitch = 0.7F;
+        legHL.pitch = -1.1F;
+        legHR.pitch = -1.1F;
+        legHLHock.pitch = 2.35F;
+        legHRHock.pitch = 2.35F;
+        tail.pitch = 0.35F;
         tail.yaw = MathHelper.sin(age * 0.5F) * 0.3F;
         jaw.pitch = 0.18F;
         earL.pitch = 0.6F;
