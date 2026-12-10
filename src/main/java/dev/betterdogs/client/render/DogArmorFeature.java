@@ -3,7 +3,7 @@ package dev.betterdogs.client.render;
 import dev.betterdogs.BetterDogs;
 import dev.betterdogs.client.model.DogModel;
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
@@ -27,12 +27,12 @@ public class DogArmorFeature extends FeatureRenderer<DogRenderState, DogModel> {
     @Override
     public void render(MatrixStack matrices, OrderedRenderCommandQueue queue, int light, DogRenderState state, float limbAngle, float limbDistance) {
         if (state.invisible || !state.bodyArmor.isOf(Items.WOLF_ARMOR)) return;
-        queue.getBatchingQueue(1).submitModel(armorModel, state, matrices, RenderLayer.getEntityCutoutNoCull(ARMOR),
+        queue.getBatchingQueue(1).submitModel(armorModel, state, matrices, RenderLayers.entityCutoutNoCull(ARMOR),
                 light, OverlayTexture.DEFAULT_UV, -1, null, state.outlineColor, null);
         DyedColorComponent dyed = state.bodyArmor.get(DataComponentTypes.DYED_COLOR);
         if (dyed != null) {
             int rgb = 0xFF000000 | dyed.rgb();
-            queue.getBatchingQueue(2).submitModel(armorModel, state, matrices, RenderLayer.getEntityCutoutNoCull(OVERLAY),
+            queue.getBatchingQueue(2).submitModel(armorModel, state, matrices, RenderLayers.entityCutoutNoCull(OVERLAY),
                     light, OverlayTexture.DEFAULT_UV, rgb, null, state.outlineColor, null);
         }
     }

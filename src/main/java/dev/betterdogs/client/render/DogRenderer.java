@@ -50,7 +50,7 @@ public class DogRenderer extends MobEntityRenderer<WolfEntity, DogRenderState, D
         s.tamed = wolf.isTamed();
         s.angry = wolf.hasAngerTime() || (DogData.has(packed, DogData.F_FERAL) && wolf.getTarget() != null)
                 || DogData.has(packed, DogData.F_LATCHING);
-        String variant = wolf.getVariant().getKey().map(k -> k.getValue().getPath()).orElse("pale");
+        String variant = ((dev.betterdogs.mixin.WolfEntityInvoker) wolf).bd$getVariant().getKey().map(k -> k.getValue().getPath()).orElse("pale");
         s.texture = texture(variant, s.angry);
         s.tailAngle = wolf.getTailAngle();
         s.sitting = wolf.isInSittingPose();

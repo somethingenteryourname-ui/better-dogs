@@ -492,7 +492,7 @@ public final class DogBrain {
         DogSounds.growl(wolf);
         player.damage(sw, wolf.getDamageSources().mobAttack(wolf), (float) wolf.getAttributeValue(EntityAttributes.ATTACK_DAMAGE));
         player.setVelocity(Vec3d.ZERO);
-        player.velocityModified = true;
+        player.velocityDirty = true;
         ServerPlayNetworking.send(player, new LatchStatePayload(true, 0F, wolf.getId()));
         return true;
     }
@@ -526,7 +526,7 @@ public final class DogBrain {
             float dmg = 1.5F + (float) wolf.getAttributeValue(EntityAttributes.ATTACK_DAMAGE) * 0.25F;
             p.damage(sw, wolf.getDamageSources().mobAttack(wolf), dmg);
             p.setVelocity(Vec3d.ZERO);
-            p.velocityModified = true;
+            p.velocityDirty = true;
             Vec3d m = mouthPos(wolf);
             sw.spawnParticles(ParticleTypes.DAMAGE_INDICATOR, m.x, m.y + 0.3, m.z, 2, 0.1, 0.1, 0.1, 0.0);
         }
@@ -575,7 +575,7 @@ public final class DogBrain {
             if (shookOff) {
                 Vec3d away = Compat.pos(wolf).subtract(Compat.pos(p)).normalize();
                 wolf.setVelocity(away.x * 0.7, 0.35, away.z * 0.7);
-                wolf.velocityModified = true;
+                wolf.velocityDirty = true;
                 DogSounds.whine(wolf);
                 p.sendMessage(Text.literal("You shook it off!").formatted(Formatting.GREEN), true);
             }

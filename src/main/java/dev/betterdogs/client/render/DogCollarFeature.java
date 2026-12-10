@@ -3,7 +3,7 @@ package dev.betterdogs.client.render;
 import dev.betterdogs.BetterDogs;
 import dev.betterdogs.client.model.DogModel;
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
@@ -23,7 +23,7 @@ public class DogCollarFeature extends FeatureRenderer<DogRenderState, DogModel> 
     public void render(MatrixStack matrices, OrderedRenderCommandQueue queue, int light, DogRenderState state, float limbAngle, float limbDistance) {
         if (state.collarColor == null || state.invisible) return;
         int color = state.collarColor.getEntityColor();
-        queue.getBatchingQueue(1).submitModel(collarModel, state, matrices, RenderLayer.getEntityCutoutNoCull(COLLAR),
+        queue.getBatchingQueue(1).submitModel(collarModel, state, matrices, RenderLayers.entityCutoutNoCull(COLLAR),
                 light, OverlayTexture.DEFAULT_UV, color, null, state.outlineColor, null);
     }
 }

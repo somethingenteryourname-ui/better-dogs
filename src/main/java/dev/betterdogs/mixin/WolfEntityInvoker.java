@@ -10,4 +10,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface WolfEntityInvoker {
     @Invoker("getSoundVariant")
     RegistryEntry<WolfSoundVariant> bd$getSoundVariant();
+
+    @Invoker("getVariant")
+    RegistryEntry<net.minecraft.entity.passive.WolfVariant> bd$getVariant();
 }
